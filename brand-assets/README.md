@@ -15,14 +15,16 @@ Generado en diciembre de 2026 con `codex exec`, iniciando sesión con la cuenta 
 | mindset-cancha.png | Mindset 02 | Fotografía B/N 35 mm |
 | mindset-escala.png | Mindset 03 | Fotografía B/N 35 mm |
 | mindset-salida.png | Mindset 04 | Fotografía B/N 35 mm |
-| mindset-manos.png | Mindset 05 | Fotografía B/N 35 mm |
+| mindset-manos.png | (archivada en V4) | Fotografía B/N 35 mm |
+| mindset-equipo.png | Mindset 05 (nueva en V4) | Fotografía B/N 35 mm |
 | mindset-taller.png | Mindset 06 | Fotografía B/N 35 mm |
-| pieza-potencial.png | The Potential Collection 01 | Vidrio naranja sobre marfil, 4:5 |
-| pieza-inteligencia.png | The Potential Collection 02 | Vidrio naranja sobre marfil, 4:5 |
-| pieza-ambicion.png | The Potential Collection 03 | Vidrio naranja sobre marfil, 4:5 |
-| pieza-colaboracion.png | The Potential Collection 04 | Vidrio naranja sobre marfil, 4:5 |
-| pieza-transformacion.png | The Potential Collection 05 | Vidrio naranja sobre marfil, 4:5 |
-| pieza-ingenieria.png | The Potential Collection 06 | Vidrio naranja sobre marfil, 4:5 |
+| metodo-terreno.png | Método (nueva en V4) | Fotografía B/N documental |
+| pieza-potencial.png | Soluciones · Agentes de IA | Vidrio naranja sobre marfil, 4:5 |
+| pieza-inteligencia.png | Soluciones · Inteligencia empresarial | Vidrio naranja sobre marfil, 4:5 |
+| pieza-ambicion.png | Método | Vidrio naranja sobre marfil, 4:5 |
+| pieza-colaboracion.png | Soluciones · Integraciones | Vidrio naranja sobre marfil, 4:5 |
+| pieza-transformacion.png | Soluciones · Automatización | Vidrio naranja sobre marfil, 4:5 |
+| pieza-ingenieria.png | Soluciones · Software a medida | Vidrio naranja sobre marfil, 4:5 |
 
 `hero-desktop.png` se generó antes como prueba suelta, con el mismo encargo que `hero-mobile` pero en formato 21:9.
 
@@ -35,8 +37,9 @@ Generado en diciembre de 2026 con `codex exec`, iniciando sesión con la cuenta 
 ### Optimización para el sitio
 
 - Conversión a WebP (calidad aproximada de 80) con el ancho máximo de uso (960–1915 px).
+- Las fotografías de V4 se pasaron a escala de grises (WebP, calidad 78).
 - En las piezas de la colección, el fondo se igualó al Ivory oficial con una ganancia por canal.
 
-## v4/ — Imágenes de la versión anterior (v4)
+## v4/ — Imágenes retiradas del sitio
 
-Ya no las referencia el sitio. Se conservan como archivo.
+Ya no las referencia el sitio y se conservan como archivo. Incluye `mindset-manos.webp`, que el refinamiento V4 reemplazó por `mindset-equipo`.
