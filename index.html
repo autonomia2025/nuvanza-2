@@ -1,18 +1,317 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5f0"><meta name="description" content="Inteligencia artificial aplicada e ingeniería tecnológica para ampliar el potencial de tu empresa."><title>Nuvanza — Inteligencia que impulsa tu potencial</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head><body>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070708">
+<meta name="description" content="Inteligencia artificial aplicada e ingeniería tecnológica para ampliar el potencial de tu empresa.">
+<title>Nuvanza — Inteligencia que impulsa tu potencial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/portada.webp">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body class="is-loading">
+
+<!-- Filtro SVG que da la refracción del vidrio líquido -->
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.009 0.012" numOctaves="2" seed="7" result="noise"/>
+    <feGaussianBlur in="noise" stdDeviation="2.5" result="soft"/>
+    <feDisplacementMap in="SourceGraphic" in2="soft" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="intro" aria-hidden="true">
+  <div class="intro__word"><span>n</span><span>u</span><span>v</span><span>a</span><span>n</span><span>z</span><span>a</span><span class="dot">.</span></div>
+  <div class="intro__count"><b id="intro-count">0</b>%</div>
+</div>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><i class="cursor__label"></i></span></div>
+
 <a class="skip" href="#principal">Saltar al contenido</a>
-<header><a class="logo" href="#inicio" aria-label="Nuvanza, inicio">nuvanza<span>.</span></a>
-<nav aria-label="Principal"><a href="#aplicaciones">Aplicaciones</a><a href="#impacto">Mapa de piloto</a><a href="#metodo">Cómo trabajamos</a></nav><a class="cta" href="#contacto">Diagnóstico <i>↗</i></a></header>
+
+<header class="bar">
+  <div class="glass bar__inner">
+    <a class="logo" href="#inicio" aria-label="Nuvanza, inicio">nuvanza<span>.</span></a>
+    <nav aria-label="Principal">
+      <a href="#aplicaciones">Aplicaciones</a>
+      <a href="#simulacion">Simulación</a>
+      <a href="#impacto">Mapa de piloto</a>
+      <a href="#metodo">Cómo trabajamos</a>
+    </nav>
+    <a class="pill pill--fire magnetic" href="#contacto" data-cursor="Hablemos"><span>Diagnóstico</span><i>↗</i></a>
+  </div>
+</header>
+
 <main id="principal">
-<section class="cover" id="inicio"><picture><source media="(max-width:680px)" srcset="assets/portada-movil.webp"><img src="assets/portada.webp" alt="" fetchpriority="high" width="1774" height="887"></picture><div class="shell cover-copy"><p class="tag"><b></b> IA aplicada e ingeniería tecnológica</p><h1>Inteligencia<br>que impulsa<br><em>tu potencial.</em></h1><p>Construimos agentes de IA y software a medida para empresas. Conectamos las herramientas que ya usas para que tu equipo pueda cotizar, atender clientes y coordinar pedidos con menos trabajo manual.</p><div class="hero-actions"><a class="cta" href="#aplicaciones">Ver qué podemos resolver ↓</a><a href="#impacto">Crear mi mapa de piloto ↗</a></div></div></section>
-<section id="aplicaciones" class="applications block"><div class="shell case-layout"><div><p class="tag">Aplicaciones · Ejemplos ilustrativos</p><h2>¿Qué te gustaría<br>resolver primero?</h2><p class="lead">Elige una situación parecida a la tuya. En cada ejemplo puedes ver qué conectaríamos, qué recibiría tu equipo y cómo sabrías si funcionó.</p></div><div class="cases"><details class="case" name="cases" open><summary>Cotizaciones sin seguimiento<span aria-hidden="true">+</span></summary><article><h3>Una cotización que sí tiene seguimiento.</h3><div class="comparison"><div><small>Hoy</small><p>Una distribuidora envía una cotización por correo. El viernes, el vendedor revisa su bandeja para acordarse de a quién llamar.</p></div><div><small>Con Nuvanza</small><p>Conectamos correo y CRM. Cada mañana el vendedor recibe sus cotizaciones pendientes, el último mensaje y un borrador de seguimiento que puede editar.</p></div></div><p class="measure"><strong>Qué mediríamos</strong> · Tiempo hasta el primer seguimiento.</p><a class="case-link" data-process="0" href="#impacto">Preparar un piloto para este caso →</a></article></details>
-<details class="case" name="cases" ><summary>Facturas digitadas a mano<span aria-hidden="true">+</span></summary><article><h3>Una factura pasa una sola vez por tu equipo.</h3><div class="comparison"><div><small>Hoy</small><p>Llega una factura en PDF por 48 unidades. La orden de compra dice 40. Hoy alguien abre ambos archivos y compara línea por línea.</p></div><div><small>Con Nuvanza</small><p>El sistema extrae cantidades y precios, los contrasta con la orden y señala la diferencia de ocho unidades. Compras decide si pide una corrección.</p></div></div><p class="measure"><strong>Qué mediríamos</strong> · Minutos de trabajo manual por factura.</p><a class="case-link" data-process="1" href="#impacto">Preparar un piloto para este caso →</a></article></details>
-<details class="case" name="cases" ><summary>Pedidos que se atrasan<span aria-hidden="true">+</span></summary><article><h3>Un pedido atrasado encuentra responsable.</h3><div class="comparison"><div><small>Hoy</small><p>Despacho prometió entregar el jueves. El pedido sigue en preparación el miércoles en la tarde y ventas todavía lo ve como confirmado.</p></div><div><small>Con Nuvanza</small><p>Conectamos la orden con el estado de bodega. Cuando peligra el plazo, el responsable recibe el número de pedido y la fecha comprometida para resolverlo con ventas.</p></div></div><p class="measure"><strong>Qué mediríamos</strong> · Tiempo entre la demora y la primera acción.</p><a class="case-link" data-process="2" href="#impacto">Preparar un piloto para este caso →</a></article></details>
-<details class="case" name="cases" ><summary>Consultas repetidas por WhatsApp<span aria-hidden="true">+</span></summary><article><h3>Una consulta llega con su historia.</h3><div class="comparison"><div><small>Hoy</small><p>Una compradora de Shopify pregunta «¿dónde está mi pedido?». Tu equipo abre la tienda, busca la compra y copia el enlace del transportista.</p></div><div><small>Con Nuvanza</small><p>Un agente identifica el pedido y responde con el estado de despacho. Si figura como entregado y la compradora dice que no lo recibió, una persona toma el caso con el historial.</p></div></div><p class="measure"><strong>Qué mediríamos</strong> · Tiempo de respuesta a consultas de despacho.</p><a class="case-link" data-process="3" href="#impacto">Preparar un piloto para este caso →</a></article></details>
-<details class="case" name="cases" ><summary>Reportes que llegan tarde<span aria-hidden="true">+</span></summary><article><h3>El reporte está listo antes de la reunión.</h3><div class="comparison"><div><small>Hoy</small><p>El lunes, dirección recibe tres cifras de venta distintas. Una planilla incluye devoluciones y otra cuenta pedidos aún sin pagar.</p></div><div><small>Con Nuvanza</small><p>Acordamos qué cuenta como venta y conectamos pedidos, pagos y devoluciones. El reporte conserva el detalle para revisar las diferencias desde cada total.</p></div></div><p class="measure"><strong>Qué mediríamos</strong> · Horas dedicadas a preparar el reporte semanal.</p><a class="case-link" data-process="4" href="#impacto">Preparar un piloto para este caso →</a></article></details>
-</div></div></section>
-<section class="lab shell block" id="laboratorio"><div><p class="tag">Dentro de un proyecto · Simulación</p><h2>Una cotización,<br><em>de punta a punta.</em></h2><p class="intro">Una distribuidora recibe un pedido por correo. Recorre el caso y descubre dónde interviene la tecnología y dónde decide una persona.</p></div><div class="console"><div class="rail" role="group" aria-label="Etapas de la simulación"><button type="button" aria-pressed="true">Recibir</button><button type="button" aria-pressed="false">Preparar</button><button type="button" aria-pressed="false">Aprobar</button></div><div id="demo" aria-live="polite"><small id="who">Correo entrante</small><h3 id="action">«Necesitamos 40 cajas para el jueves».</h3><p id="detail">El agente identifica el producto, la cantidad y la fecha. La consulta queda asociada a la ficha del cliente.</p><p class="receipt" id="receipt">40 cajas · Entrega solicitada para el jueves</p></div><button class="next-step" id="advance">Ver la preparación →</button></div></section><section class="impact block" id="impacto"><div class="shell case-layout"><div><p class="tag">Herramienta gratuita · Mapa de piloto</p><h2>Diseña tu primer piloto.</h2><p class="intro">Elige un proceso y ajusta los números de tu operación. Te llevas una ficha editable con los datos que necesitarías, una primera prueba y el criterio para decidir si vale la pena seguir.</p></div><div class="meter"><label for="process">Proceso que quieres probar</label><select id="process"><option value="0">Cotizaciones sin seguimiento</option><option value="1">Facturas digitadas a mano</option><option value="2">Pedidos que se atrasan</option><option value="3">Consultas repetidas por WhatsApp</option><option value="4">Reportes que llegan tarde</option></select><label for="volume">Repeticiones por semana <output id="vol" for="volume">40</output></label><input type="range" id="volume" min="1" max="500" value="40"><label for="duration">Minutos por repetición <output id="mins" for="duration">15</output></label><input type="range" id="duration" min="1" max="120" value="15"><div class="total"><strong id="hours">10</strong> h / semana</div><p>Carga actual estimada. El ahorro dependerá de qué pasos puedan automatizarse.</p><div id="pilot-plan"><h3>Tu primera prueba</h3><p id="trial"></p><dl id="plan-fields"></dl></div><button class="cta" id="save-map" type="button">Descargar mi mapa editable ↓</button><p role="status" id="saved-map"></p><a class="case-link" id="carry" href="#contacto">Incluir en mi diagnóstico ↗</a></div></div></section><section class="shell block contract" id="metodo"><div><p class="tag">Cómo se contrata</p><h2>Del primer problema<br>al primer piloto.</h2><p class="intro">Puedes llegar con una tarea que le quita horas a tu equipo. Nosotros nos encargamos de traducirla en un proyecto que puedas evaluar.</p></div><ol><li><h3>Traes un caso real.</h3><p>Revisamos un ejemplo contigo y con quien hace el trabajo. Identificamos la demora, las herramientas involucradas y las decisiones que necesitan aprobación.</p></li><li><h3>Recibes una propuesta para decidir.</h3><p>Definimos qué vamos a construir, qué queda fuera, qué accesos necesitamos, cuánto cuesta y qué resultado mediríamos. Tú decides si avanzamos.</p></li><li><h3>Tu equipo prueba una primera versión.</h3><p>Probamos el recorrido con casos representativos, incluidos errores y excepciones. Revisas el resultado antes de activarlo en tu operación.</p></li><li><h3>Acordamos cómo operarlo.</h3><p>Dejamos responsables, instrucciones y un indicador de seguimiento. La propuesta detalla el soporte mensual y los costos de servicios externos que correspondan.</p></li></ol></section>
-<section id="mindset" class="mindset"><picture><source media="(max-width: 680px)" srcset="assets/taller-vertical.webp"><img src="assets/taller.webp" alt="Una ingeniera examina una pieza de precisión en su taller" loading="lazy" width="1774" height="887"></picture><div class="mind-copy"><p class="tag"><b></b> Nuvanza Mindset</p><h2>El potencial<br>se <em>demuestra.</em></h2><p>La curiosidad nos lleva al taller, a la bodega, a la conversación con quien hace el trabajo. Ahí encontramos las preguntas que vale la pena resolver.</p></div></section>
-<section class="founders shell block"><div><p class="tag">Perspectiva fundadora</p><h2>¿Por qué seguimos haciéndolo así?</h2><p class="intro">Esa es la pregunta con la que entramos a una empresa. Queremos ver la planilla que alguien rehace cada lunes y escuchar a quien sabe por qué sigue ahí.</p><details><summary>Cómo decidimos qué construir <span>+</span></summary><p>Si una regla sencilla resuelve el problema, la probamos primero. Cuando una decisión exige criterio, diseñamos dónde entra la persona. Y antes de ampliar el proyecto, volvemos al equipo a preguntar qué cambió en su día.</p></details></div><figure class="gallery"><img id="sculpture" src="assets/expansion.webp" width="506" height="506" alt="Cinta de vidrio naranja que se expande en dos bucles" fetchpriority="high"><figcaption><span>The Potential Collection<br><strong id="piece" aria-live="polite">Potencial</strong></span><div class="controls"><button id="prev" aria-label="Escultura anterior">←</button><button id="next" aria-label="Escultura siguiente">→</button></div></figcaption></figure></section><section class="faq shell block"><h2>Antes de conversar.</h2><div><details><summary>¿Necesito saber de inteligencia artificial?<span>+</span></summary><p>No. Comenzamos entendiendo tu negocio y te explicamos las posibilidades en un lenguaje claro.</p></details><details><summary>¿Trabajan con un tipo específico de empresa?<span>+</span></summary><p>Exploramos desafíos de distintas industrias. Lo importante es entender tu contexto y evaluar si podemos aportar valor.</p></details><details><summary>¿Qué pasa en la primera conversación?<span>+</span></summary><p>Conversamos sobre tu empresa, tus objetivos y los desafíos que te gustaría resolver. Con eso evaluamos posibles siguientes pasos.</p></details><details><summary>¿Todas las soluciones son iguales?<span>+</span></summary><p>No. El alcance, las herramientas y la inversión dependen del problema y de las necesidades de cada proyecto.</p></details></div></section>
-<section id="contacto" class="contact block"><div class="shell contact-grid"><div><p class="tag">Diagnóstico inicial</p><h2>¿Hasta dónde<br>puede llegar<br><em>tu empresa?</em></h2></div><form id="brief"><h3>Prepara tu primera conversación.</h3><p>Cuéntanos dónde se atasca el trabajo y qué herramientas usa hoy tu equipo. Puedes descargar el resumen para conversarlo internamente.</p><label>Empresa<input required name="empresa" autocomplete="organization" maxlength="140"></label><label>¿Qué proceso te gustaría mejorar?<textarea required name="proceso" maxlength="2000" rows="3" placeholder="Por ejemplo, el seguimiento de cotizaciones"></textarea></label><p id="context-note" hidden></p><button class="cta" type="button" disabled>Conversar sobre mi proyecto ↗</button><p class="contact-hint">Agenda comercial próximamente.</p><button class="case-link" type="submit">Descargar mi resumen ↓</button><p id="status" role="status"></p></form></div></section>
-</main><footer class="shell"><a class="logo" href="#inicio">nuvanza<span>.</span></a><a href="#inicio">Volver al inicio ↑</a></footer></body></html>
+
+<!-- ============ PORTADA ============ -->
+<section class="hero" id="inicio">
+  <img class="hero__fallback" src="assets/portada.webp" alt="" width="1774" height="887">
+  <canvas class="hero__gl" id="gl" aria-hidden="true"></canvas>
+  <div class="glass lens" aria-hidden="true"></div>
+  <div class="hero__veil"></div>
+
+  <div class="hero__copy">
+    <p class="kicker"><b></b>IA aplicada · Ingeniería tecnológica</p>
+    <h1 class="split-lines">
+      <span class="line"><span>Inteligencia</span></span>
+      <span class="line"><span>que impulsa</span></span>
+      <span class="line"><span><em>tu potencial.</em></span></span>
+    </h1>
+    <div class="hero__row">
+      <p class="hero__lede">Construimos agentes de IA y software a medida. Conectamos las herramientas que ya usas para que tu equipo cotice, atienda y coordine con menos trabajo manual.</p>
+      <div class="hero__actions">
+        <a class="pill pill--light magnetic" href="#aplicaciones" data-cursor="Explorar"><span>Qué podemos resolver</span><i>↓</i></a>
+        <a class="pill glass magnetic" href="#impacto" data-cursor="Probar"><span>Crear mi mapa de piloto</span><i>↗</i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__meta">
+    <span>Santiago · Chile</span>
+    <span class="scrollcue"><i></i>Desliza</span>
+    <span id="clock">--:--</span>
+  </div>
+</section>
+
+<!-- ============ MARQUESINA ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Agentes de IA</span><b>✦</b><span>Software a medida</span><b>✦</b><span>Integraciones</span><b>✦</b><span>Automatización</span><b>✦</b><span>Datos que cuadran</span><b>✦</b>
+    <span>Agentes de IA</span><b>✦</b><span>Software a medida</span><b>✦</b><span>Integraciones</span><b>✦</b><span>Automatización</span><b>✦</b><span>Datos que cuadran</span><b>✦</b>
+  </div>
+</div>
+
+<!-- ============ MANIFIESTO ============ -->
+<section class="manifesto">
+  <p class="kicker"><b></b>Nuvanza Mindset</p>
+  <p class="manifesto__text" data-words>Entramos al taller, a la bodega y a la conversación con quien hace el trabajo. Buscamos la planilla que alguien rehace cada lunes y preguntamos por qué sigue ahí. Después construimos la tecnología que la vuelve innecesaria.</p>
+</section>
+
+<!-- ============ APLICACIONES (fijo con scroll) ============ -->
+<section class="apps" id="aplicaciones">
+  <div class="apps__sticky">
+    <div class="apps__head">
+      <p class="kicker"><b></b>Aplicaciones · Ejemplos ilustrativos</p>
+      <h2>¿Qué te gustaría<br><em>resolver primero?</em></h2>
+    </div>
+    <ol class="apps__list" id="apps-list">
+      <li><button type="button" data-i="0"><small>01</small>Cotizaciones sin seguimiento</button></li>
+      <li><button type="button" data-i="1"><small>02</small>Facturas digitadas a mano</button></li>
+      <li><button type="button" data-i="2"><small>03</small>Pedidos que se atrasan</button></li>
+      <li><button type="button" data-i="3"><small>04</small>Consultas repetidas por WhatsApp</button></li>
+      <li><button type="button" data-i="4"><small>05</small>Reportes que llegan tarde</button></li>
+    </ol>
+    <div class="apps__stage">
+      <div class="apps__orb" aria-hidden="true"></div>
+      <div class="glass apps__panel" aria-live="polite">
+        <article class="scene is-active">
+          <h3>Una cotización que sí tiene seguimiento.</h3>
+          <div class="flow"><div><small>Hoy</small><p>Una distribuidora envía una cotización por correo. El viernes, el vendedor revisa su bandeja para acordarse de a quién llamar.</p></div><div><small>Con Nuvanza</small><p>Conectamos correo y CRM. Cada mañana el vendedor recibe sus cotizaciones pendientes, el último mensaje y un borrador de seguimiento que puede editar.</p></div></div>
+          <p class="measure"><b>Qué mediríamos</b> Tiempo hasta el primer seguimiento.</p>
+          <a class="arrow-link" data-process="0" href="#impacto">Preparar un piloto para este caso <i>→</i></a>
+        </article>
+        <article class="scene">
+          <h3>Una factura pasa una sola vez por tu equipo.</h3>
+          <div class="flow"><div><small>Hoy</small><p>Llega una factura en PDF por 48 unidades. La orden de compra dice 40. Alguien abre ambos archivos y compara línea por línea.</p></div><div><small>Con Nuvanza</small><p>El sistema extrae cantidades y precios, los contrasta con la orden y señala la diferencia de ocho unidades. Compras decide si pide una corrección.</p></div></div>
+          <p class="measure"><b>Qué mediríamos</b> Minutos de trabajo manual por factura.</p>
+          <a class="arrow-link" data-process="1" href="#impacto">Preparar un piloto para este caso <i>→</i></a>
+        </article>
+        <article class="scene">
+          <h3>Un pedido atrasado encuentra responsable.</h3>
+          <div class="flow"><div><small>Hoy</small><p>Despacho prometió entregar el jueves. El pedido sigue en preparación el miércoles en la tarde y ventas todavía lo ve como confirmado.</p></div><div><small>Con Nuvanza</small><p>Conectamos la orden con el estado de bodega. Cuando peligra el plazo, el responsable recibe el número de pedido y la fecha comprometida.</p></div></div>
+          <p class="measure"><b>Qué mediríamos</b> Tiempo entre la demora y la primera acción.</p>
+          <a class="arrow-link" data-process="2" href="#impacto">Preparar un piloto para este caso <i>→</i></a>
+        </article>
+        <article class="scene">
+          <h3>Una consulta llega con su historia.</h3>
+          <div class="flow"><div><small>Hoy</small><p>Una compradora pregunta «¿dónde está mi pedido?». Tu equipo abre la tienda, busca la compra y copia el enlace del transportista.</p></div><div><small>Con Nuvanza</small><p>Un agente identifica el pedido y responde con el estado de despacho. Si hay un reclamo, una persona toma el caso con el historial completo.</p></div></div>
+          <p class="measure"><b>Qué mediríamos</b> Tiempo de respuesta a consultas de despacho.</p>
+          <a class="arrow-link" data-process="3" href="#impacto">Preparar un piloto para este caso <i>→</i></a>
+        </article>
+        <article class="scene">
+          <h3>El reporte está listo antes de la reunión.</h3>
+          <div class="flow"><div><small>Hoy</small><p>El lunes, dirección recibe tres cifras de venta distintas. Una planilla incluye devoluciones y otra cuenta pedidos aún sin pagar.</p></div><div><small>Con Nuvanza</small><p>Acordamos qué cuenta como venta y conectamos pedidos, pagos y devoluciones. El reporte conserva el detalle para revisar cada diferencia.</p></div></div>
+          <p class="measure"><b>Qué mediríamos</b> Horas dedicadas a preparar el reporte semanal.</p>
+          <a class="arrow-link" data-process="4" href="#impacto">Preparar un piloto para este caso <i>→</i></a>
+        </article>
+      </div>
+      <div class="apps__progress" aria-hidden="true"><i id="apps-bar"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIMULACIÓN ============ -->
+<section class="sim" id="simulacion">
+  <div class="sim__head">
+    <p class="kicker"><b></b>Dentro de un proyecto · Simulación</p>
+    <h2>Una cotización,<br><em>de punta a punta.</em></h2>
+    <p class="sub">Un pedido llega por correo. Mira dónde interviene la tecnología y dónde decide una persona.</p>
+  </div>
+
+  <div class="pipeline" role="group" aria-label="Etapas de la simulación">
+    <svg class="pipeline__wire" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 20 H1000" class="wire-base"/>
+      <path d="M0 20 H1000" class="wire-live" id="wire"/>
+    </svg>
+    <button type="button" class="node is-on" aria-pressed="true"><i>✉</i><span>Recibir</span></button>
+    <button type="button" class="node" aria-pressed="false"><i>⚙</i><span>Preparar</span></button>
+    <button type="button" class="node" aria-pressed="false"><i>✓</i><span>Aprobar</span></button>
+  </div>
+
+  <div class="glass sim__panel" id="demo" aria-live="polite">
+    <div class="sim__timer" aria-hidden="true"><i id="sim-timer"></i></div>
+    <small id="who">Correo entrante</small>
+    <h3 id="action">«Necesitamos 40 cajas para el jueves».</h3>
+    <p id="detail">El agente identifica el producto, la cantidad y la fecha. La consulta queda asociada a la ficha del cliente.</p>
+    <p class="receipt" id="receipt">40 cajas · Entrega solicitada para el jueves</p>
+    <button type="button" class="arrow-link" id="advance">Ver la preparación <i>→</i></button>
+  </div>
+</section>
+
+<!-- ============ MAPA DE PILOTO ============ -->
+<section class="pilot" id="impacto">
+  <div class="pilot__glow" aria-hidden="true"></div>
+  <div class="pilot__grid">
+    <div class="pilot__intro">
+      <p class="kicker"><b></b>Herramienta gratuita · Mapa de piloto</p>
+      <h2>Diseña tu<br><em>primer piloto.</em></h2>
+      <p class="sub">Elige un proceso y ajusta los números de tu operación. Te llevas una ficha editable con los datos necesarios, una primera prueba y el criterio para decidir si vale la pena seguir.</p>
+      <div class="big-number" aria-live="polite"><strong id="hours">10</strong><span>horas<br>por semana</span></div>
+      <p class="fine">Carga actual estimada. El ahorro dependerá de qué pasos puedan automatizarse.</p>
+    </div>
+
+    <div class="glass console">
+      <fieldset class="chips">
+        <legend>Proceso que quieres probar</legend>
+        <label><input type="radio" name="process" value="0" checked><span>Cotizaciones</span></label>
+        <label><input type="radio" name="process" value="1"><span>Facturas</span></label>
+        <label><input type="radio" name="process" value="2"><span>Pedidos</span></label>
+        <label><input type="radio" name="process" value="3"><span>WhatsApp</span></label>
+        <label><input type="radio" name="process" value="4"><span>Reportes</span></label>
+      </fieldset>
+
+      <div class="slider">
+        <label for="volume">Repeticiones por semana <output id="vol" for="volume">40</output></label>
+        <input type="range" id="volume" min="1" max="500" value="40">
+      </div>
+      <div class="slider">
+        <label for="duration">Minutos por repetición <output id="mins" for="duration">15</output></label>
+        <input type="range" id="duration" min="1" max="120" value="15">
+      </div>
+
+      <div id="pilot-plan">
+        <h3>Tu primera prueba</h3>
+        <p id="trial"></p>
+        <dl id="plan-fields"></dl>
+      </div>
+      <div class="console__actions">
+        <button class="pill pill--fire magnetic" id="save-map" type="button"><span>Descargar mi mapa</span><i>↓</i></button>
+        <a class="arrow-link" id="carry" href="#contacto">Incluir en mi diagnóstico <i>↗</i></a>
+      </div>
+      <p role="status" id="saved-map" class="fine"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÉTODO (horizontal) ============ -->
+<section class="method" id="metodo">
+  <div class="method__sticky">
+    <div class="method__head">
+      <p class="kicker"><b></b>Cómo se contrata</p>
+      <h2>Del primer problema <em>al primer piloto.</em></h2>
+    </div>
+    <div class="method__track" id="method-track">
+      <article class="step"><span class="step__n">01</span><h3>Traes un caso real.</h3><p>Revisamos un ejemplo contigo y con quien hace el trabajo. Identificamos la demora, las herramientas involucradas y las decisiones que necesitan aprobación.</p></article>
+      <article class="step"><span class="step__n">02</span><h3>Recibes una propuesta para decidir.</h3><p>Qué vamos a construir, qué queda fuera, qué accesos necesitamos, cuánto cuesta y qué resultado mediríamos. Tú decides si avanzamos.</p></article>
+      <article class="step"><span class="step__n">03</span><h3>Tu equipo prueba una primera versión.</h3><p>Probamos el recorrido con casos representativos, incluidos errores y excepciones. Revisas el resultado antes de activarlo en tu operación.</p></article>
+      <article class="step"><span class="step__n">04</span><h3>Acordamos cómo operarlo.</h3><p>Dejamos responsables, instrucciones y un indicador de seguimiento. La propuesta detalla el soporte mensual y los costos de servicios externos.</p></article>
+    </div>
+    <div class="method__rail" aria-hidden="true"><i id="method-bar"></i></div>
+  </div>
+</section>
+
+<!-- ============ MINDSET (imagen que se abre) ============ -->
+<section class="reveal-img" id="mindset">
+  <div class="reveal-img__sticky">
+    <div class="reveal-img__frame" id="reveal-frame">
+      <picture><source media="(max-width:680px)" srcset="assets/taller-vertical.webp"><img src="assets/taller.webp" alt="Una ingeniera examina una pieza de precisión en su taller" loading="lazy" width="1774" height="887"></picture>
+    </div>
+    <h2 class="reveal-img__title">El potencial<br>se <em>demuestra.</em></h2>
+  </div>
+</section>
+
+<!-- ============ COLECCIÓN ============ -->
+<section class="collection" id="coleccion">
+  <div class="collection__copy">
+    <p class="kicker kicker--ink"><b></b>Perspectiva fundadora</p>
+    <h2>¿Por qué seguimos<br><em>haciéndolo así?</em></h2>
+    <p class="sub">Esa es la pregunta con la que entramos a una empresa. Si una regla sencilla resuelve el problema, la probamos primero. Cuando una decisión exige criterio, diseñamos dónde entra la persona. Y antes de ampliar el proyecto, volvemos al equipo a preguntar qué cambió en su día.</p>
+  </div>
+  <figure class="sculpture" id="sculpture-stage">
+    <div class="sculpture__tilt" id="tilt">
+      <img id="sculpture" src="assets/expansion.webp" width="506" height="506" alt="Cinta de vidrio naranja que se expande en dos bucles">
+    </div>
+    <figcaption>
+      <span class="sculpture__label">The Potential Collection</span>
+      <strong id="piece" aria-live="polite">Potencial</strong>
+      <span class="sculpture__count"><b id="piece-n">01</b> / 06</span>
+      <div class="controls">
+        <button id="prev" class="magnetic" aria-label="Escultura anterior">←</button>
+        <button id="next" class="magnetic" aria-label="Escultura siguiente">→</button>
+      </div>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ============ PREGUNTAS ============ -->
+<section class="faq">
+  <h2>Antes de<br><em>conversar.</em></h2>
+  <div class="faq__list">
+    <details><summary>¿Necesito saber de inteligencia artificial?<i></i></summary><p>No. Comenzamos entendiendo tu negocio y te explicamos las posibilidades en un lenguaje claro.</p></details>
+    <details><summary>¿Trabajan con un tipo específico de empresa?<i></i></summary><p>Exploramos desafíos de distintas industrias. Lo importante es entender tu contexto y evaluar si podemos aportar valor.</p></details>
+    <details><summary>¿Qué pasa en la primera conversación?<i></i></summary><p>Conversamos sobre tu empresa, tus objetivos y los desafíos que te gustaría resolver. Con eso evaluamos posibles siguientes pasos.</p></details>
+    <details><summary>¿Todas las soluciones son iguales?<i></i></summary><p>No. El alcance, las herramientas y la inversión dependen del problema y de las necesidades de cada proyecto.</p></details>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="contact" id="contacto">
+  <div class="contact__blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="contact__grid">
+    <div>
+      <p class="kicker"><b></b>Diagnóstico inicial</p>
+      <h2>¿Hasta dónde puede llegar <em>tu empresa?</em></h2>
+    </div>
+    <form id="brief" class="glass form">
+      <h3>Prepara tu primera conversación.</h3>
+      <p>Cuéntanos dónde se atasca el trabajo y qué herramientas usa hoy tu equipo.</p>
+      <label class="field"><input required name="empresa" autocomplete="organization" maxlength="140" placeholder=" "><span>Empresa</span></label>
+      <label class="field"><textarea required name="proceso" maxlength="2000" rows="3" placeholder=" "></textarea><span>¿Qué proceso te gustaría mejorar?</span></label>
+      <p id="context-note" hidden></p>
+      <div class="form__actions">
+        <button class="pill pill--fire magnetic" type="submit"><span>Descargar mi resumen</span><i>↓</i></button>
+        <span class="fine">Agenda comercial próximamente.</span>
+      </div>
+      <p id="status" role="status" class="fine"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__row">
+    <span>© 2026 Nuvanza</span>
+    <span>IA aplicada e ingeniería tecnológica</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </div>
+  <a class="foot__word" href="#inicio" aria-label="Nuvanza, volver al inicio">nuvanza<span>.</span></a>
+</footer>
+
+</body>
+</html>
