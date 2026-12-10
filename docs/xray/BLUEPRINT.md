@@ -1,7 +1,26 @@
 # Nuvanza X-Ray · Blueprint técnico y funcional
 
-Estado: **v0.1 · borrador de arquitectura** (diciembre 2026). Las secciones marcadas con «→ research» se confirman con
+Estado: **v0.2 · decisiones confirmadas con documentación oficial** (2026-12-10). Las secciones marcadas con «→ research» se confirman con
 `docs/xray/research.md`, que se basa en documentación oficial consultada el 2026-12-10.
+
+
+## Decisiones tomadas tras la investigación (v0.2)
+
+| Tema | Decisión | Motivo |
+|---|---|---|
+| Búsqueda web | Server tool `openrouter:web_search` con `max_results:5`, `max_uses:1` y `max_tool_calls` acotado. Motor configurable (`XRAY_SEARCH_ENGINE`): `exa` en modo `fast` (US$0,007) o `parallel` en modo `fast` (US$0,001) | El costo de los server tools ya viene en `usage.cost`, así que no se suma dos veces. El plugin `web` y el sufijo `:online` están obsoletos |
+| Fetch | Fetch propio seguro (§10) para el sitio y los competidores. `openrouter:web_fetch` no se usa | Controlamos SSRF, `robots.txt` y la evidencia; el costo es cero |
+| Salida estructurada | `response_format: json_schema` con `strict` y `provider.require_parameters: true`, siempre revalidado con Zod | El soporte varía según el endpoint |
+| Modelos iniciales | Rápido: `openai/gpt-6-luna` (US$0,10 / US$0,50 por 1M). Calidad: `openai/gpt-6.2-sol` (US$2 / US$10). Revisor: `anthropic/claude-sonnet-5`. Respaldo rápido: `deepseek/deepseek-v4.1-flash` | Estimación propia: ~US$0,30–0,45 por run. Se mide en las pruebas |
+| Costo real | Se registra `usage.cost`, tokens, `server_tool_use_details.web_search_requests` e `id` de generación. Se concilia con `/api/v1/generation` | Costo exacto y auditable |
+| Tope por run | Reserva previa del peor caso, `max_tokens` por etapa y tope interno `XRAY_RUN_BUDGET_USD=0.80` | Menos de US$1 garantizado por la aplicación, no por el proveedor |
+| Ejecución duradera | **Vercel Workflows** (`workflow`, `'use workflow'` / `'use step'`): sin cuenta nueva, con reintentos por paso y persistencia en el mismo proyecto. Detrás de la interfaz `RunExecutor`, con un ejecutor `inline` (`after()`) para desarrollo | Es la opción más simple que sobrevive al cierre de la página y a caídas. Inngest queda como alternativa si hace falta throttling por clave |
+| Estados al navegador | Polling de `GET /api/xray/runs/[slug]` (1,5–3 s, con backoff). Sin Supabase Realtime en la v1 | Evita la autenticación anónima y las políticas en `realtime.messages`. El navegador no toca Supabase |
+| Supabase | Claves nuevas: `sb_secret_…` solo en el servidor. RLS activo sin políticas anónimas | Mínimo privilegio |
+| Next.js | 16 (App Router) en Vercel. Landing en `public/` con reescritura exacta de `/` a `/index.html` | La landing no cambia ni un byte |
+
+**Aviso:** el plan Hobby de Vercel es para uso personal y no comercial. X-Ray es comercial, así que conviene pasar
+el proyecto a Pro antes de publicarlo (más duración por función y uso permitido).
 
 ## 0. Auditoría del repositorio (punto de partida)
 
