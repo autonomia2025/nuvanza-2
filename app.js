@@ -520,6 +520,8 @@ function buildMap() {
   if (systems.includes('WhatsApp')) integ.push('Registrar cada conversación de WhatsApp en tus sistemas, con su historial.');
   if (systems.includes('Excel o Google Sheets')) integ.push('Sincronizar las planillas que hoy sostienen procesos con una fuente única.');
   if (!systems.length) integ.push('Definir una base de datos central antes de sumar herramientas.');
+  if (systems.length === 1 && !integ.length) integ.push(`Conectar ${systems[0]} con el resto de la operación para que sus datos no se copien a mano.`);
+  if (systems.some(s => s === 'ERP' || s === 'Software propio')) integ.push('Revisar qué datos expone hoy tu ERP o software propio (API, exportaciones o base de datos) para integrarlo sin reemplazarlo.');
   const cols = [
     ['Posibles cuellos de botella', R.map(r => r.b)],
     ['Oportunidades de automatización', R.map(r => r.a)],
