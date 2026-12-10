@@ -2,343 +2,453 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F7F5F0">
-<meta name="description" content="Nuvanza es una firma de inteligencia artificial aplicada e ingeniería tecnológica. Descubrimos oportunidades dentro de tu empresa y construimos la tecnología para convertirlas en realidad.">
-<title>Nuvanza — Inteligencia que impulsa tu potencial</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171717">
+<meta name="description" content="Nuvanza diseña agentes de inteligencia artificial, automatiza procesos y construye software a medida. Entramos en tu empresa, entendemos cómo funciona y construimos la tecnología que la transforma.">
+<title>Nuvanza — Construimos lo que tu empresa todavía no puede hacer</title>
+<meta property="og:title" content="Nuvanza — Inteligencia que impulsa tu potencial">
+<meta property="og:description" content="Agentes de IA, automatización, software a medida, integraciones e inteligencia empresarial.">
+<meta property="og:image" content="assets/img/hero-desktop.webp">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-desktop.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="assets/img/hero-mobile.webp" media="(max-width:760px)">
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 </head>
-<body class="is-loading">
+<body>
 
 <svg class="defs" aria-hidden="true" width="0" height="0">
   <filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.009 0.012" numOctaves="2" seed="7" result="noise"/>
     <feGaussianBlur in="noise" stdDeviation="2.5" result="soft"/>
-    <feDisplacementMap in="SourceGraphic" in2="soft" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    <feDisplacementMap in="SourceGraphic" in2="soft" scale="18" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
 </svg>
 
-<div class="intro" aria-hidden="true">
-  <img class="intro__logo" src="assets/logo.png" alt="" width="1319" height="279">
-  <div class="intro__bar"><i id="intro-bar"></i></div>
-</div>
-
 <a class="skip" href="#principal">Saltar al contenido</a>
 
-<header class="bar">
-  <div class="bar__inner">
-    <a class="bar__logo" href="#inicio" aria-label="Nuvanza, inicio"><img src="assets/logo.png" alt="nuvanza." width="1319" height="279"></a>
-    <nav aria-label="Principal">
-      <a href="#servicios">Servicios</a>
-      <a href="#aplicaciones">Aplicaciones</a>
-      <a href="#metodo">Método</a>
-      <a href="#impacto">Mapa de piloto</a>
-      <a href="#preguntas">Preguntas</a>
-    </nav>
-    <a class="btn btn--carbon magnetic" href="#contacto">Diagnóstico <i>↗</i></a>
-  </div>
+<!-- ============ NAVEGACIÓN ============ -->
+<header class="nav is-dark" id="nav">
+  <a class="nav__logo" href="#inicio" aria-label="Nuvanza, inicio">
+    <img class="logo--light" src="assets/logo-light.png" alt="nuvanza." width="1319" height="279">
+    <img class="logo--dark" src="assets/logo.png" alt="" width="1319" height="279">
+  </a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="#capacidades">Qué hacemos</a>
+    <a href="#en-accion">En acción</a>
+    <a href="#metodo">Método</a>
+    <a href="#mindset">Mindset</a>
+    <a href="#potential-map">Potential Map</a>
+  </nav>
+  <a class="btn btn--signal nav__cta" href="#contacto">Conversemos <i>↗</i></a>
+  <button class="nav__menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><b class="sr">Menú</b></button>
 </header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menú móvil">
+    <a href="#capacidades"><small>01</small>Qué hacemos</a>
+    <a href="#en-accion"><small>02</small>En acción</a>
+    <a href="#transformacion"><small>03</small>Transformación</a>
+    <a href="#mindset"><small>04</small>Mindset</a>
+    <a href="#metodo"><small>05</small>Método</a>
+    <a href="#potential-map"><small>06</small>Potential Map</a>
+    <a href="#preguntas"><small>07</small>Preguntas</a>
+  </nav>
+  <a class="btn btn--signal btn--lg btn--block" href="#contacto">Conversemos sobre tu proyecto <i>↗</i></a>
+</div>
 
 <main id="principal">
 
-<!-- ============ PORTADA ============ -->
-<section class="hero" id="inicio">
-  <canvas class="lines" id="hero-lines" aria-hidden="true"></canvas>
-  <div class="wrap hero__grid">
-    <div class="hero__copy">
-      <p class="label">IA aplicada / Ingeniería tecnológica</p>
-      <h1>
-        <span class="line"><span>Inteligencia</span></span>
-        <span class="line"><span>que impulsa</span></span>
-        <span class="line"><span class="signal">tu potencial.</span></span>
-      </h1>
-      <p class="hero__lede fade-up">Descubrimos oportunidades dentro de tu empresa y construimos la tecnología para convertirlas en realidad: agentes de IA y software a medida, conectados a las herramientas que ya usas.</p>
-      <div class="hero__actions fade-up">
-        <a class="btn btn--carbon btn--lg magnetic" href="#contacto">Descubre tu potencial <i>↗</i></a>
-        <a class="link" href="#aplicaciones">Ver qué podemos resolver <i>↓</i></a>
-      </div>
-    </div>
-    <div class="hero__visual" id="hero-visual" aria-hidden="true">
-      <div class="hero__glow"></div>
-      <img class="hero__sculpture" id="hero-sculpture" src="assets/escultura-simbolo.webp" alt="" width="708" height="403">
-      <div class="feed glass fade-up">
-        <p class="feed__head"><b></b>En vivo · tu operación</p>
-        <ol class="feed__list" id="feed"></ol>
-        <p class="feed__note">Ejemplo ilustrativo</p>
-      </div>
+<!-- ============ 1 · HERO ============ -->
+<section class="hero" id="inicio" data-theme="dark">
+  <div class="hero__media" id="hero-media" aria-hidden="true">
+    <picture>
+      <source media="(max-width:760px)" srcset="assets/img/hero-mobile.webp">
+      <img src="assets/img/hero-desktop.webp" alt="" width="1915" height="821" fetchpriority="high">
+    </picture>
+    <i class="hero__sweep"></i>
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="hero__content wrap">
+    <p class="hero__kicker reveal-up"><span class="dot"></span>Inteligencia artificial aplicada · Ingeniería tecnológica</p>
+    <h1 class="hero__title">
+      <span class="ln"><span>Construimos lo que</span></span>
+      <span class="ln"><span>tu empresa <em>todavía</em></span></span>
+      <span class="ln"><span>no puede hacer.</span></span>
+    </h1>
+    <p class="hero__lede reveal-up">Diseñamos agentes de inteligencia artificial, automatizamos procesos y construimos software a medida. Entramos en tu empresa, entendemos cómo funciona y construimos la tecnología que la transforma.</p>
+    <div class="hero__actions reveal-up">
+      <a class="btn btn--signal btn--lg magnetic" href="#contacto">Conversemos sobre tu proyecto <i>↗</i></a>
+      <a class="btn btn--ghost btn--lg" href="#en-accion">Descubre lo que podemos construir <i>↓</i></a>
     </div>
   </div>
-  <div class="wrap hero__facts fade-up">
-    <p><b>01</b> Comprender antes de construir</p>
-    <p><b>02</b> Medir antes de prometer</p>
-    <p><b>03</b> Tu equipo decide lo importante</p>
+
+  <div class="hero__index wrap reveal-up" aria-label="Capacidades">
+    <a href="#capacidades" data-cap="0"><b>01</b>Agentes de IA</a>
+    <a href="#capacidades" data-cap="1"><b>02</b>Automatización</a>
+    <a href="#capacidades" data-cap="2"><b>03</b>Software a medida</a>
+    <a href="#capacidades" data-cap="3"><b>04</b>Integraciones</a>
+    <a href="#capacidades" data-cap="4"><b>05</b>Inteligencia empresarial</a>
+    <p class="hero__slogan">Inteligencia que impulsa <em>tu potencial.</em></p>
   </div>
 </section>
 
-<!-- ============ MANIFIESTO ============ -->
-<section class="manifesto">
+<!-- ============ 2 · DECLARACIÓN ============ -->
+<section class="statement" data-theme="light">
   <div class="wrap">
-    <p class="label">Manifiesto</p>
-    <p class="manifesto__text" data-words>Creemos en lo que todavía puedes llegar a ser. Por eso escuchamos antes de construir, comprendemos antes de recomendar y buscamos resultados antes que promesas.</p>
+    <p class="eyebrow">Qué es Nuvanza</p>
+    <p class="statement__text" data-words>No somos una agencia, ni un software que tienes que aprender a usar. Somos el equipo que entra en tu empresa, entiende cómo funciona y construye la tecnología que le faltaba.</p>
+    <div class="statement__not">
+      <span>No vendemos horas de programación.</span>
+      <span>No vendemos un chatbot genérico.</span>
+      <span>No entregamos solo recomendaciones.</span>
+      <strong>Construimos, implementamos y nos hacemos responsables.</strong>
+    </div>
   </div>
 </section>
 
-<!-- ============ PROPUESTA / SERVICIOS ============ -->
-<section class="value" id="servicios">
-  <div class="wrap">
-    <div class="value__head">
-      <p class="label"><b>01</b> / Propuesta de valor</p>
-      <h2 class="h1">Ampliamos lo que las empresas son capaces de conseguir.</h2>
-      <p class="sub">Comprendemos negocios en profundidad, descubrimos oportunidades y construimos soluciones tecnológicas inteligentes que generan valor empresarial.</p>
+<!-- ============ 3 · CAPACIDADES ============ -->
+<section class="caps" id="capacidades" data-theme="light">
+  <div class="wrap caps__head">
+    <p class="eyebrow"><b>01</b> Qué hacemos</p>
+    <h2 class="h-xl split">Cinco capacidades. <em>Una</em> empresa que puede más.</h2>
+    <p class="lead">Las combinamos según tu problema. Algunas empresas necesitan un agente; otras, un sistema completo que conecta toda la operación.</p>
+  </div>
+
+  <div class="caps__stage" id="caps-stage">
+    <div class="caps__sticky wrap">
+      <ol class="caps__list" id="caps-list">
+        <li><button type="button"><b>01</b><span>Agentes de IA</span></button></li>
+        <li><button type="button"><b>02</b><span>Automatización</span></button></li>
+        <li><button type="button"><b>03</b><span>Software a medida</span></button></li>
+        <li><button type="button"><b>04</b><span>Integraciones</span></button></li>
+        <li><button type="button"><b>05</b><span>Inteligencia empresarial</span></button></li>
+      </ol>
+      <div class="caps__panel" id="caps-panel" aria-live="polite"></div>
+      <div class="caps__rail" aria-hidden="true"><i id="caps-bar"></i></div>
     </div>
-    <ol class="value__grid">
-      <li><small>01 / Growth</small><h3>Crecimiento</h3><p>Captación, ventas, fidelización y oportunidades.</p><span>Agentes que responden, cotizan y hacen seguimiento a cada consulta.</span></li>
-      <li><small>02 / Efficiency</small><h3>Excelencia operativa</h3><p>Reducir fricción, errores y trabajo innecesario.</p><span>Flujos que eliminan la digitación y el trabajo repetido.</span></li>
-      <li><small>03 / Intelligence</small><h3>Inteligencia</h3><p>Datos y conocimiento para tomar mejores decisiones.</p><span>Reportes conectados a una sola fuente, listos antes de la reunión.</span></li>
-      <li><small>04 / Capability</small><h3>Capacidad</h3><p>Crear posibilidades que antes no existían.</p><span>Software a medida para lo que tu empresa hoy no puede hacer.</span></li>
+  </div>
+
+  <!-- versión móvil: capítulos apilados (se generan desde los mismos datos) -->
+  <div class="caps__mobile wrap" id="caps-mobile"></div>
+</section>
+
+<!-- ============ 4 · EN ACCIÓN ============ -->
+<section class="action" id="en-accion" data-theme="dark">
+  <div class="wrap action__head">
+    <p class="eyebrow eyebrow--light"><b>02</b> Tecnología en acción</p>
+    <h2 class="h-xl split">Así se ve, por dentro, lo que <em>construimos.</em></h2>
+    <p class="lead lead--light">Cinco sistemas empresariales completos. Elige uno y míralo trabajar paso a paso: qué hace la tecnología y dónde decide una persona.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="console" id="console">
+      <div class="console__tabs" role="tablist" aria-label="Sistemas" id="demo-tabs"></div>
+      <div class="console__body">
+        <div class="console__map" id="demo-map" aria-hidden="true">
+          <svg class="console__edges" id="demo-edges" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+          <div class="console__nodes" id="demo-nodes"></div>
+        </div>
+        <div class="console__side">
+          <div class="console__now">
+            <small id="demo-step">Paso 1 de 7</small>
+            <h3 id="demo-title"></h3>
+            <p id="demo-detail"></p>
+          </div>
+          <ol class="console__log" id="demo-log" aria-label="Registro del sistema"></ol>
+          <div class="console__out">
+            <small>Resultado</small>
+            <dl id="demo-out"></dl>
+          </div>
+          <div class="console__controls">
+            <button type="button" class="ctrl" id="demo-play" aria-label="Pausar demostración">❚❚</button>
+            <button type="button" class="ctrl" id="demo-next" aria-label="Siguiente paso">→</button>
+            <div class="console__progress"><i id="demo-progress"></i></div>
+          </div>
+        </div>
+      </div>
+      <p class="console__note">Demostración conceptual. No representa a un cliente real ni resultados obtenidos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · TRANSFORMACIÓN ============ -->
+<section class="shift" id="transformacion" data-theme="light">
+  <div class="wrap shift__grid">
+    <div class="shift__intro">
+      <p class="eyebrow"><b>03</b> Transformación</p>
+      <h2 class="h-xl split">Lo que cambia cuando la tecnología trabaja <em>con</em> tu empresa.</h2>
+      <p class="lead">No se trata solo de ahorrar minutos. Se trata de lo que tu empresa puede hacer después.</p>
+      <div class="switch" id="shift-switch" role="group" aria-label="Comparar escenarios">
+        <button type="button" data-mode="hoy" class="is-on" aria-pressed="true">Hoy</button>
+        <button type="button" data-mode="nv" aria-pressed="false">Con Nuvanza</button>
+        <i class="switch__thumb"></i>
+      </div>
+      <p class="fine">Escenario ilustrativo. Cada transformación depende de la empresa y se mide antes de prometerla.</p>
+    </div>
+
+    <div class="org mode-hoy" id="org" aria-hidden="true">
+      <svg class="org__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <g class="org__manual">
+          <path d="M22 20 L78 22"/><path d="M78 22 L80 78"/><path d="M80 78 L20 80"/><path d="M20 80 L22 20"/><path d="M22 20 L80 78"/>
+        </g>
+        <g class="org__system">
+          <path d="M22 20 L50 50"/><path d="M78 22 L50 50"/><path d="M80 78 L50 50"/><path d="M20 80 L50 50"/><path d="M50 8 L50 50"/><path d="M50 92 L50 50"/>
+        </g>
+      </svg>
+      <span class="org__n" style="--x:22%;--y:20%">Ventas</span>
+      <span class="org__n" style="--x:78%;--y:22%">Operaciones</span>
+      <span class="org__n" style="--x:80%;--y:78%">Finanzas</span>
+      <span class="org__n" style="--x:20%;--y:80%">Atención</span>
+      <span class="org__n" style="--x:50%;--y:8%">Dirección</span>
+      <span class="org__n" style="--x:50%;--y:92%">Clientes</span>
+      <span class="org__tag" style="--x:50%;--y:16%">planilla por correo</span>
+      <span class="org__tag" style="--x:90%;--y:50%">re-digitación</span>
+      <span class="org__tag" style="--x:50%;--y:84%">WhatsApp personal</span>
+      <span class="org__tag" style="--x:10%;--y:50%">¿quién lo tiene?</span>
+      <span class="org__tag" style="--x:55%;--y:40%">reunión para cuadrar cifras</span>
+      <span class="org__core"><img src="assets/favicon.png" alt="" width="64" height="64"><b>Capa Nuvanza</b><small>agentes · automatización · datos</small></span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <ol class="shifts mode-hoy" id="shifts">
+      <li><small>Capacidad comercial</small><span class="from">Respondes cuando alguien tiene tiempo.</span><span class="to">Cada consulta recibe respuesta y seguimiento.</span></li>
+      <li><small>Cuellos de botella</small><span class="from">Un proceso se detiene cuando falta una persona.</span><span class="to">El flujo avanza y escala solo lo que requiere criterio.</span></li>
+      <li><small>Áreas conectadas</small><span class="from">Departamentos que se envían planillas.</span><span class="to">Un sistema donde cada dato se registra una vez.</span></li>
+      <li><small>Volumen</small><span class="from">Crecer significa más trabajo manual.</span><span class="to">Procesar más sin multiplicar las tareas repetitivas.</span></li>
+      <li><small>Errores</small><span class="from">Copiar, pegar y revisar dos veces.</span><span class="to">Validaciones automáticas antes de que el error llegue al cliente.</span></li>
+      <li><small>Clientes</small><span class="from">Esperan para saber en qué va su pedido.</span><span class="to">Saben el estado de todo, a cualquier hora.</span></li>
+      <li><small>Información</small><span class="from">Datos guardados que nadie alcanza a mirar.</span><span class="to">Información que avisa cuando algo cambia.</span></li>
+      <li><small>Nuevas capacidades</small><span class="from">Servicios que hoy no puedes ofrecer.</span><span class="to">Productos y servicios que antes no eran posibles.</span></li>
+      <li><small>Crecimiento</small><span class="from">Parches sobre parches.</span><span class="to">Sistemas preparados para crecer contigo.</span></li>
     </ol>
   </div>
 </section>
 
-<!-- ============ APLICACIONES ============ -->
-<section class="apps" id="aplicaciones">
-  <div class="apps__sticky wrap">
-    <div class="apps__side">
-      <p class="label"><b>02</b> / Aplicaciones · Ejemplos ilustrativos</p>
-      <h2>¿Qué te gustaría resolver primero?</h2>
-      <p class="sub">Elige una situación parecida a la tuya y compara cómo está hoy y cómo se ve con Nuvanza.</p>
-      <ol class="apps__list" id="apps-list">
-        <li><button type="button" data-i="0"><small>01</small>Cotizaciones sin seguimiento</button></li>
-        <li><button type="button" data-i="1"><small>02</small>Facturas digitadas a mano</button></li>
-        <li><button type="button" data-i="2"><small>03</small>Pedidos que se atrasan</button></li>
-        <li><button type="button" data-i="3"><small>04</small>Consultas repetidas por WhatsApp</button></li>
-        <li><button type="button" data-i="4"><small>05</small>Reportes que llegan tarde</button></li>
-      </ol>
+<!-- ============ 6 · MINDSET ============ -->
+<section class="mind" id="mindset" data-theme="dark">
+  <div class="mind__sticky">
+    <div class="mind__frames" aria-hidden="true">
+      <figure class="mind__frame" data-scene="0"><img src="assets/img/mindset-ingeniero.webp" alt="" loading="lazy"></figure>
+      <figure class="mind__frame" data-scene="1"><img src="assets/img/mindset-cancha.webp" alt="" loading="lazy"></figure>
+      <figure class="mind__frame" data-scene="2"><img src="assets/img/mindset-escala.webp" alt="" loading="lazy"></figure>
+      <figure class="mind__frame" data-scene="3"><img src="assets/img/mindset-salida.webp" alt="" loading="lazy"></figure>
+      <figure class="mind__frame" data-scene="4"><img src="assets/img/mindset-manos.webp" alt="" loading="lazy"></figure>
+      <figure class="mind__frame" data-scene="5"><img src="assets/img/mindset-taller.webp" alt="" loading="lazy"></figure>
+      <div class="mind__frame mind__frame--signal" data-scene="6"></div>
     </div>
-    <div class="apps__stage">
-      <div class="glass apps__panel">
-        <div class="toggle" role="group" aria-label="Comparar">
-          <button type="button" class="is-on" data-mode="hoy">Así está hoy</button>
-          <button type="button" data-mode="nuvanza"><b></b>Con Nuvanza</button>
-          <i class="toggle__thumb"></i>
-        </div>
-        <div class="mock" id="mock" aria-live="polite"></div>
-        <div class="apps__text">
-          <h3 id="app-title"></h3>
-          <p id="app-desc"></p>
-          <p class="measure"><b>Qué mediríamos</b> <span id="app-measure"></span></p>
-          <a class="link" id="app-link" data-process="0" href="#impacto">Preparar un piloto para este caso <i>→</i></a>
-        </div>
-      </div>
-      <div class="apps__progress" aria-hidden="true"><i id="apps-bar"></i></div>
+    <div class="mind__grain" aria-hidden="true"></div>
+    <div class="mind__head wrap">
+      <p class="eyebrow eyebrow--light"><b>04</b> Nuvanza Mindset</p>
+      <p class="mind__count" aria-hidden="true"><b id="mind-n">01</b> / 07</p>
     </div>
+    <div class="mind__lines wrap">
+      <h2 class="mind__line" data-scene="0">Siempre existe una <em>mejor</em> manera.</h2>
+      <h2 class="mind__line" data-scene="1">La excelencia no es un destino. Es una <em>mentalidad.</em></h2>
+      <h2 class="mind__line" data-scene="2">El presente no determina el <em>potencial.</em></h2>
+      <h2 class="mind__line" data-scene="3">La ambición necesita <em>ejecución.</em></h2>
+      <h2 class="mind__line" data-scene="4">El trabajo que nadie ve es el que <em>decide.</em></h2>
+      <h2 class="mind__line" data-scene="5">Nunca dejamos de <em>evolucionar.</em></h2>
+      <h2 class="mind__line mind__line--final" data-scene="6">El potencial se demuestra, <em>no se promete.</em></h2>
+    </div>
+    <div class="mind__rail wrap" aria-hidden="true"><i id="mind-bar"></i></div>
   </div>
 </section>
 
-<!-- ============ SIMULACIÓN ============ -->
-<section class="sim dark-block" id="simulacion">
-  <div class="wrap">
-    <div class="sim__head">
-      <p class="label"><b>03</b> / Dentro de un proyecto · Simulación</p>
-      <h2>Una cotización, de punta a punta.</h2>
-      <p class="sub">Un pedido llega por correo. Mira dónde interviene la tecnología y dónde decide una persona.</p>
-    </div>
-    <div class="pipeline" role="group" aria-label="Etapas de la simulación">
-      <svg class="pipeline__wire" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 20 H1000" class="wire-base"/>
-        <path d="M0 20 H1000" class="wire-live" id="wire"/>
-      </svg>
-      <button type="button" class="node is-on" aria-pressed="true"><i>1</i><span>Recibir</span></button>
-      <button type="button" class="node" aria-pressed="false"><i>2</i><span>Preparar</span></button>
-      <button type="button" class="node" aria-pressed="false"><i>3</i><span>Aprobar</span></button>
-    </div>
-    <div class="glass sim__panel" id="demo" aria-live="polite">
-      <div class="sim__timer" aria-hidden="true"><i id="sim-timer"></i></div>
-      <div>
-        <small id="who">Correo entrante</small>
-        <h3 id="action">«Necesitamos 40 cajas para el jueves».</h3>
-        <p id="detail">El agente identifica el producto, la cantidad y la fecha. La consulta queda asociada a la ficha del cliente.</p>
-        <p class="receipt" id="receipt">40 cajas · Entrega solicitada para el jueves</p>
-        <button type="button" class="link link--light" id="advance">Ver la preparación <i>→</i></button>
-      </div>
-      <div class="ticket" aria-hidden="true">
-        <div class="ticket__row"><span>Cliente</span><b>Distribuidora Sur</b></div>
-        <div class="ticket__row"><span>Producto</span><b>Cajas de embalaje</b></div>
-        <div class="ticket__row"><span>Cantidad</span><b>40</b></div>
-        <div class="ticket__row" data-from="1"><span>Precio acordado</span><b>Lista mayorista</b></div>
-        <div class="ticket__row" data-from="1"><span>Inventario</span><b>Disponible</b></div>
-        <div class="ticket__row" data-from="2"><span>Despacho</span><b>Jueves · confirmado</b></div>
-        <div class="ticket__status" id="ticket-status">Nueva</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MÉTODO (horizontal) ============ -->
-<section class="method" id="metodo">
-  <div class="method__sticky">
-    <div class="wrap method__head">
-      <p class="label"><b>04</b> / Método Nuvanza</p>
-      <h2>Comprender antes de construir. Medir antes de prometer.</h2>
-    </div>
-    <div class="method__track" id="method-track">
-      <article class="step"><span class="step__n">01</span><h3>Comprender</h3><p>Conocemos tus objetivos, procesos y contexto. Revisamos un caso real contigo y con quien hace el trabajo.</p></article>
-      <article class="step"><span class="step__n">02</span><h3>Descubrir</h3><p>Identificamos cuellos de botella y oportunidades: la demora, las herramientas involucradas y las decisiones que necesitan aprobación.</p></article>
-      <article class="step"><span class="step__n">03</span><h3>Diseñar</h3><p>Priorizamos valor, viabilidad y riesgos. Recibes una propuesta con alcance, accesos, inversión y el resultado que mediríamos.</p></article>
-      <article class="step"><span class="step__n">04</span><h3>Construir</h3><p>Implementamos tecnología robusta y clara. Tu equipo prueba una primera versión con casos reales, errores y excepciones.</p></article>
-      <article class="step"><span class="step__n">05</span><h3>Medir</h3><p>Comparamos con una línea base y validamos resultados antes de activarlo en tu operación.</p></article>
-      <article class="step"><span class="step__n">06</span><h3>Evolucionar</h3><p>Dejamos responsables e indicadores, revisamos nuevas oportunidades y proponemos mejoras relevantes.</p></article>
-    </div>
-    <div class="wrap"><div class="method__rail" aria-hidden="true"><i id="method-bar"></i></div></div>
-  </div>
-</section>
-
-<!-- ============ MAPA DE PILOTO ============ -->
-<section class="pilot" id="impacto">
-  <div class="wrap">
-    <div class="pilot__head">
-      <p class="label"><b>05</b> / Herramienta gratuita · Mapa de piloto</p>
-      <h2>Diseña tu primer piloto.</h2>
-      <p class="sub">Elige un proceso y ajusta los números de tu operación. Te llevas una ficha editable con los datos necesarios, una primera prueba y el criterio para decidir si vale la pena seguir.</p>
-    </div>
-    <div class="pilot__box">
-      <div class="console">
-        <fieldset class="chips">
-          <legend>Proceso que quieres probar</legend>
-          <label><input type="radio" name="process" value="0" checked><span>Cotizaciones</span></label>
-          <label><input type="radio" name="process" value="1"><span>Facturas</span></label>
-          <label><input type="radio" name="process" value="2"><span>Pedidos</span></label>
-          <label><input type="radio" name="process" value="3"><span>WhatsApp</span></label>
-          <label><input type="radio" name="process" value="4"><span>Reportes</span></label>
-        </fieldset>
-        <div class="slider">
-          <label for="volume">Repeticiones por semana <output id="vol" for="volume">40</output></label>
-          <input type="range" id="volume" min="1" max="500" value="40">
-        </div>
-        <div class="slider">
-          <label for="duration">Minutos por repetición <output id="mins" for="duration">15</output></label>
-          <input type="range" id="duration" min="1" max="120" value="15">
-        </div>
-        <div id="pilot-plan">
-          <h3>Tu primera prueba</h3>
-          <p id="trial"></p>
-          <dl id="plan-fields"></dl>
-        </div>
-      </div>
-      <div class="meter">
-        <div class="dots" id="dots" aria-hidden="true"></div>
-        <div class="big-number" aria-live="polite"><strong id="hours">10</strong><span>horas por semana que hoy se van en este proceso</span></div>
-        <div class="meter__actions">
-          <button class="btn btn--signal magnetic" id="save-map" type="button">Descargar mi mapa <i>↓</i></button>
-          <a class="link link--light" id="carry" href="#contacto">Incluir en mi diagnóstico <i>↗</i></a>
-        </div>
-        <p class="fine">Estimación hecha con tus datos. No es una promesa: el ahorro dependerá de qué pasos puedan automatizarse.</p>
-        <p role="status" id="saved-map" class="fine"></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MINDSET ============ -->
-<section class="reveal-img" id="mindset">
-  <div class="reveal-img__sticky">
-    <div class="reveal-img__frame" id="reveal-frame">
-      <picture><source media="(max-width:680px)" srcset="assets/taller-vertical.webp"><img src="assets/taller.webp" alt="Una ingeniera examina una pieza de precisión en su taller" loading="lazy" width="1774" height="887"></picture>
-    </div>
-    <div class="reveal-img__copy" id="reveal-copy">
-      <p class="label">Nuvanza Mindset</p>
-      <h2 class="display">El potencial se demuestra.</h2>
-      <p>No se promete.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ COLECCIÓN ============ -->
-<section class="collection" id="coleccion">
-  <div class="wrap collection__grid">
+<section class="creed" data-theme="dark">
+  <div class="wrap creed__grid">
     <div>
-      <p class="label"><b>06</b> / The Potential Collection</p>
-      <h2>¿Por qué seguimos haciéndolo así?</h2>
-      <p class="sub">Esa es la pregunta con la que entramos a una empresa. Si una regla sencilla resuelve el problema, la probamos primero. Cuando una decisión exige criterio, diseñamos dónde entra la persona. Y antes de ampliar el proyecto, volvemos al equipo a preguntar qué cambió en su día.</p>
+      <p class="eyebrow eyebrow--light">De la mentalidad al trabajo</p>
+      <h2 class="h-l split">Nos inspira la gente que entrena cuando nadie mira. Así construimos <em>tecnología.</em></h2>
     </div>
-    <figure class="sculpture" id="sculpture-stage">
-      <div class="sculpture__tilt" id="tilt">
-        <img id="sculpture" src="assets/expansion.webp" width="506" height="506" alt="Cinta de vidrio naranja que se expande en dos bucles">
-      </div>
-      <figcaption>
-        <span class="sculpture__count"><b id="piece-n">01</b> / 06</span>
-        <strong id="piece" aria-live="polite">Potencial</strong>
-        <span class="sculpture__meaning" id="piece-meaning">Expansión</span>
-        <div class="controls">
-          <button id="prev" class="magnetic" aria-label="Escultura anterior">←</button>
-          <button id="next" class="magnetic" aria-label="Escultura siguiente">→</button>
-        </div>
-      </figcaption>
-    </figure>
+    <ol class="creed__list">
+      <li><b>Estudiamos</b> cada problema hasta entenderlo de verdad, antes de proponer una sola línea de código.</li>
+      <li><b>Construimos</b> con la exigencia de quien firma su trabajo: probado con casos reales, errores y excepciones.</li>
+      <li><b>Medimos</b> antes de prometer. Si algo no funciona, lo decimos y lo corregimos.</li>
+      <li><b>Creemos</b> que cada empresa puede desarrollar capacidades que todavía no tiene.</li>
+    </ol>
   </div>
 </section>
 
-<!-- ============ PREGUNTAS ============ -->
-<section class="faq" id="preguntas">
+<!-- ============ 7 · THE POTENTIAL COLLECTION ============ -->
+<section class="coll" id="coleccion" data-theme="light">
+  <div class="coll__sticky">
+    <div class="wrap coll__head">
+      <p class="eyebrow"><b>05</b> The Potential Collection</p>
+      <h2 class="h-l split">Seis esculturas. Seis formas de entender el <em>potencial.</em></h2>
+    </div>
+    <div class="coll__track" id="coll-track">
+      <figure class="piece"><img src="assets/img/pieza-potencial.webp" alt="Escultura de vidrio naranja: una cinta que se expande en dos bucles" loading="lazy" width="960" height="1200"><figcaption><small>01 · Expansión</small><strong>Potencial</strong><p>Lo que una empresa puede llegar a ser cuando amplía sus límites.</p></figcaption></figure>
+      <figure class="piece"><img src="assets/img/pieza-inteligencia.webp" alt="Escultura de vidrio naranja: esferas conectadas por filamentos" loading="lazy" width="960" height="1200"><figcaption><small>02 · Conexiones</small><strong>Inteligencia</strong><p>Información dispersa que se conecta y se convierte en decisiones.</p></figcaption></figure>
+      <figure class="piece"><img src="assets/img/pieza-ambicion.webp" alt="Escultura de vidrio naranja: láminas que ascienden en espiral" loading="lazy" width="960" height="1200"><figcaption><small>03 · Elevación</small><strong>Ambición</strong><p>Cada paso un poco más alto que el anterior.</p></figcaption></figure>
+      <figure class="piece"><img src="assets/img/pieza-colaboracion.webp" alt="Escultura de vidrio naranja: dos bandas entrelazadas" loading="lazy" width="960" height="1200"><figcaption><small>04 · Entrelazado</small><strong>Colaboración</strong><p>Tu equipo y el nuestro, construyendo una sola solución.</p></figcaption></figure>
+      <figure class="piece"><img src="assets/img/pieza-transformacion.webp" alt="Escultura de vidrio naranja: un cubo que se transforma en gota" loading="lazy" width="960" height="1200"><figcaption><small>05 · Cambio de forma</small><strong>Transformación</strong><p>Procesos rígidos que se vuelven fluidos.</p></figcaption></figure>
+      <figure class="piece"><img src="assets/img/pieza-ingenieria.webp" alt="Escultura de vidrio naranja: prismas ensamblados con precisión" loading="lazy" width="960" height="1200"><figcaption><small>06 · Módulos precisos</small><strong>Ingeniería</strong><p>Precisión en cada pieza, para que el conjunto funcione.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 · MÉTODO ============ -->
+<section class="method" id="metodo" data-theme="light">
+  <div class="wrap method__grid">
+    <div class="method__intro">
+      <p class="eyebrow"><b>06</b> Método Nuvanza</p>
+      <h2 class="h-xl split">Comprendemos antes de <em>construir.</em></h2>
+      <p class="lead">Un equipo que analiza tu empresa, detecta los problemas y se hace responsable de construir la solución. De principio a fin.</p>
+      <p class="method__note">Cada solución se diseña para tu empresa. Y después de implementarla seguimos contigo: soporte, mantenimiento y evolución tecnológica.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li><span class="steps__n">01</span><div><h3>Comprender</h3><p>Conocemos tu negocio, tus objetivos y cómo se trabaja realmente, con las personas que hacen el trabajo.</p><small>Recibes · un mapa claro de tu operación</small></div></li>
+      <li><span class="steps__n">02</span><div><h3>Descubrir</h3><p>Encontramos cuellos de botella y oportunidades, y las priorizamos por impacto y viabilidad.</p><small>Recibes · oportunidades priorizadas</small></div></li>
+      <li><span class="steps__n">03</span><div><h3>Diseñar</h3><p>Definimos la solución, su alcance, la inversión y cómo vamos a medir el resultado.</p><small>Recibes · una propuesta concreta</small></div></li>
+      <li><span class="steps__n">04</span><div><h3>Construir</h3><p>Desarrollamos e integramos con tus sistemas, probando con casos reales de tu operación.</p><small>Recibes · una solución funcionando</small></div></li>
+      <li><span class="steps__n">05</span><div><h3>Medir</h3><p>Comparamos con la situación inicial y ajustamos antes de escalar.</p><small>Recibes · resultados verificables</small></div></li>
+      <li><span class="steps__n">06</span><div><h3>Evolucionar</h3><p>Mantenemos, mejoramos y detectamos nuevas oportunidades contigo.</p><small>Recibes · un socio tecnológico continuo</small></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 9 · POTENTIAL MAP ============ -->
+<section class="pmap" id="potential-map" data-theme="dark">
+  <div class="wrap pmap__head">
+    <p class="eyebrow eyebrow--light"><b>07</b> Nuvanza Potential Map</p>
+    <h2 class="h-xl split">Descubre el potencial de tu <em>empresa.</em></h2>
+    <p class="lead lead--light">Cuéntanos cómo funciona tu empresa y arma, en dos minutos, un primer mapa de oportunidades. Es el punto de partida de un diagnóstico profesional.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="explorer" id="explorer">
+      <div class="explorer__steps" id="q-steps" aria-hidden="true">
+        <span class="is-on">01 Empresa</span><span>02 Fricción</span><span>03 Sistemas</span><span>04 Objetivos</span><span>05 Mapa</span>
+      </div>
+
+      <form class="explorer__form" id="explorer-form" novalidate>
+        <fieldset class="q is-on" data-q="0">
+          <legend>¿Cómo se llama tu empresa y a qué se dedica?</legend>
+          <label class="input"><span>Sitio web o nombre de la empresa</span><input name="web" placeholder="tuempresa.cl" autocomplete="url" maxlength="120"></label>
+          <div class="chips" data-name="rubro" data-single>
+            <button type="button">Distribución</button><button type="button">Manufactura</button><button type="button">Retail y e-commerce</button><button type="button">Servicios profesionales</button><button type="button">Salud</button><button type="button">Construcción e inmobiliaria</button><button type="button">Logística y transporte</button><button type="button">Educación</button><button type="button">Otro rubro</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="q" data-q="1">
+          <legend>¿Dónde se atasca hoy el trabajo? <small>Elige todas las que apliquen</small></legend>
+          <div class="chips" data-name="dolor">
+            <button type="button" data-k="atencion">Atención y consultas</button><button type="button" data-k="ventas">Ventas y cotizaciones</button><button type="button" data-k="documentos">Documentos y papeleo</button><button type="button" data-k="pedidos">Pedidos e inventario</button><button type="button" data-k="facturacion">Facturación y cobranza</button><button type="button" data-k="reportes">Reportes y datos</button><button type="button" data-k="coordinacion">Coordinación entre áreas</button><button type="button" data-k="planillas">Procesos en planillas</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="q" data-q="2">
+          <legend>¿Qué sistemas usan? <small>Elige todos los que apliquen</small></legend>
+          <div class="chips" data-name="sistemas">
+            <button type="button">Excel o Google Sheets</button><button type="button">CRM</button><button type="button">ERP</button><button type="button">WhatsApp</button><button type="button">Correo</button><button type="button">Tienda online</button><button type="button">Software propio</button><button type="button">Nada en particular</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="q" data-q="3">
+          <legend>¿Qué quieres conseguir? <small>Elige hasta tres</small></legend>
+          <div class="chips" data-name="objetivos" data-max="3">
+            <button type="button">Vender más</button><button type="button">Atender mejor</button><button type="button">Reducir errores</button><button type="button">Procesar más volumen</button><button type="button">Ordenar la información</button><button type="button">Crear un nuevo servicio</button><button type="button">Crecer sin caos</button>
+          </div>
+        </fieldset>
+
+        <div class="explorer__nav">
+          <button type="button" class="btn btn--ghost" id="q-back" disabled>← Atrás</button>
+          <p class="explorer__hint" id="q-hint" aria-live="polite"></p>
+          <button type="button" class="btn btn--signal" id="q-next">Continuar <i>→</i></button>
+        </div>
+      </form>
+
+      <div class="result" id="result" hidden>
+        <div class="result__map" aria-hidden="true">
+          <svg id="result-svg" viewBox="0 0 600 600"></svg>
+        </div>
+        <div class="result__body">
+          <p class="result__kicker">Mapa de potencial · <span id="result-name">Tu empresa</span></p>
+          <h3 id="result-title"></h3>
+          <div class="result__cols" id="result-cols"></div>
+          <p class="result__note">Prototipo. Son hipótesis armadas con reglas fijas a partir de tus respuestas, no un análisis de tu empresa: no incluyen datos, puntajes ni estimaciones. Próximamente Sofía, nuestra agente de investigación, revisará tu sitio y tu sector para profundizar.</p>
+          <div class="result__actions">
+            <a class="btn btn--signal btn--lg" href="#contacto" id="map-to-contact">Revisar este mapa con un especialista <i>↗</i></a>
+            <button type="button" class="btn btn--ghost" id="map-download">Descargar mapa <i>↓</i></button>
+            <button type="button" class="link link--light" id="map-restart">Empezar de nuevo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · PREGUNTAS ============ -->
+<section class="faq" id="preguntas" data-theme="light">
   <div class="wrap faq__grid">
     <div>
-      <p class="label"><b>07</b> / Preguntas frecuentes</p>
-      <h2>Antes de conversar.</h2>
+      <p class="eyebrow"><b>08</b> Preguntas frecuentes</p>
+      <h2 class="h-l split">Lo que conviene saber antes de <em>conversar.</em></h2>
     </div>
     <div class="faq__list">
-      <details open><summary>¿Necesito saber de inteligencia artificial?<i></i></summary><p>No. Comenzamos entendiendo tu negocio y te explicamos las posibilidades en un lenguaje claro.</p></details>
-      <details><summary>¿Siempre recomiendan inteligencia artificial?<i></i></summary><p>No. Si una regla sencilla u otra solución resuelve mejor el problema, te lo decimos. Usamos IA cuando aporta valor.</p></details>
-      <details><summary>¿Trabajan con un tipo específico de empresa?<i></i></summary><p>Trabajamos con empresas que ya funcionan y tienen desafíos reales. Lo importante es entender tu contexto y evaluar si podemos aportar valor.</p></details>
-      <details><summary>¿Qué pasa en la primera conversación?<i></i></summary><p>Conversamos sobre tu empresa, tus objetivos y los desafíos que te gustaría resolver. Con eso evaluamos posibles siguientes pasos.</p></details>
-      <details><summary>¿Todas las soluciones son iguales?<i></i></summary><p>No. El alcance, las herramientas y la inversión dependen del problema y de las necesidades de cada proyecto.</p></details>
+      <details open><summary>¿Qué tipo de proyectos desarrollan?<i></i></summary><p>Agentes de inteligencia artificial, automatizaciones, software a medida, integraciones y sistemas de información. Desde un agente que atiende consultas hasta una plataforma que ordena toda una operación.</p></details>
+      <details><summary>¿Pueden trabajar con los sistemas que ya usamos?<i></i></summary><p>Sí. Partimos de tus herramientas actuales: CRM, ERP, planillas, correo, WhatsApp o software propio. Solo proponemos reemplazar algo cuando realmente conviene.</p></details>
+      <details><summary>¿Cómo comienza un proyecto?<i></i></summary><p>Con una conversación y un diagnóstico. Entendemos tu operación, identificamos oportunidades y te presentamos una propuesta con alcance, plazos e inversión.</p></details>
+      <details><summary>¿Cómo se define el precio?<i></i></summary><p>Según el alcance de cada proyecto. No vendemos planes predeterminados: la inversión se define después del diagnóstico, cuando sabemos qué hay que construir.</p></details>
+      <details><summary>¿Qué ocurre después de la implementación?<i></i></summary><p>Medimos los resultados contra la situación inicial, ajustamos lo necesario y seguimos evolucionando la solución contigo.</p></details>
+      <details><summary>¿Qué tipo de soporte ofrecen?<i></i></summary><p>Soporte técnico, mantenimiento y mejoras continuas, con responsables definidos. Las condiciones se acuerdan en cada proyecto.</p></details>
+      <details><summary>¿Pueden desarrollar software completamente personalizado?<i></i></summary><p>Sí. Diseñamos y construimos plataformas, aplicaciones y herramientas internas desde cero, pensadas para cómo trabaja tu empresa.</p></details>
+      <details><summary>¿Necesito saber de inteligencia artificial?<i></i></summary><p>No. Empezamos por tu negocio y te explicamos cada posibilidad en un lenguaje claro. Si una solución más simple resuelve mejor el problema, te lo decimos.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ============ CONTACTO ============ -->
-<section class="contact dark-block" id="contacto">
-  <canvas class="lines" id="contact-lines" aria-hidden="true"></canvas>
-  <div class="wrap contact__grid">
-    <div>
-      <p class="label"><b>08</b> / Diagnóstico inicial</p>
-      <h2 class="h1">Descubramos hasta dónde puede llegar <span class="signal">tu empresa.</span></h2>
-      <p class="sub">Antes de hablar de tecnología, queremos entender tu negocio. Cuéntanos dónde se atasca el trabajo y qué herramientas usa hoy tu equipo.</p>
-      <ul class="checks">
+<!-- ============ 11 · CONTACTO ============ -->
+<section class="close" id="contacto" data-theme="light">
+  <div class="close__media">
+    <img src="assets/img/cierre-horizonte.webp" alt="" loading="lazy" width="1672" height="941">
+    <div class="wrap close__over">
+      <p class="eyebrow"><b>09</b> Conversemos</p>
+      <h2 class="h-xl split">Descubramos hasta dónde puede llegar <em>tu empresa.</em></h2>
+    </div>
+  </div>
+  <div class="wrap close__grid">
+    <div class="close__copy">
+      <p class="lead">Cuéntanos qué quieres construir o mejorar. En la primera conversación revisamos tu caso y te decimos con honestidad qué conviene hacer.</p>
+      <ul class="close__checks">
         <li>Revisamos un caso real de tu operación</li>
         <li>Te decimos qué conviene automatizar y qué no</li>
         <li>Sin compromiso</li>
       </ul>
     </div>
-    <form id="brief" class="glass form">
-      <h3>Prepara tu primera conversación.</h3>
-      <label class="field"><input required name="empresa" autocomplete="organization" maxlength="140" placeholder=" "><span>Empresa</span></label>
-      <label class="field"><textarea required name="proceso" maxlength="2000" rows="3" placeholder=" "></textarea><span>¿Qué proceso te gustaría mejorar?</span></label>
-      <p id="context-note" hidden></p>
-      <button class="btn btn--signal btn--lg btn--block magnetic" type="submit">Descargar mi resumen <i>↓</i></button>
-      <p class="fine">Agenda comercial próximamente.</p>
-      <p id="status" role="status" class="fine"></p>
+    <form class="brief glass" id="brief" novalidate>
+      <h3>Conversemos sobre tu proyecto.</h3>
+      <label class="field"><input name="nombre" required autocomplete="name" maxlength="80" placeholder=" "><span>Nombre</span></label>
+      <label class="field"><input name="empresa" required autocomplete="organization" maxlength="120" placeholder=" "><span>Empresa</span></label>
+      <label class="field"><input name="correo" type="email" required autocomplete="email" maxlength="120" placeholder=" "><span>Correo</span></label>
+      <label class="field"><textarea name="mensaje" required rows="3" maxlength="2000" placeholder=" "></textarea><span>¿Qué te gustaría construir o mejorar?</span></label>
+      <p class="brief__map" id="brief-map" hidden></p>
+      <button class="btn btn--carbon btn--lg btn--block magnetic" type="submit">Conversemos sobre tu proyecto <i>↗</i></button>
+      <a class="btn btn--line btn--block" id="calendar-link" href="#contacto">Agendar una reunión <i>→</i></a>
+      <p class="brief__status" id="brief-status" role="status"></p>
     </form>
   </div>
 </section>
 
 </main>
 
-<footer class="foot">
+<footer class="foot" data-theme="light">
   <div class="wrap foot__row">
-    <a class="foot__logo" href="#inicio"><img src="assets/logo.png" alt="nuvanza." width="1319" height="279"></a>
+    <p class="foot__slogan">Inteligencia que impulsa <em>tu potencial.</em></p>
     <nav aria-label="Pie de página">
-      <a href="#servicios">Servicios</a><a href="#aplicaciones">Aplicaciones</a><a href="#metodo">Método</a><a href="#impacto">Mapa de piloto</a><a href="#contacto">Contacto</a>
+      <a href="#capacidades">Qué hacemos</a><a href="#en-accion">En acción</a><a href="#metodo">Método</a><a href="#mindset">Mindset</a><a href="#potential-map">Potential Map</a><a href="#contacto">Contacto</a>
     </nav>
   </div>
-  <a class="wrap foot__word" href="#inicio" aria-label="Volver al inicio"><img src="assets/logo.png" alt="" width="1319" height="279" loading="lazy"></a>
+  <a class="wrap foot__logo" href="#inicio" aria-label="Volver al inicio"><img src="assets/logo.png" alt="" width="1319" height="279" loading="lazy"></a>
   <div class="wrap foot__legal">
     <span>© 2026 Nuvanza</span>
     <span>Inteligencia artificial aplicada e ingeniería tecnológica</span>
-    <span>El potencial se demuestra, no se promete.</span>
+    <span>Logotipo: referencia provisional</span>
   </div>
 </footer>
 
