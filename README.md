@@ -56,3 +56,22 @@ Luego abre http://localhost:8000.
 - Logo: es una referencia provisional en raster, no se redibujó el definitivo.
 - X-Ray: falta el motor de Sofía. El brief ya está disponible en `window.NuvanzaXRay.brief()`, y `?xray=tuempresa.cl` precarga el campo.
 - Formulario y agenda: faltan los endpoints definitivos.
+
+## Skills de diseño (Claude Code)
+
+En `.claude/skills/` hay skills del proyecto que Claude Code carga al iniciar una sesión en este repositorio:
+
+- **Impeccable** (`pbakaus/impeccable`, commit fa4e80b, Apache 2.0). Se usa con
+  `/impeccable critique|audit|polish|bolder|typeset…`. Sus subagentes están en `.claude/agents/`. No se
+  instalaron sus hooks automáticos, que lanzarían el detector en cada edición. Si se quieren, se instala con
+  `npx impeccable install`.
+- **Wondel.ai** (`wondelai/skills`, commit 436074a, MIT). Se instaló una selección para sitio web:
+  - diseño y UX: refactoring-ui, ux-heuristics, web-typography, top-design, steve-jobs-design-review,
+    design-everyday-things, microinteractions, lean-ux, hooked-ux;
+  - conversión y mensaje: cro-methodology, conversion-optimization, storybrand-messaging, made-to-stick,
+    influence-psychology, hundred-million-offers, obviously-awesome, one-page-marketing, scorecard-marketing,
+    contagious, jobs-to-be-done, lean-analytics;
+  - rendimiento: high-perf-browser;
+  - recorridos guiados: create-website, improve-website, grow-website.
+
+`.claude/` está en `.vercelignore`, así que no se publica en la web.
