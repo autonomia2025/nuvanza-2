@@ -11,7 +11,7 @@ const TIMEOUT_MS = 8_000
 const MAX_BODY_BYTES = 1_500_000
 const MAX_REDIRECTS = 3
 const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308])
-const EXPOSED_HEADERS = ["content-type", "server", "x-powered-by", "x-generator"] as const
+const EXPOSED_HEADERS = ["content-type", "server", "x-powered-by", "x-generator", "cf-ray", "x-vercel-id", "x-nf-request-id", "x-amz-cf-id", "via"] as const
 
 type RobotsPolicy = { rules: RobotsRule[] } | { unavailable: "client" | "server" }
 export type RobotsCache = Map<string, Promise<RobotsPolicy>>
@@ -29,7 +29,7 @@ export interface SafeFetchResult {
   html: string
 }
 
-async function resolvePublicAddress(hostname: string, signal: AbortSignal) {
+export async function resolvePublicAddress(hostname: string, signal: AbortSignal) {
   signal.throwIfAborted()
   const resolver = new Resolver()
   const cancel = () => resolver.cancel()

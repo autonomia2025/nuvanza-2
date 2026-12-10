@@ -1,7 +1,9 @@
 import type { NextConfig } from "next"
+import { withWorkflow } from "workflow/next"
 
 const config: NextConfig = {
   poweredByHeader: false,
+  experimental: { useTypeScriptCli: false, workerThreads: true },
   async rewrites() {
     return {
       beforeFiles: [{ source: "/", destination: "/index.html" }],
@@ -30,4 +32,4 @@ const config: NextConfig = {
   },
 }
 
-export default config
+export default withWorkflow(config)

@@ -1,0 +1,62 @@
+import { describe, expect, it, vi } from "vitest"
+import { readRun, saveAnswers, saveEvent, saveLead, startRun } from "./api"
+import { createSlug } from "./api-input"
+import { xrayServices } from "./runtime"
+import { ReportSchema } from "./schemas"
+import { capabilityMatrix } from "./stages/capabilities"
+
+vi.mock("./runtime", async () => {
+  const { parseConfig } = await import("./config")
+  const { MemoryStore } = await import("./store/memory")
+  const config = parseConfig({ XRAY_INTERNAL_TOKEN: "mock-internal-token" })
+  const store = new MemoryStore()
+  return { xrayServices: () => ({ config, store, log: vi.fn() }) }
+})
+
+const request = (value: unknown) => new Request("https://nuvanza.cl/api/xray/runs", {
+  method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(value),
+})
+
+describe("X-Ray route handlers", () => {
+  it("rejects invalid JSON input and rejects unauthorized internal starts before network work", async () => {
+    expect((await startRun(request({ url: "empresa.cl", force: 1 }))).status).toBe(400)
+    expect((await startRun(request({ url: "http://127.0.0.1" }))).status).toBe(400)
+    expect((await startRun(request({ url: "empresa.cl" }), true)).status).toBe(401)
+    expect((await saveEvent(request({ slug: createSlug(), type: "lead_submitted" }))).status).toBe(400)
+  })
+
+  it("serves only public progress until consent unlocks the report and keeps costs private", async () => {
+    const { store } = xrayServices()
+    const slug = createSlug()
+    const run = await store.createRun({ slug, domain: "empresa.cl", targetUrl: "https://empresa.cl/",
+      ipHash: null, budgetUsd: 0.8, timeoutSeconds: 240, cacheDays: 14, dailyLimit: 10, monthlyLimit: 150 })
+    await store.startRun(run.id)
+    const source = { id: "S1", url: "https://empresa.cl/", title: "Empresa", origin: "site_fetch" as const,
+      retrievedAt: "2026-12-10T00:00:00Z" }
+    const claim = { text: "Arriendo de grúas", kind: "observed" as const, sourceIds: [source.id] }
+    const business = { name: claim, summary: claim, businessModel: claim, offerings: [], positioning: claim,
+      market: claim, location: claim, questions: [{ id: "q1", question: "¿Cómo se registra una solicitud?" }] }
+    await store.beginStage(run.id, "business", "test")
+    await store.saveStage(run.id, { name: "business", status: "done", model: "private-model", provider: "private-provider",
+      costUsd: 0.003, attempts: 1, searches: 0, tools: [], output: business }, [source])
+    const horizon = { objective: "Revisar arriendos", actions: ["Revisar formulario"], opportunityIds: [] }
+    const report = ReportSchema.parse({ business, executiveSummary: claim, capabilityMatrix: capabilityMatrix({}, []),
+      industry: [], competitors: [], technology: [], opportunities: [], solutions: [], validationQuestions: [], sources: [source],
+      stageNotes: [], roadmap: { shortTerm: horizon, mediumTerm: horizon, longTerm: horizon } })
+    await store.finishRun(run.id, "completed", { report })
+    expect((await saveAnswers(request({ answers: [{ questionId: "q2", text: "Dato" }] }), slug)).status).toBe(400)
+    expect((await saveAnswers(request({ answers: [{ questionId: "q1", text: "Dato" }] }), slug)).status).toBe(200)
+    expect((await store.getRun(run.id))?.answers[0]).toMatchObject({ kind: "user_provided" })
+
+    const locked = await readRun(slug)
+    expect(locked.headers.get("Cache-Control")).toBe("no-store")
+    expect(locked.headers.get("X-Robots-Tag")).toBe("noindex")
+    const result = await locked.json()
+    expect(result).toMatchObject({ status: "completed", firstFindings: { business }, questions: business.questions })
+    expect(result).not.toHaveProperty("report")
+    expect(JSON.stringify(result.stages)).not.toMatch(/cost|private-model|private-provider/)
+    expect((await saveLead(request({ email: "demo@mailinator.com", consent: true }), slug)).status).toBe(400)
+    expect((await saveLead(request({ email: "equipo@empresa.cl", consent: true }), slug)).status).toBe(200)
+    expect((await (await readRun(slug)).json()).report).toEqual(report)
+  })
+})

@@ -42,6 +42,11 @@ export const SiteHeadersSchema = z.strictObject({
   "server": z.string().max(2_048).optional(),
   "x-powered-by": z.string().max(2_048).optional(),
   "x-generator": z.string().max(2_048).optional(),
+  "cf-ray": z.string().max(2_048).optional(),
+  "x-vercel-id": z.string().max(2_048).optional(),
+  "x-nf-request-id": z.string().max(2_048).optional(),
+  "x-amz-cf-id": z.string().max(2_048).optional(),
+  via: z.string().max(2_048).optional(),
 })
 
 export const SitePageSchema = z.strictObject({
@@ -180,7 +185,7 @@ export const StageNameSchema = z.enum([
 ])
 
 export const StageStatusSchema = z.enum(["pending", "running", "done", "failed", "skipped", "skipped_budget"])
-export const RunStatusSchema = z.enum(["queued", "running", "completed", "failed"])
+export const RunStatusSchema = z.enum(["queued", "running", "completed", "failed", "budget_exhausted"])
 
 export const ResearchStageSchema = z.strictObject({
   name: StageNameSchema,
