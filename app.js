@@ -18,15 +18,15 @@ if (isChromium && CSS.supports('backdrop-filter', 'blur(2px)')) root.classList.a
 function ready() { body.classList.remove('is-loading'); body.classList.add('is-ready'); }
 if (reduced) ready();
 else {
-  const intro = $('.intro'), count = $('#intro-count');
-  const start = performance.now(), dur = 1200;
+  const intro = $('.intro'), fillBar = $('#intro-bar');
+  const start = performance.now(), dur = 1000;
   (function tick(now) {
     const p = clamp((now - start) / dur);
-    count.textContent = Math.round((1 - Math.pow(1 - p, 3)) * 100);
+    fillBar.style.transform = `scaleX(${1 - Math.pow(1 - p, 3)})`;
     if (p < 1) return requestAnimationFrame(tick);
     intro.classList.add('is-done');
-    setTimeout(ready, 250);
-    setTimeout(() => intro.remove(), 1300);
+    setTimeout(ready, 200);
+    setTimeout(() => intro.remove(), 1200);
   })(start);
 }
 
@@ -38,7 +38,7 @@ if (finePointer && !reduced) {
   $$('.magnetic').forEach(el => {
     el.addEventListener('pointermove', e => {
       const b = el.getBoundingClientRect();
-      el.style.transform = `translate(${(e.clientX - b.left - b.width / 2) * .18}px,${(e.clientY - b.top - b.height / 2) * .25}px)`;
+      el.style.transform = `translate(${(e.clientX - b.left - b.width / 2) * .16}px,${(e.clientY - b.top - b.height / 2) * .22}px)`;
     });
     el.addEventListener('pointerleave', () => { el.style.transform = ''; });
   });
@@ -51,182 +51,76 @@ document.addEventListener('pointermove', e => {
   g.style.setProperty('--gy', ((e.clientY - b.top) / b.height * 100) + '%');
 }, { passive: true });
 
-/* ---------- Portada: fondo líquido en WebGL ---------- */
+/* ---------- Líneas generativas (Brand Book · elementos gráficos) ---------- */
 const hero = $('.hero');
 let heroVisible = true;
 new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(hero);
 
-(function initGL() {
-  const canvas = $('#gl');
-  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
-  if (!gl) return;
-  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  const fs = `precision highp float;
-uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;
-vec2 h(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
-return mix(mix(dot(h(i),f),dot(h(i+vec2(1,0)),f-vec2(1,0)),u.x),mix(dot(h(i+vec2(0,1)),f-vec2(0,1)),dot(h(i+vec2(1,1)),f-vec2(1,1)),u.x),u.y);}
-float fbm(vec2 p){float v=0.,a=.55;mat2 R=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){v+=a*n(p);p=R*p*2.03;a*=.5;}return v;}
-void main(){
-  vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;
-  vec2 mm=(m-.5*r)/r.y;
-  float d=length(uv-mm);
-  float tt=t*.07;
-  uv.y+=s*.35;
-  vec2 q=vec2(fbm(uv*1.3+vec2(0.,tt)),fbm(uv*1.3+vec2(5.2,1.3)-tt));
-  vec2 w=uv+q*1.35+.22*exp(-d*3.2)*(uv-mm);
-  vec2 k=vec2(fbm(w*1.6+vec2(1.7,9.2)+tt*1.4),fbm(w*1.6+vec2(8.3,2.8)-tt));
-  float f=fbm(w*1.4+k*1.6);
-  float band=sin((w.x*1.6+w.y*1.1+f*5.)*2.4-t*.35);
-  float rib=pow(smoothstep(.55,1.,band),2.);
-  float g=smoothstep(-.25,.75,f+.15);
-  vec3 col=vec3(.03,.024,.024);
-  col=mix(col,vec3(.30,.07,.02),g*.9);
-  col=mix(col,vec3(1.,.42,.16),pow(g,2.6));
-  col+=vec3(1.,.76,.52)*rib*pow(g,1.5)*.6;
-  col+=vec3(1.,.42,.16)*.18*exp(-d*2.2);
-  col*=mix(.35,1.,smoothstep(-.95,.45,uv.x));
-  col*=smoothstep(1.7,.15,length(uv*vec2(.75,1.05)));
-  col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233))+t)*43758.5453)-.5)*.03;
-  gl_FragColor=vec4(col,1.);
-}`;
-  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
-  const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs);
-  if (!v || !f) return;
-  const prog = gl.createProgram(); gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-  gl.useProgram(prog);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(prog, 'p');
-  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = { r: gl.getUniformLocation(prog, 'r'), t: gl.getUniformLocation(prog, 't'), m: gl.getUniformLocation(prog, 'm'), s: gl.getUniformLocation(prog, 's') };
-  const scale = innerWidth < 700 ? .5 : .6;
-  const sm = { x: mouse.x, y: mouse.y };
-  const t0 = performance.now();
-  function frame(now) {
-    requestAnimationFrame(frame);
-    if (!heroVisible && hero.classList.contains('has-gl')) return;
-    const w = Math.round(canvas.clientWidth * scale), h = Math.round(canvas.clientHeight * scale);
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
-    const b = canvas.getBoundingClientRect();
-    sm.x = lerp(sm.x, mouse.x, .05); sm.y = lerp(sm.y, mouse.y, .05);
-    gl.uniform2f(U.r, w, h);
-    gl.uniform1f(U.t, reduced ? 12 : (now - t0) / 1000);
-    gl.uniform2f(U.m, (sm.x - b.left) * scale, (b.height - (sm.y - b.top)) * scale);
-    gl.uniform1f(U.s, clamp(-b.top / b.height));
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    hero.classList.add('has-gl');
-  }
-  requestAnimationFrame(frame);
-})();
-
-/* ---------- Esfera de vidrio con puntos ---------- */
-(function sphere() {
-  const cv = $('#sphere');
+function lines(cv, { ink, accent, count, amp }) {
   const ctx = cv.getContext('2d');
   if (!ctx) return;
-  const N = innerWidth < 700 ? 320 : 520;
-  const pts = [];
-  for (let i = 0; i < N; i++) {
-    const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), phi = i * 2.399963;
-    pts.push({ x: Math.cos(phi) * r, y, z: Math.sin(phi) * r, hot: Math.random() < .035, s: .6 + Math.random() * .9 });
-  }
-  const links = [];
-  for (let i = 0; i < N; i++) {
-    if (i % 2) continue;
-    let best = [], a = pts[i];
-    for (let j = 0; j < N; j++) {
-      if (j === i) continue;
-      const b = pts[j], d = (a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2;
-      best.push([d, j]);
-    }
-    best.sort((p, q) => p[0] - q[0]);
-    links.push([i, best[1 + (i % 3)][1]]);
-    if (i % 6 === 0) links.push([i, best[6][1]]);
-  }
-  let rotY = 0, rotX = -.32, vel = .0022, drag = null;
-  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', e => {
-    if (!drag) return;
-    vel = (e.clientX - drag.x) * .0009;
-    rotX = clamp(rotX + (e.clientY - drag.y) * .003, -1, 1);
-    drag = { x: e.clientX, y: e.clientY };
-  });
-  const end = () => { drag = null; };
-  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-  const proj = new Array(N);
-  let W = 0, H = 0, dpr = 1;
+  const host = cv.parentElement;
+  let visible = false, W = 0, H = 0, dpr = 1;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(host);
   function resize() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr;
   }
   addEventListener('resize', resize); resize();
+  const sm = { x: .5, y: .5 };
   const t0 = performance.now();
   function draw(now) {
-    requestAnimationFrame(draw);
-    if (!heroVisible) return;
-    if (cv.clientWidth !== W) resize();
-    const t = (now - t0) / 1000;
-    if (!drag) vel = lerp(vel, .0022, .02);
-    rotY += reduced ? 0 : vel;
-    const mx = (mouse.x / innerWidth - .5) * .25;
-    const cy = Math.cos(rotY + mx), sy = Math.sin(rotY + mx), cx = Math.cos(rotX), sx = Math.sin(rotX);
+    if (!reduced) requestAnimationFrame(draw);
+    if (!visible && !reduced) return;
+    if (cv.clientWidth !== W || cv.clientHeight !== H) resize();
+    const t = reduced ? 8 : (now - t0) / 1000;
+    const b = cv.getBoundingClientRect();
+    sm.x = lerp(sm.x, (mouse.x - b.left) / W, .04);
+    sm.y = lerp(sm.y, (mouse.y - b.top) / H, .04);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    const R = Math.min(W, H) * .38, ox = W / 2, oy = H / 2 + Math.sin(t * .6) * 6;
-
-    // cuerpo de vidrio
-    let g = ctx.createRadialGradient(ox - R * .35, oy - R * .45, R * .05, ox, oy, R * 1.02);
-    g.addColorStop(0, 'rgba(255,255,255,.30)'); g.addColorStop(.45, 'rgba(255,255,255,.07)'); g.addColorStop(1, 'rgba(255,255,255,.12)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ox, oy, R * 1.02, 0, 7); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.2; ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(ox, oy, R * .99, 0, 7); ctx.stroke();
-
-    for (let i = 0; i < N; i++) {
-      const p = pts[i];
-      const x1 = p.x * cy - p.z * sy, z1 = p.x * sy + p.z * cy;
-      const y2 = p.y * cx - z1 * sx, z2 = p.y * sx + z1 * cx;
-      proj[i] = [ox + x1 * R, oy + y2 * R, z2];
-    }
-    ctx.lineWidth = .7;
-    for (const [a, b] of links) {
-      const A = proj[a], B = proj[b], d = (A[2] + B[2]) / 2;
-      ctx.strokeStyle = `rgba(255,236,224,${.04 + .22 * (d + 1) / 2})`;
-      ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
-    }
-    for (let i = 0; i < N; i++) {
-      const [x, y, z] = proj[i], k = (z + 1) / 2, p = pts[i];
-      if (p.hot) {
-        ctx.fillStyle = `rgba(255,109,41,${.35 + .65 * k})`;
-        ctx.beginPath(); ctx.arc(x, y, 1.6 + 2 * k, 0, 7); ctx.fill();
-      } else {
-        ctx.fillStyle = `rgba(255,248,242,${.15 + .8 * k})`;
-        const s = (.5 + 1.4 * k) * p.s;
-        ctx.fillRect(x - s / 2, y - s / 2, s, s);
+    const step = Math.max(10, W / 90);
+    for (let i = 0; i < count; i++) {
+      const k = i / (count - 1);
+      const hot = i === Math.round(count * .62);
+      ctx.strokeStyle = hot ? accent : ink;
+      ctx.lineWidth = hot ? 1.4 : 1;
+      ctx.beginPath();
+      for (let x = -step; x <= W + step; x += step) {
+        const u = x / W;
+        const base = H * (.18 + k * .7) + (u - .5) * H * .32;
+        const d = Math.exp(-(((u - sm.x) * 3.2) ** 2) - (((base / H) - sm.y) * 3) ** 2);
+        const y = base
+          + Math.sin(u * 5.2 + t * .35 + k * 2.6) * amp * (.6 + k)
+          + Math.sin(u * 11 - t * .22 + i) * amp * .18
+          - d * amp * 1.6;
+        if (x < 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
+      ctx.stroke();
     }
-    // brillo especular
-    g = ctx.createRadialGradient(ox - R * .45, oy - R * .5, 0, ox - R * .45, oy - R * .5, R * .5);
-    g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ox, oy, R, 0, 7); ctx.fill();
-
-    // órbita con cometas
-    ctx.save(); ctx.translate(ox, oy); ctx.rotate(-.32);
-    ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.ellipse(0, 0, R * 1.42, R * .36, 0, 0, 7); ctx.stroke();
-    for (let c = 0; c < 3; c++) {
-      const base = (reduced ? 0 : t * .35) + c * 2.1;
-      for (let k = 0; k < 14; k++) {
-        const a = base - k * .03;
-        ctx.fillStyle = `rgba(255,${120 + k * 6},${60 + k * 8},${(1 - k / 14) * .9})`;
-        ctx.beginPath(); ctx.arc(Math.cos(a) * R * 1.42, Math.sin(a) * R * .36, 2.6 * (1 - k / 16), 0, 7); ctx.fill();
-      }
-    }
-    ctx.restore();
   }
   requestAnimationFrame(draw);
+}
+lines($('#hero-lines'), { ink: 'rgba(23,23,23,.07)', accent: 'rgba(255,89,38,.55)', count: 16, amp: 26 });
+lines($('#contact-lines'), { ink: 'rgba(247,245,240,.07)', accent: 'rgba(255,89,38,.5)', count: 14, amp: 22 });
+
+/* ---------- Escultura de la portada ---------- */
+(function heroSculpture() {
+  const vis = $('#hero-visual'), img = $('#hero-sculpture');
+  if (reduced) return;
+  const sm = { x: 0, y: 0 }, t0 = performance.now();
+  (function frame(now) {
+    requestAnimationFrame(frame);
+    if (!heroVisible) return;
+    const b = vis.getBoundingClientRect();
+    const tx = finePointer ? clamp((mouse.x - b.left) / b.width - .5, -.8, .8) : 0;
+    const ty = finePointer ? clamp((mouse.y - b.top) / b.height - .5, -.8, .8) : 0;
+    sm.x = lerp(sm.x, tx, .05); sm.y = lerp(sm.y, ty, .05);
+    const t = (now - t0) / 1000;
+    const s = clamp(-hero.getBoundingClientRect().top / innerHeight);
+    img.style.transform = `translate3d(${sm.x * -18}px,${Math.sin(t * .8) * 8 + sm.y * -12 - s * 60}px,0) rotate(${sm.x * 3}deg) scale(${1 + s * .08})`;
+  })(t0);
 })();
 
 /* ---------- Panel "en vivo" ---------- */
@@ -260,8 +154,8 @@ const navTargets = navLinks.map(a => $(a.getAttribute('href')));
 
 /* ---------- Manifiesto ---------- */
 const manifesto = $('[data-words]');
-const hot = ['taller,', 'bodega', 'planilla', 'innecesaria.'];
-manifesto.innerHTML = manifesto.textContent.trim().split(/\s+/).map(w => `<span class="w${hot.includes(w) ? ' hot' : ''}">${w}</span>`).join(' ');
+const em = ['todavía'], sig = ['resultados'];
+manifesto.innerHTML = manifesto.textContent.trim().split(/\s+/).map(w => `<span class="w${em.includes(w) ? ' em' : ''}${sig.includes(w) ? ' sig' : ''}">${w}</span>`).join(' ');
 const words = $$('.w', manifesto);
 
 /* ---------- Aplicaciones: hoy vs. con Nuvanza ---------- */
@@ -350,6 +244,7 @@ const steps = $$('.step');
 const methodBar = $('#method-bar');
 const reveal = $('.reveal-img');
 const frame = $('#reveal-frame');
+const revealCopy = $('#reveal-copy');
 
 function progress(el) {
   const b = el.getBoundingClientRect();
@@ -383,7 +278,7 @@ function onScroll() {
   frame.style.setProperty('--cx', ((desktop.matches ? 30 : 12) * (1 - e)) + '%');
   frame.style.setProperty('--cr', (40 * (1 - e)) + 'px');
   frame.style.setProperty('--cs', 1.25 - .25 * e);
-  frame.nextElementSibling.style.setProperty('--ts', .6 + .4 * e);
+  revealCopy.style.setProperty('--co', clamp((e - .45) / .45));
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 addEventListener('resize', onScroll);
@@ -524,24 +419,25 @@ updateEstimate(); updatePilot();
 
 /* ---------- Colección ---------- */
 const collection = [
-  ['expansion', 'Potencial', 'Cinta de vidrio naranja que se expande en dos bucles'],
-  ['inteligencia', 'Inteligencia', 'Esferas de vidrio conectadas por filamentos'],
-  ['ambicion', 'Ambición', 'Láminas de vidrio que ascienden en una espiral'],
-  ['colaboracion', 'Colaboración', 'Dos bandas de vidrio entrelazadas'],
-  ['transformacion', 'Transformación', 'Un cubo de vidrio se extiende hasta formar una gota'],
-  ['ingenieria', 'Ingeniería', 'Prismas de vidrio ensamblados con precisión']
+  ['expansion', 'Potencial', 'Cinta de vidrio naranja que se expande en dos bucles', 'Expansión'],
+  ['inteligencia', 'Inteligencia', 'Esferas de vidrio conectadas por filamentos', 'Conexiones'],
+  ['ambicion', 'Ambición', 'Láminas de vidrio que ascienden en una espiral', 'Elevación'],
+  ['colaboracion', 'Colaboración', 'Dos bandas de vidrio entrelazadas', 'Entrelazado'],
+  ['transformacion', 'Transformación', 'Un cubo de vidrio se extiende hasta formar una gota', 'Cambio de forma'],
+  ['ingenieria', 'Ingeniería', 'Prismas de vidrio ensamblados con precisión', 'Módulos precisos']
 ];
 collection.forEach(([f]) => { const i = new Image(); i.src = 'assets/' + f + '.webp'; });
 const img = $('#sculpture'), stageEl = $('#sculpture-stage'), tilt = $('#tilt');
 let current = 0, sculptVisible = false, sculptTimer = 0;
 function showPiece(offset) {
   current = (current + offset + collection.length) % collection.length;
-  const [file, title, alt] = collection[current];
+  const [file, title, alt, meaning] = collection[current];
   img.classList.add('is-out');
   setTimeout(() => {
     img.src = 'assets/' + file + '.webp';
     img.alt = alt;
     $('#piece').textContent = title;
+    $('#piece-meaning').textContent = meaning;
     $('#piece-n').textContent = String(current + 1).padStart(2, '0');
     img.classList.remove('is-out');
   }, reduced ? 0 : 320);
@@ -574,7 +470,7 @@ $('#brief').addEventListener('submit', e => {
 });
 
 /* ---------- Apariciones ---------- */
-const risers = $$('main section:not(.hero):not(.reveal-img) h2, .sub, .pilot__box, .form, .sim__panel, .pipeline, .faq details, .sculpture, .apps__panel');
+const risers = $$('main section:not(.hero):not(.reveal-img):not(.manifesto) h2, .sub, .pilot__box, .form, .sim__panel, .pipeline, .faq details, .sculpture, .apps__panel, .value__grid li');
 risers.forEach(el => el.classList.add('rise'));
 if (!reduced) {
   const io = new IntersectionObserver(entries => entries.forEach(en => {
