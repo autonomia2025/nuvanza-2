@@ -153,14 +153,29 @@ Cada escena tiene dos composiciones:
 
 | Activo | Escritorio | Móvil | Revisión |
 |---|---|---|---|
-| `mx-inventor` | 91 KB | 50 KB | Aprobado. Se recortó un 4,5 % para quitar el borde de placa antigua |
-| `mx-codice` | 144 KB | 95 KB | Aprobado. Sin escritura legible |
-| `mx-garaje` | 47 KB | 53 KB | Aprobado |
-| `mx-silicio` | 69 KB | 32 KB | Aprobado |
+| `mx-inventor` | 269 KB | 110 KB | Aprobado. Se recortó un 4,5 % para quitar el borde de placa antigua |
+| `mx-codice` | 414 KB | 221 KB | Aprobado. Sin escritura legible |
+| `mx-garaje` | 155 KB | 144 KB | Aprobado |
+| `mx-silicio` | 228 KB | 73 KB | Aprobado |
 
-Todas las imágenes son anónimas, en escala de grises y en WebP de calidad 76. Se reutilizan las mejores fotos previas:
+Todas las imágenes son anónimas y en escala de grises. Se reutilizan las mejores fotos previas:
 cancha, salida, fundador frente a la pizarra y equipo. Los originales están en `brand-assets/codex/` y los prompts en
-`brand-assets/codex/jobs.tsv`. `assets/img` pesa ahora 1,1 MB en total, con carga diferida fuera del hero.
+`brand-assets/codex/jobs.tsv`.
+
+### Resolución (HD)
+
+- Cada generación de Codex es **una sola fotografía a sangre**: nunca una cuadrícula, collage ni hoja de contactos.
+  La regla va en el prompt base de `brand-assets/codex/run.sh`. (Las hojas con varias imágenes que aparecen en las
+  revisiones son montajes nuestros para comparar, no salidas de Codex.)
+- La herramienta de imagen de Codex entrega como máximo 1672 × 941 (o 941 × 1672), aunque se pidan 4K. Se comprobó
+  pidiendo 3840 × 2160.
+- Por eso el sitio se exporta desde los PNG originales con `brand-assets/codex/export.py`:
+  - escritorio a 2560 px (método a 2400 px) y móvil a 1080 × 1920;
+  - remuestreo Lanczos con enfoque suave y WebP en calidad 86.
+  Antes se usaba calidad 76–78 y algunas fotos se habían reducido a 1600 px.
+- `assets/img` pesa 2,9 MB en total; todo lo que está fuera del hero carga en diferido.
+- Para más detalle real (no solo nitidez) haría falta un escalador con IA. Con los 8 créditos actuales de
+  Higgsfield no alcanza para las 17 imágenes.
 
 ## 8. Revisión del copy
 

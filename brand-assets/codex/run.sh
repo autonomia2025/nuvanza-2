@@ -9,7 +9,7 @@ gen() {
   brief="${brief//COLLECTION STYLE./$COLLECTION}"
   [ -f "$name.png" ] && return
   timeout 900 codex exec --skip-git-repo-check --sandbox workspace-write \
-    "Use your built-in image generation tool to create exactly ONE image and save it in the current directory as $name.png (copy it from wherever the tool stores it). Do not draw it with code. Do not ask questions. Brief: $brief When finished, print only the saved file path." \
+    "Use your built-in image generation tool to create exactly ONE single image: one clean photograph that fills the whole frame, at the highest resolution and quality the tool allows. Never a grid, collage, contact sheet, diptych, multiple panels, variations side by side or borders. Save it in the current directory as $name.png (copy it from wherever the tool stores it). Do not draw it with code. Do not ask questions. Brief: $brief When finished, print only the saved file path." \
     > "logs/$name.log" 2>&1 < /dev/null
   [ -f "$name.png" ] && echo "OK $name" || echo "FAIL $name"
 }

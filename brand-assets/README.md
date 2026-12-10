@@ -41,7 +41,8 @@ Generado en diciembre de 2026 con `codex exec`, iniciando sesión con la cuenta 
 ### Optimización para el sitio
 
 - Conversión a WebP (calidad aproximada de 80) con el ancho máximo de uso (960–1915 px).
-- Las fotografías de V4 se pasaron a escala de grises (WebP, calidad 78) y las de V5 a WebP en calidad 76. A `mx-inventor` se le recortó un 4,5 % por lado para quitar el borde de placa antigua.
+- Exportación HD: `python3 brand-assets/codex/export.py` genera `assets/img/` desde los PNG. Escritorio a 2560 px, móvil a 1080 × 1920 y WebP calidad 86, con Lanczos y enfoque suave. A `mx-inventor` se le recorta un 4,5 % por lado para quitar el borde de placa antigua.
+- Generación: `brand-assets/codex/run.sh` lee `jobs.tsv`. Cada generación es una sola fotografía a sangre, sin cuadrícula, collage ni paneles, y Codex entrega como máximo 1672 × 941.
 - En las piezas de la colección, el fondo se igualó al Ivory oficial con una ganancia por canal.
 
 ## v4/ — Imágenes retiradas del sitio
