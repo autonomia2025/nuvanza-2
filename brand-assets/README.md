@@ -11,20 +11,24 @@ Generado en diciembre de 2026 con `codex exec`, iniciando sesión con la cuenta 
 | hero-desktop.png | Portada (escritorio, 21:9) | Escultura en espacio brutalista |
 | hero-mobile.png | Portada (móvil, 9:16) | Escultura en espacio brutalista |
 | cierre-horizonte.png | Cierre / contacto | Escultura en salar al amanecer |
-| mindset-ingeniero.png | Mindset 01 | Fotografía B/N 35 mm |
-| mindset-cancha.png | Mindset 02 | Fotografía B/N 35 mm |
-| mindset-escala.png | Mindset 03 | Fotografía B/N 35 mm |
-| mindset-salida.png | Mindset 04 | Fotografía B/N 35 mm |
+| mindset-ingeniero.png | Mindset V5 · tiempo 2 (corte) | Fotografía B/N 35 mm |
+| mindset-cancha.png | Mindset V5 · tiempo 3 | Fotografía B/N 35 mm |
+| mindset-escala.png | (archivada en V5) | Fotografía B/N 35 mm |
+| mindset-salida.png | Mindset V5 · tiempo 3 (corte) | Fotografía B/N 35 mm |
 | mindset-manos.png | (archivada en V4) | Fotografía B/N 35 mm |
-| mindset-equipo.png | Mindset 05 (nueva en V4) | Fotografía B/N 35 mm |
-| mindset-taller.png | Mindset 06 | Fotografía B/N 35 mm |
+| mindset-equipo.png | Mindset V5 · tiempo 4 (corte) | Fotografía B/N 35 mm |
+| mindset-taller.png | (archivada en V5) | Fotografía B/N 35 mm |
 | metodo-terreno.png | Método (nueva en V4) | Fotografía B/N documental |
-| pieza-potencial.png | Soluciones · Agentes de IA | Vidrio naranja sobre marfil, 4:5 |
-| pieza-inteligencia.png | Soluciones · Inteligencia empresarial | Vidrio naranja sobre marfil, 4:5 |
-| pieza-ambicion.png | Método | Vidrio naranja sobre marfil, 4:5 |
-| pieza-colaboracion.png | Soluciones · Integraciones | Vidrio naranja sobre marfil, 4:5 |
-| pieza-transformacion.png | Soluciones · Automatización | Vidrio naranja sobre marfil, 4:5 |
-| pieza-ingenieria.png | Soluciones · Software a medida | Vidrio naranja sobre marfil, 4:5 |
+| mx-inventor-d/m.png | Mindset V5 · tiempo 0 (escritorio / móvil) | Laboratorio de inventor, estética de placa seca |
+| mx-codice-d/m.png | Mindset V5 · tiempo 1 | Taller renacentista con prototipo de ala |
+| mx-garaje-d/m.png | Mindset V5 · tiempo 2 | Garaje de fundadores, años 70 |
+| mx-silicio-d/m.png | Mindset V5 · tiempo 4 | Sala limpia de semiconductores |
+| pieza-potencial.png | (archivada en V5) | Vidrio naranja sobre marfil, 4:5 |
+| pieza-inteligencia.png | Nuvanza X-Ray (escultura escaneada) | Vidrio naranja sobre marfil, 4:5 |
+| pieza-ambicion.png | (archivada en V5) | Vidrio naranja sobre marfil, 4:5 |
+| pieza-colaboracion.png | (archivada en V5) | Vidrio naranja sobre marfil, 4:5 |
+| pieza-transformacion.png | (archivada en V5) | Vidrio naranja sobre marfil, 4:5 |
+| pieza-ingenieria.png | (archivada en V5) | Vidrio naranja sobre marfil, 4:5 |
 
 `hero-desktop.png` se generó antes como prueba suelta, con el mismo encargo que `hero-mobile` pero en formato 21:9.
 
@@ -37,9 +41,9 @@ Generado en diciembre de 2026 con `codex exec`, iniciando sesión con la cuenta 
 ### Optimización para el sitio
 
 - Conversión a WebP (calidad aproximada de 80) con el ancho máximo de uso (960–1915 px).
-- Las fotografías de V4 se pasaron a escala de grises (WebP, calidad 78).
+- Las fotografías de V4 se pasaron a escala de grises (WebP, calidad 78) y las de V5 a WebP en calidad 76. A `mx-inventor` se le recortó un 4,5 % por lado para quitar el borde de placa antigua.
 - En las piezas de la colección, el fondo se igualó al Ivory oficial con una ganancia por canal.
 
 ## v4/ — Imágenes retiradas del sitio
 
-Ya no las referencia el sitio y se conservan como archivo. Incluye `mindset-manos.webp`, que el refinamiento V4 reemplazó por `mindset-equipo`.
+Ya no las referencia el sitio y se conservan como archivo. Incluye `mindset-manos.webp` (reemplazada en V4) y, desde V5, `mindset-escala`, `mindset-taller` y las esculturas `pieza-ambicion`, `pieza-colaboracion`, `pieza-ingenieria`, `pieza-potencial` y `pieza-transformacion`. En V5, la colección vive en el hero, en el X-Ray (`pieza-inteligencia`) y en el cierre.

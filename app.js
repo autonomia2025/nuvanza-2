@@ -1,4 +1,4 @@
-/* Nuvanza — Website Refinement V4 · interacciones (sin dependencias) */
+/* Nuvanza — Website V5 · The Competitive Edge · interacciones (sin dependencias) */
 
 /* ---------------------------------------------------------------------------
    CONFIGURACIÓN — canales comerciales (placeholders configurables).
@@ -6,8 +6,9 @@
    formEndpoint  : URL que recibe un POST JSON con cada solicitud (CRM, Formspree, etc.)
    contactEmail  : correo comercial; si no hay endpoint se abre el cliente de correo
    calendarUrl   : enlace de agenda (Cal.com, Calendly, Google Calendar…)
-   sofiaEndpoint : futuro motor de Sofía. Recibirá el brief del Potential Map
-                   (sitio web, objetivos, áreas e ideas elegidas). Hoy no existe.
+   sofiaEndpoint : futuro motor de Sofía (agente de investigación). Recibe por POST
+                   el brief del X-Ray y puede responder oportunidades y preguntas
+                   (ver «NUVANZA X-RAY» más abajo). Hoy no existe: no se muestra nada inventado.
 --------------------------------------------------------------------------- */
 const CONFIG = {
   formEndpoint: '',
@@ -83,7 +84,7 @@ menuBtn.addEventListener('click', () => setMenu(menu.hidden));
 $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
 addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
 
-const mind = $('#nosotros');
+const mind = $('#mindset');
 function updateNav() {
   const y = scrollY, probe = 40;
   let theme = 'dark';
@@ -100,13 +101,16 @@ function updateNav() {
   navLinks.forEach((a, i) => a.classList.toggle('is-current', i === cur));
 }
 
+
 /* ==========================================================================
-   TECNOLOGÍA EN ACCIÓN — cuatro sistemas con pantalla realista
+   QUÉ CONSTRUIMOS — cinco capacidades, cada una con su sistema funcionando.
    Cada elemento con data-at aparece en ese paso; data-until lo retira;
    data-alt cambia su estado desde ese paso. Datos ficticios.
    ========================================================================== */
 const demos = [
-  { name: 'Comercial', app: 'Sistema comercial', kind: 'comercial',
+  { name: 'Agentes de IA', app: 'Sistema comercial · agente de IA', kind: 'comercial',
+    claim: 'Atienden, cotizan y gestionan a cualquier hora, conectados a tus sistemas.',
+    fix: 'Oportunidades que se enfrían y equipos atrapados en respuestas repetitivas.',
     steps: [
       { t: 'Llega una consulta', d: 'Un cliente escribe por WhatsApp a las 21:40, fuera del horario de oficina.' },
       { t: 'El agente entiende la solicitud', d: 'Identifica producto, cantidad y fecha de entrega sin que nadie lo lea antes.' },
@@ -133,7 +137,9 @@ const demos = [
         <div class="box box--sig" data-at="5"><small>Aprobación</small><b>Aprobada por el vendedor</b> · el agente puede enviarla</div>
         <div class="box box--dark" data-at="6"><small>Agenda del vendedor</small>Martes 10:00 · llamada con Comercial Ejemplo</div>
       </section>` },
-  { name: 'Gestión documental', app: 'Gestión documental', kind: 'documental',
+  { name: 'Automatización', app: 'Gestión documental automatizada', kind: 'documental',
+    claim: 'Lo que hoy se copia, se revisa y se reenvía a mano, ocurre solo.',
+    fix: 'Digitación, errores de copia y aprobaciones que se pierden en el correo.',
     steps: [
       { t: 'Llegan documentos dispersos', d: 'Facturas, órdenes, contratos y fotos entran por correo, portal y WhatsApp.' },
       { t: 'Los clasifica', d: 'Reconoce qué es cada documento y a qué caso pertenece.' },
@@ -161,37 +167,9 @@ const demos = [
         <p class="box" data-at="5"><small>Correo enviado al proveedor</small>Solicitamos el certificado vigente para completar el caso 2291.</p>
         <div class="box box--sig" data-at="6"><small>Compras</small><b>Decisión registrada:</b> aprobar 192 u. y pedir nota de crédito por la diferencia.</div>
       </section>` },
-  { name: 'Operaciones', app: 'Operaciones conectadas', kind: 'operaciones',
-    steps: [
-      { t: 'Entra un pedido', d: 'Un cliente compra tres productos en la tienda online.' },
-      { t: 'Se registra una sola vez', d: 'El pedido llega al ERP sin re-digitación, con cliente, productos y dirección.' },
-      { t: 'Reserva el stock', d: 'Descuenta inventario en tiempo real y detecta que un producto queda bajo el mínimo.' },
-      { t: 'Compras aprueba la reposición', d: 'El sistema prepara la orden de compra sugerida; una persona la aprueba.', h: 1 },
-      { t: 'Bodega prepara', d: 'El equipo recibe la lista de preparación ordenada por ubicación.' },
-      { t: 'El cliente sabe dónde está', d: 'El pedido sale a despacho y el cliente recibe el seguimiento sin tener que preguntar.' },
-      { t: 'Dirección ve el panorama', d: 'Un panel muestra pedidos, atrasos y alertas, con la causa probable de cada desvío.' }],
-    screen: `
-      <section class="pn board"><header class="pn__h"><b>Pedidos · hoy</b><span>Tablero de operaciones</span></header>
-        <div class="cols">
-          <div class="col"><h5>Recibido</h5><p class="ticket ticket--sig" data-at="0" data-until="3"><b>#5832 · Web</b>3 productos<span class="tag" data-at="1" style="display:inline-block;margin-top:6px">OV-1187 en ERP</span></p><p class="ticket mute"><b>#5831</b>Retiro en tienda</p></div>
-          <div class="col"><h5>Preparación</h5><p class="ticket mute"><b>#5829</b>2 productos</p><p class="ticket ticket--sig" data-at="4" data-until="4"><b>#5832 · Web</b>Lista por ubicación: pasillo 3, 7, 12</p></div>
-          <div class="col"><h5>Despacho</h5><p class="ticket ticket--sig" data-at="5" data-until="6"><b>#5832 · Web</b>Ruta norte · sale mañana</p></div>
-          <div class="col"><h5>Entregado</h5><p class="ticket mute"><b>#5824</b>Firmado</p><p class="ticket mute"><b>#5826</b>Firmado</p></div>
-        </div>
-      </section>
-      <section class="pn inv-pn"><header class="pn__h"><b>Inventario</b><span>Tiempo real</span></header>
-        <p class="meter"><span>Producto A</span><i style="--w:74%"></i></p>
-        <p class="meter"><span>Producto B</span><i style="--w:52%"></i></p>
-        <p class="meter" data-alt="2"><span>Producto C</span><i style="--w:34%;--w2:9%"></i></p>
-        <p class="box box--sig" data-at="3"><small>Orden de compra sugerida</small>Producto C · Proveedor Ejemplo · <b>aprobada por Compras</b></p>
-        <p class="msg msg--out" data-at="5">Tu pedido #5832 sale mañana. Puedes seguirlo aquí.<time>Mensaje al cliente</time></p>
-      </section>
-      <section class="pn dir-pn"><header class="pn__h"><b>Panel de dirección</b><span>Actualizado solo</span></header>
-        <div class="skel" data-at="0" data-until="5" data-quiet><i style="--w:72%"></i><i></i><i style="--w:56%"></i><span>Se actualiza con cada pedido</span></div>
-        <div class="kpis" data-at="6"><div>En curso<b>42</b></div><div>Por despachar<b>11</b></div><div>Atrasados<b>3</b></div></div>
-        <p class="alert" data-at="6"><b>Zona sur</b> concentra los atrasos de la semana. Causa probable: capacidad de ruta. Revisar.</p>
-      </section>` },
   { name: 'Software a medida', app: 'Plataforma propia', kind: 'software',
+    claim: 'Software propio para lo que ninguna herramienta estándar resuelve.',
+    fix: 'Operaciones sostenidas en planillas y procesos forzados a encajar en software genérico.',
     steps: [
       { t: 'El cliente pide en tu portal', d: 'Ingresa a un portal propio de tu empresa y describe lo que necesita.' },
       { t: 'Un configurador calcula la propuesta', d: 'Aplica tus reglas técnicas y de precios, que ninguna herramienta estándar conoce.' },
@@ -217,26 +195,96 @@ const demos = [
       <section class="pn phone-pn"><div class="phone"><h6>App de terreno · Jueves</h6>
         <div class="skel" data-at="0" data-until="2" data-quiet><i style="--w:72%"></i><i></i><i style="--w:56%"></i><span>Sin trabajos asignados</span></div>
         <div data-at="3" style="display:grid;gap:8px"><p class="check">Equipos instalados</p><p class="check">Prueba de funcionamiento</p><p class="check">Foto de cierre</p><p class="sign">Firma</p></div></div>
+      </section>` },
+  { name: 'Integraciones', app: 'Sistemas conectados', kind: 'operaciones',
+    claim: 'Tus sistemas comparten datos: cada dato se registra una sola vez.',
+    fix: 'Re-digitación entre tienda, ERP, CRM y planillas, y cifras que no cuadran entre áreas.',
+    steps: [
+      { t: 'Entra un pedido', d: 'Un cliente compra tres productos en la tienda online.' },
+      { t: 'Se registra una sola vez', d: 'El pedido llega al ERP sin re-digitación, con cliente, productos y dirección.' },
+      { t: 'Reserva el stock', d: 'Descuenta inventario en tiempo real y detecta que un producto queda bajo el mínimo.' },
+      { t: 'Compras aprueba la reposición', d: 'El sistema prepara la orden de compra sugerida; una persona la aprueba.', h: 1 },
+      { t: 'Bodega prepara', d: 'El equipo recibe la lista de preparación ordenada por ubicación.' },
+      { t: 'El cliente sabe dónde está', d: 'El pedido sale a despacho y el cliente recibe el seguimiento sin tener que preguntar.' },
+      { t: 'Cada sistema quedó al día', d: 'Tienda, ERP, inventario, compras y cliente comparten el mismo dato, sin que nadie lo copie.' }],
+    screen: `
+      <section class="pn board"><header class="pn__h"><b>Pedidos · hoy</b><span>Tablero de operaciones</span></header>
+        <div class="cols">
+          <div class="col"><h5>Recibido</h5><p class="ticket ticket--sig" data-at="0" data-until="3"><b>#5832 · Web</b>3 productos<span class="tag" data-at="1" style="display:inline-block;margin-top:6px">OV-1187 en ERP</span></p><p class="ticket mute"><b>#5831</b>Retiro en tienda</p></div>
+          <div class="col"><h5>Preparación</h5><p class="ticket mute"><b>#5829</b>2 productos</p><p class="ticket ticket--sig" data-at="4" data-until="4"><b>#5832 · Web</b>Lista por ubicación: pasillo 3, 7, 12</p></div>
+          <div class="col"><h5>Despacho</h5><p class="ticket ticket--sig" data-at="5" data-until="6"><b>#5832 · Web</b>Ruta norte · sale mañana</p></div>
+          <div class="col"><h5>Entregado</h5><p class="ticket mute"><b>#5824</b>Firmado</p><p class="ticket mute"><b>#5826</b>Firmado</p></div>
+        </div>
+      </section>
+      <section class="pn inv-pn"><header class="pn__h"><b>Inventario</b><span>Tiempo real</span></header>
+        <p class="meter"><span>Producto A</span><i style="--w:74%"></i></p>
+        <p class="meter"><span>Producto B</span><i style="--w:52%"></i></p>
+        <p class="meter" data-alt="2"><span>Producto C</span><i style="--w:34%;--w2:9%"></i></p>
+        <p class="box box--sig" data-at="3"><small>Orden de compra sugerida</small>Producto C · Proveedor Ejemplo · <b>aprobada por Compras</b></p>
+        <p class="msg msg--out" data-at="5">Tu pedido #5832 sale mañana. Puedes seguirlo aquí.<time>Mensaje al cliente</time></p>
+      </section>
+      <section class="pn dir-pn"><header class="pn__h"><b>Registro de integraciones</b><span>Hoy</span></header>
+        <div class="skel" data-at="0" data-until="0" data-quiet><i style="--w:72%"></i><i></i><i style="--w:56%"></i><span>Esperando eventos</span></div>
+        <div class="log">
+          <p data-at="1"><b>Tienda → ERP</b><span>OV-1187 ✓</span></p>
+          <p data-at="2"><b>ERP → Inventario</b><span>Stock reservado ✓</span></p>
+          <p data-at="3"><b>Inventario → Compras</b><span>OC sugerida ✓</span></p>
+          <p data-at="4"><b>ERP → Bodega</b><span>Lista de preparación ✓</span></p>
+          <p data-at="5"><b>Despacho → WhatsApp</b><span>Aviso al cliente ✓</span></p>
+        </div>
+        <p class="box box--dark" data-at="6"><small>Resultado del flujo</small>Un pedido, cinco sistemas al día y ningún dato digitado dos veces.</p>
+      </section>` },
+  { name: 'Inteligencia empresarial', app: 'Panel de dirección', kind: 'bi',
+    claim: 'Información dispersa convertida en decisiones a tiempo.',
+    fix: 'Reportes que llegan tarde y problemas que se descubren cuando ya costaron.',
+    steps: [
+      { t: 'Tus datos viven en lugares distintos', d: 'Ventas en el ERP, clientes en el CRM, despachos en una planilla y cobranza en facturación.' },
+      { t: 'Se unifican solos', d: 'Cada fuente se conecta una vez y se actualiza sin que nadie arme el reporte.' },
+      { t: 'Indicadores definidos contigo', d: 'Los que tu dirección realmente usa, calculados igual para todas las áreas.' },
+      { t: 'Detecta un cambio', d: 'Los atrasos de una zona suben por sobre lo habitual y el sistema avisa esa misma semana.' },
+      { t: 'Explica la causa probable', d: 'Cruza los datos y muestra dónde se concentra el problema.' },
+      { t: 'Dirección decide', d: 'Una persona define la acción y su responsable con la información completa.', h: 1 },
+      { t: 'Mide el efecto', d: 'El indicador se sigue contra el punto de partida para saber si la decisión funcionó.' }],
+    screen: `
+      <section class="pn"><header class="pn__h"><b>Fuentes de datos</b><span>4 sistemas</span></header>
+        <p class="src"><i>ERP</i><span>Ventas y pedidos<small>Sistema de gestión</small></span><em class="tag" data-at="1">Conectado ✓</em></p>
+        <p class="src"><i>CRM</i><span>Clientes<small>Ejecutivos y cuentas</small></span><em class="tag" data-at="1">Conectado ✓</em></p>
+        <p class="src"><i>XLS</i><span>Despachos<small>Planilla compartida</small></span><em class="tag" data-at="1">Conectado ✓</em></p>
+        <p class="src"><i>FAC</i><span>Cobranza<small>Facturación</small></span><em class="tag" data-at="1">Conectado ✓</em></p>
+        <p class="box" data-at="1"><small>Actualización</small>Automática, cada hora · sin reportes manuales</p>
+      </section>
+      <section class="pn"><header class="pn__h"><b>Panel de dirección</b><span>Semana 14</span></header>
+        <div class="skel" data-at="0" data-until="1" data-quiet><i style="--w:72%"></i><i></i><i style="--w:56%"></i><span>Esperando datos unificados</span></div>
+        <div class="kpis" data-at="2"><div>Pedidos del mes<b>1.284</b></div><div>Despachos a tiempo<b>87%</b></div><div>Cuentas vencidas<b>6</b></div></div>
+        <div class="bars" data-at="2" data-alt="3"><small style="font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)">Atrasos · zona sur · últimas 8 semanas</small><div><i style="--h:30%"></i><i style="--h:26%"></i><i style="--h:34%"></i><i style="--h:28%"></i><i style="--h:31%"></i><i style="--h:27%"></i><i style="--h:33%"></i><i style="--h:30%;--h2:86%"></i></div><p><span>S7</span><span>S14</span></p></div>
+        <p class="alert" data-at="3"><b>Zona sur:</b> los atrasos de esta semana están muy por sobre lo habitual.</p>
+        <p class="box" data-at="4"><small>Causa probable</small>Tres de cada cuatro atrasos comparten la ruta 7 de los jueves.</p>
+        <div class="box box--sig" data-at="5"><small>Decisión de dirección</small><b>Reforzar la ruta 7 los jueves.</b> Responsable: Operaciones.</div>
+        <p class="box box--dark" data-at="6"><small>Seguimiento</small>El indicador se compara cada semana con el punto de partida.</p>
       </section>` }
 ];
 
-const demoTabs = $('#demo-tabs'), demoList = $('#demo-list'), demoScreen = $('#demo-screen');
-const dPlay = $('#demo-play'), dPrev = $('#demo-prev'), dNext = $('#demo-next'), dProgress = $('#demo-progress');
-demoTabs.innerHTML = demos.map((d, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-controls="demo-screen">${d.name}</button>`).join('');
-const demoTabButtons = $$('button', demoTabs);
+const capList = $('#cap-list'), capInfo = $('#cap-info'), capStep = $('#cap-step'), capTicks = $('#cap-ticks');
+const demoScreen = $('#demo-screen');
+const dPlay = $('#demo-play'), dPrev = $('#demo-prev'), dNext = $('#demo-next');
+capList.innerHTML = demos.map((d, i) => `<button type="button" role="tab" id="cap-tab-${i}" aria-selected="${i === 0}" aria-controls="demo-screen"><b>${String(i + 1).padStart(2, '0')}</b>${d.name}</button>`).join('');
+const capButtons = $$('button', capList);
 let demo = 0, dIdx = 0, playing = !reduced, demoVisible = false, dClock = 0, dLast = 0;
 const STEP_MS = 4200;
 
 function setDemo(i) {
   demo = i;
   const d = demos[i];
-  demoTabButtons.forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+  capButtons.forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+  if (capList.scrollWidth > capList.clientWidth) capList.scrollTo({ left: capButtons[i].offsetLeft - capList.offsetLeft, behavior: reduced ? 'auto' : 'smooth' });
+  capInfo.innerHTML = `<p>${d.claim}</p><small><b>Resuelve</b>${d.fix}</small>`;
+  capInfo.style.animation = 'none'; void capInfo.offsetWidth; capInfo.style.animation = '';
+  demoScreen.setAttribute('aria-labelledby', `cap-tab-${i}`);
   demoScreen.innerHTML = `<div class="scr scr--${d.kind}"><div class="scr__bar"><b>${d.app}</b><span>Vista conceptual</span></div><div class="scr__body">${d.screen}</div><div class="scr__dots" aria-hidden="true"></div></div>`;
-  demoList.innerHTML = d.steps.map((s, k) => `<li><button type="button"><b>${String(k + 1).padStart(2, '0')}</b><strong>${s.t}</strong><p>${s.d}</p>${s.h ? '<em>Decide una persona</em>' : ''}</button></li>`).join('');
-  $$('button', demoList).forEach((b, k) => b.addEventListener('click', () => { setPlaying(false); showStep(k); }));
+  capTicks.innerHTML = d.steps.map((s, k) => `<button type="button" aria-label="Paso ${k + 1}: ${esc(s.t)}"></button>`).join('');
+  $$('button', capTicks).forEach((b, k) => b.addEventListener('click', () => { setPlaying(false); showStep(k); }));
   const scrBody = $('.scr__body', demoScreen), dots = $('.scr__dots', demoScreen);
-  const panels = $$(':scope > .pn', scrBody);
-  dots.innerHTML = panels.map(() => '<i></i>').join('');
+  dots.innerHTML = $$(':scope > .pn', scrBody).map(() => '<i></i>').join('');
   scrBody.addEventListener('scroll', () => syncDots(scrBody), { passive: true });
   showStep(0);
 }
@@ -247,9 +295,10 @@ function syncDots(scrBody) {
   dots.forEach((d, i) => d.classList.toggle('on', i === k));
 }
 function showStep(i) {
-  const d = demos[demo];
+  const d = demos[demo], s = d.steps[i];
   dIdx = i; dClock = 0;
-  $$('li', demoList).forEach((li, k) => { li.classList.toggle('is-now', k === i); li.classList.toggle('is-done', k < i); });
+  capStep.innerHTML = `<b>Paso ${i + 1} de ${d.steps.length}</b><strong>${s.t}</strong><p>${s.d}</p>${s.h ? '<em>Decide una persona</em>' : ''}`;
+  $$('button', capTicks).forEach((b, k) => { b.classList.toggle('done', k < i); b.style.setProperty('--p', k < i ? 1 : 0); b.setAttribute('aria-current', String(k === i)); });
   const scr = $('.scr', demoScreen);
   $$('[data-at]', scr).forEach(el => {
     const at = Number(el.dataset.at), until = el.dataset.until != null ? Number(el.dataset.until) : Infinity;
@@ -261,13 +310,12 @@ function showStep(i) {
   // Cada panel se desplaza hasta lo último que ocurrió; en móvil, la pantalla muestra ese panel
   const scrBody = $('.scr__body', scr);
   const now = $('.now', scr);
-  if (now) { const pn = now.closest('.pn'); if (pn) { const d = now.getBoundingClientRect().top - pn.getBoundingClientRect().top; if (d > pn.clientHeight - 60 || d < 0) pn.scrollTo({ top: pn.scrollTop + d - 40, behavior: reduced ? 'auto' : 'smooth' }); } }
+  if (now) { const pn = now.closest('.pn'); if (pn) { const dy = now.getBoundingClientRect().top - pn.getBoundingClientRect().top; if (dy > pn.clientHeight - 60 || dy < 0) pn.scrollTo({ top: pn.scrollTop + dy - 40, behavior: reduced ? 'auto' : 'smooth' }); } }
   if (phone.matches && now) {
     const pn = now.closest('.pn');
     if (pn && pn.parentElement === scrBody) scrBody.scrollTo({ left: pn.offsetLeft - 12, behavior: reduced ? 'auto' : 'smooth' });
   }
   syncDots(scrBody);
-  dProgress.style.transform = 'scaleX(0)';
   dPrev.disabled = i === 0 && demo === 0;
 }
 function nextStep() {
@@ -283,121 +331,163 @@ function setPlaying(p) {
   dPlay.textContent = p ? '❚❚' : '▶';
   dPlay.setAttribute('aria-label', p ? 'Pausar demostración' : 'Reproducir demostración');
 }
-demoTabButtons.forEach((b, i) => b.addEventListener('click', () => setDemo(i)));
+capButtons.forEach((b, i) => b.addEventListener('click', () => setDemo(i)));
+capList.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  e.preventDefault();
+  const n = (demo + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + demos.length) % demos.length;
+  setDemo(n); capButtons[n].focus();
+});
 dNext.addEventListener('click', () => { setPlaying(false); nextStep(); });
 dPrev.addEventListener('click', () => { setPlaying(false); prevStep(); });
 dPlay.addEventListener('click', () => setPlaying(!playing));
 setPlaying(playing);
 setDemo(0);
-new IntersectionObserver(([e]) => { demoVisible = e.isIntersecting; }, { threshold: .3 }).observe($('#demo'));
+new IntersectionObserver(([e]) => { demoVisible = e.isIntersecting; }, { threshold: .3 }).observe($('#cap'));
 (function demoLoop(t) {
   requestAnimationFrame(demoLoop);
   const dt = dLast ? t - dLast : 0; dLast = t;
   if (!playing || !demoVisible || document.hidden) return;
   dClock += Math.min(dt, 100);
-  dProgress.style.transform = `scaleX(${clamp(dClock / STEP_MS)})`;
+  const tick = $$('button', capTicks)[dIdx];
+  if (tick) tick.style.setProperty('--p', clamp(dClock / STEP_MS).toFixed(3));
   if (dClock >= STEP_MS) nextStep();
 })(0);
-// Desde cada solución: abrir su demostración
-$$('.svc__go[data-demo]').forEach(a => a.addEventListener('click', () => { setDemo(Number(a.dataset.demo)); setPlaying(!reduced); }));
 
 /* ==========================================================================
-   DIAGNÓSTICO — Nuvanza Potential Map
-   Biblioteca de oportunidades posibles (ideas generales, no análisis).
+   NUVANZA X-RAY — punto de entrada al diagnóstico empresarial.
+   Tres lentes en un solo recorrido: fricción → costo de lo manual (con datos
+   del visitante) → radiografía preliminar de lo que podríamos construir.
+   No inventa análisis: todo sale de lo que la persona responde.
+   Integración futura con Sofía: CONFIG.sofiaEndpoint recibe xrBrief() y puede
+   responder { oportunidades:[{titulo,detalle}], preguntas:[...] }.
    ========================================================================== */
-const GOALS = [['vender', 'Vender más'], ['atender', 'Atender mejor'], ['errores', 'Reducir errores'], ['volumen', 'Procesar más sin sumar carga'], ['decidir', 'Decidir con información'], ['ordenar', 'Ordenar la operación'], ['servicio', 'Crear un nuevo servicio']];
-const AREAS = [['atencion', 'Atención de clientes'], ['ventas', 'Ventas y cotizaciones'], ['documentos', 'Documentos'], ['pedidos', 'Pedidos e inventario'], ['facturacion', 'Facturación y cobranza'], ['reportes', 'Reportes'], ['coordinacion', 'Coordinación entre áreas'], ['planillas', 'Planillas']];
-const IDEAS = [
-  { id: 'agente-wa', c: 'Agente de IA', t: 'Agente que responde y cotiza por WhatsApp', d: 'Atiende a cualquier hora, consulta stock y condiciones y deja la cotización lista para que un vendedor la apruebe.', g: ['vender', 'atender'], a: ['atencion', 'ventas'] },
-  { id: 'seguimiento', c: 'Automatización', t: 'Seguimiento automático de cotizaciones', d: 'Cada cotización abierta recibe recordatorios y el vendedor sabe cuáles se están enfriando.', g: ['vender'], a: ['ventas'] },
-  { id: 'agente-atencion', c: 'Agente de IA', t: 'Agente de atención conectado a tus sistemas', d: 'Responde estados de pedido, horarios y preguntas frecuentes con información real, y deriva a una persona cuando hace falta.', g: ['atender', 'volumen'], a: ['atencion'] },
-  { id: 'portal', c: 'Software a medida', t: 'Portal de clientes', d: 'Tus clientes ven el estado de sus pedidos, documentos y solicitudes sin tener que preguntar.', g: ['atender', 'servicio'], a: ['atencion', 'pedidos'] },
-  { id: 'lectura', c: 'Automatización', t: 'Lectura automática de documentos', d: 'Facturas, órdenes y contratos se leen, se validan contra tus reglas y se registran sin digitación.', g: ['errores', 'volumen'], a: ['documentos', 'facturacion'] },
-  { id: 'conciliacion', c: 'Automatización', t: 'Conciliación de facturas y pagos', d: 'Cruza facturas, órdenes de compra y pagos, y muestra solo las diferencias que requieren revisión.', g: ['errores', 'volumen'], a: ['facturacion'] },
-  { id: 'cobranza', c: 'Agente de IA', t: 'Asistente de cobranza', d: 'Prioriza cuentas por cobrar, redacta recordatorios y avisa cuando un cliente necesita una conversación.', g: ['volumen', 'ordenar'], a: ['facturacion'] },
-  { id: 'expedientes', c: 'Software a medida', t: 'Gestor de expedientes', d: 'Cada caso con sus documentos, su estado y su responsable, en un solo lugar.', g: ['ordenar', 'errores'], a: ['documentos', 'coordinacion'] },
-  { id: 'stock', c: 'Automatización', t: 'Reserva de stock y alertas de quiebre', d: 'El inventario se actualiza con cada pedido y avisa antes de quedarse sin un producto.', g: ['volumen', 'errores'], a: ['pedidos'] },
-  { id: 'demanda', c: 'Inteligencia empresarial', t: 'Proyección de demanda', d: 'Anticipa qué reponer y cuándo, a partir de tu historial de ventas.', g: ['decidir', 'volumen'], a: ['pedidos'] },
-  { id: 'panel', c: 'Inteligencia empresarial', t: 'Panel de dirección con alertas', d: 'Indicadores que definimos contigo, actualizados solos, que avisan cuando algo cambia y explican la causa probable.', g: ['decidir'], a: ['reportes'] },
-  { id: 'reportes', c: 'Automatización', t: 'Reportes que se generan solos', d: 'El reporte semanal se arma desde las fuentes originales, sin copiar ni pegar.', g: ['decidir', 'errores'], a: ['reportes', 'planillas'] },
-  { id: 'app-planillas', c: 'Software a medida', t: 'Aplicación que reemplaza planillas críticas', d: 'Lo que hoy vive en una planilla compartida pasa a una aplicación con permisos, historial y validaciones.', g: ['ordenar', 'errores'], a: ['planillas', 'coordinacion'] },
-  { id: 'aprobaciones', c: 'Automatización', t: 'Flujos de aprobación entre áreas', d: 'Solicitudes y traspasos con responsables y plazos claros, en vez de cadenas de correo.', g: ['ordenar', 'volumen'], a: ['coordinacion'] },
-  { id: 'asistente', c: 'Agente de IA', t: 'Asistente interno con el conocimiento de la empresa', d: 'Responde a tu equipo sobre procedimientos, productos y políticas, citando las fuentes de tu empresa.', g: ['ordenar', 'atender'], a: ['coordinacion'] },
-  { id: 'terreno', c: 'Software a medida', t: 'Aplicación para equipos en terreno', d: 'Visitas, fotos, firmas y avances registrados desde el celular, conectados con la oficina.', g: ['servicio', 'ordenar'], a: ['coordinacion', 'pedidos'] },
-  { id: 'nuevo', c: 'Software a medida', t: 'Un servicio digital nuevo para tus clientes', d: 'Configuradores, cotizadores o plataformas que te permiten ofrecer algo que hoy no puedes.', g: ['servicio', 'vender'], a: ['ventas'] },
-  { id: 'integracion', c: 'Integración', t: 'Conectar los sistemas que ya usas', d: 'Que el CRM, el ERP, la tienda y las planillas compartan datos y cada dato se registre una sola vez.', g: ['errores', 'ordenar', 'decidir'], a: ['planillas', 'pedidos', 'reportes'] }
+const XR_AREAS = [
+  ['atencion', 'Atención y respuestas a clientes'], ['ventas', 'Ventas y cotizaciones'],
+  ['documentos', 'Documentos y facturas'], ['pedidos', 'Pedidos, inventario y despacho'],
+  ['reportes', 'Reportes y decisiones'], ['coordinacion', 'Coordinación entre áreas'],
+  ['planillas', 'Planillas y doble digitación'], ['terreno', 'Equipos en terreno']
 ];
-const STARTERS = ['agente-wa', 'lectura', 'panel', 'app-planillas', 'portal', 'integracion'];
-const pm = { mode: 'goal', goals: new Set(), areas: new Set(), picked: new Set() };
-const pmList = $('#pm-list'), pmCount = $('#pm-count'), pmPicked = $('#pm-picked'), pmWeb = $('#pm-web');
-const pmExplore = $('#pm-explore'), pmRequest = $('#pm-request'), pmBar = $('#pm-bar');
-const label = (arr, k) => (arr.find(x => x[0] === k) || [, k])[1];
+const XR_IDEAS = {
+  atencion: ['Agente de IA', 'Agente de atención conectado a tus sistemas', 'Responde estados, horarios y preguntas frecuentes con información real, y deriva a una persona cuando hace falta.'],
+  ventas: ['Agente de IA', 'Agente que responde y cotiza a cualquier hora', 'Consulta stock y condiciones, prepara la cotización y la deja lista para que un vendedor la apruebe.'],
+  documentos: ['Automatización', 'Lectura y validación automática de documentos', 'Facturas, órdenes y contratos se leen, se comparan con tus reglas y se registran sin digitación.'],
+  pedidos: ['Integración', 'Pedidos conectados de punta a punta', 'Tienda, ERP, inventario y despacho comparten el mismo dato y avisan antes de un quiebre.'],
+  reportes: ['Inteligencia empresarial', 'Panel de dirección con alertas', 'Indicadores definidos contigo, actualizados solos, que avisan cuando algo cambia y explican la causa probable.'],
+  coordinacion: ['Automatización', 'Flujos de aprobación entre áreas', 'Solicitudes y traspasos con responsables y plazos claros, en vez de cadenas de correo.'],
+  planillas: ['Software a medida', 'Aplicación que reemplaza planillas críticas', 'Lo que hoy vive en una planilla compartida pasa a una aplicación con permisos, historial y validaciones.'],
+  terreno: ['Software a medida', 'Aplicación para equipos en terreno', 'Visitas, fotos, firmas y avances registrados desde el celular, conectados con la oficina.']
+};
+const XR_START = ['ventas', 'documentos', 'reportes'];
+const xr = { q: '', web: '', desc: '', areas: new Set(), p: 0, h: 0, c: 0, step: 0 };
+const xrIntro = $('#xr-intro'), xrFlow = $('#xr-flow'), xrStartForm = $('#xr-start'), xrQ = $('#xr-q');
+const xrPanes = $$('.xr__pane', xrFlow), xrSteps = $$('#xr-steps li'), xrAreas = $('#xr-areas');
+const xrRequest = $('#xr-request'), xrResult = $('#xr-result');
+// Montos redondeados a miles: es una estimación, no una cifra contable
+const fmtCLP = n => new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(Math.round(n / 1000) * 1000);
+const fmtN = n => new Intl.NumberFormat('es-CL', { maximumFractionDigits: 0 }).format(n);
+const isWeb = s => /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(s.trim());
 
-function chipGroup(panel, items, set) {
-  panel.innerHTML = items.map(([k, l]) => `<button type="button" aria-pressed="false" data-k="${k}">${l}</button>`).join('');
-  $$('button', panel).forEach(b => b.addEventListener('click', () => {
-    const on = set.has(b.dataset.k);
-    on ? set.delete(b.dataset.k) : set.add(b.dataset.k);
-    b.setAttribute('aria-pressed', String(!on));
-    renderIdeas();
-  }));
-}
-chipGroup($('[data-panel="goal"]'), GOALS, pm.goals);
-chipGroup($('[data-panel="area"]'), AREAS, pm.areas);
-$$('.pm__modes button').forEach(b => b.addEventListener('click', () => {
-  pm.mode = b.dataset.mode;
-  $$('.pm__modes button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
-  $$('[data-panel]', pmExplore).forEach(p => { p.hidden = p.dataset.panel !== pm.mode; });
-  if (pm.mode === 'web') pmWeb.focus({ preventScroll: true });
-  renderIdeas();
+xrAreas.innerHTML = XR_AREAS.map(([k, l]) => `<button type="button" aria-pressed="false" data-k="${k}">${l}</button>`).join('');
+$$('button', xrAreas).forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.k, on = xr.areas.has(k);
+  if (!on && xr.areas.size >= 3) return;
+  on ? xr.areas.delete(k) : xr.areas.add(k);
+  b.setAttribute('aria-pressed', String(!on));
+  xrAreas.classList.toggle('is-max', xr.areas.size >= 3);
 }));
-function visibleIdeas() {
-  if (pm.mode === 'goal' && pm.goals.size) return [IDEAS.filter(x => x.g.some(g => pm.goals.has(g))), `${[...pm.goals].map(k => '«' + label(GOALS, k) + '»').join(' y ')}`];
-  if (pm.mode === 'area' && pm.areas.size) return [IDEAS.filter(x => x.a.some(a => pm.areas.has(a))), `${[...pm.areas].map(k => label(AREAS, k).toLowerCase()).join(', ')}`];
-  return [STARTERS.map(id => IDEAS.find(x => x.id === id)), ''];
-}
-function renderIdeas() {
-  const [list, ctx] = visibleIdeas();
-  pmCount.textContent = ctx ? `${list.length} ideas para ${ctx}` : 'Para empezar · ideas que suelen tener sentido en muchas empresas';
-  pmList.innerHTML = list.map((x, i) => `<li style="animation-delay:${reduced ? 0 : i * 40}ms"><div><small>${x.c}</small><h4>${x.t}</h4><p>${x.d}</p></div><button type="button" class="pm__pick" data-id="${x.id}" aria-pressed="${pm.picked.has(x.id)}">${pm.picked.has(x.id) ? 'Me interesa ✓' : 'Me interesa +'}</button></li>`).join('');
-  $$('.pm__pick', pmList).forEach(b => b.addEventListener('click', () => {
-    const id = b.dataset.id, on = pm.picked.has(id);
-    on ? pm.picked.delete(id) : pm.picked.add(id);
-    b.setAttribute('aria-pressed', String(!on));
-    b.textContent = !on ? 'Me interesa ✓' : 'Me interesa +';
-    updateBar();
-  }));
-  updateBar();
-}
-function updateBar() {
-  const n = pm.picked.size;
-  pmPicked.innerHTML = n ? `Elegiste <b>${n} ${n === 1 ? 'idea' : 'ideas'}</b>. Las revisaremos contigo en el diagnóstico.` : 'Marca las ideas que te interesan, o solicita el diagnóstico directamente.';
-}
-renderIdeas();
 
-/* El brief que recibirá Sofía (y hoy, el equipo comercial) */
-function pmBrief() {
+function xrGo(n) {
+  xr.step = n;
+  xrPanes.forEach(p => { p.hidden = Number(p.dataset.step) !== n; });
+  xrSteps.forEach((li, k) => { li.classList.toggle('is-now', k === n); li.classList.toggle('is-done', k < n); });
+  if (n === 1) xrCalc();
+  if (n === 2) xrMap();
+  // Mantiene el panel a la vista, justo bajo la barra de navegación
+  const ft = xrFlow.getBoundingClientRect().top;
+  if (ft < 60 || ft > innerHeight * .45) scrollTo({ top: ft + scrollY - (phone.matches ? 76 : 96), behavior: reduced ? 'auto' : 'smooth' });
+  const focusEl = $('h3, input', xrPanes[n]);
+  if (focusEl) { focusEl.setAttribute('tabindex', focusEl.tagName === 'H3' ? '-1' : focusEl.getAttribute('tabindex') || '0'); setTimeout(() => focusEl.focus({ preventScroll: true }), reduced ? 0 : 450); }
+}
+function xrStart(q) {
+  xr.q = q.trim();
+  xr.web = isWeb(xr.q) ? xr.q.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
+  xr.desc = xr.web ? '' : xr.q;
+  $('#xr-ctx').textContent = xr.q ? '· ' + xr.q : '· tu empresa';
+  xrIntro.hidden = true; xrFlow.hidden = false;
+  xrGo(0);
+}
+xrStartForm.addEventListener('submit', e => { e.preventDefault(); xrStart(xrQ.value); });
+$('#xr-close').addEventListener('click', () => { xrFlow.hidden = true; xrIntro.hidden = false; xrQ.focus({ preventScroll: true }); });
+$$('[data-go]', xrFlow).forEach(b => b.addEventListener('click', () => xrGo(Number(b.dataset.go))));
+// Prellenado desde un enlace: ?xray=tuempresa.cl
+const preset = new URLSearchParams(location.search).get('xray');
+if (preset) xrQ.value = preset.slice(0, 200);
+
+/* Lente 2 · costo de lo manual: solo aritmética con los datos de la persona */
+const num = el => { const v = parseFloat(String(el.value).replace(/\./g, '').replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
+function xrCalc() {
+  xr.p = Math.min(num($('#xr-p')), 500); xr.h = Math.min(num($('#xr-h')), 45); xr.c = num($('#xr-c'));
+  if (!xr.p || !xr.h) { xrResult.innerHTML = '<small>Tu cálculo</small><p>Completa personas y horas para ver cuánto tiempo de tu equipo se va hoy en trabajo manual.</p>'; return; }
+  const hMes = xr.p * xr.h * 4.33;
+  let html = `<small>Con tus datos</small><strong>≈ ${fmtN(hMes)} <em>horas al mes</em></strong><p>de tu equipo dedicadas a trabajo manual.</p>`;
+  if (xr.c) {
+    const cMes = xr.p * xr.c * (xr.h / 42);
+    html += `<div class="xr__money"><small>Lo que hoy cuesta ese tiempo</small><strong>≈ ${fmtCLP(cMes)} <em>al mes</em></strong><p>≈ ${fmtCLP(cMes * 12)} al año.</p></div>`;
+  }
+  xrResult.innerHTML = html;
+}
+['#xr-p', '#xr-h', '#xr-c'].forEach(s => $(s).addEventListener('input', xrCalc));
+$('#xr-c').addEventListener('blur', e => { const v = num(e.target); e.target.value = v ? fmtN(v) : ''; });
+
+/* Lente 3 · radiografía preliminar: lo que nos contaste → lo que podríamos construir */
+function xrBrief() {
+  const areas = [...xr.areas];
+  const ideas = (areas.length ? areas : XR_START).map(k => XR_IDEAS[k]);
   return {
-    sitioWeb: pmWeb.value.trim(),
-    objetivos: [...pm.goals].map(k => label(GOALS, k)),
-    areas: [...pm.areas].map(k => label(AREAS, k)),
-    ideas: [...pm.picked].map(id => IDEAS.find(x => x.id === id).t)
+    origen: 'Nuvanza X-Ray',
+    sitioWeb: xr.web, descripcion: xr.desc,
+    friccion: areas.map(k => XR_AREAS.find(a => a[0] === k)[1]),
+    costoManual: xr.p && xr.h ? { personas: xr.p, horasSemanalesPorPersona: xr.h, horasMes: Math.round(xr.p * xr.h * 4.33), costoMensualPorPersona: xr.c || null, costoMes: xr.c ? Math.round(xr.p * xr.c * (xr.h / 42)) : null } : null,
+    posibilidades: ideas.map(i => i[1])
   };
 }
-window.NuvanzaPotentialMap = { brief: pmBrief };
-
-$('#pm-go').addEventListener('click', () => {
-  const b = pmBrief();
-  const block = (h, items) => items.length ? `<div><h5>${h}</h5><ul>${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '';
-  const html = block('Quieres', b.objetivos) + block('Hoy te quita tiempo', b.areas) + block('Ideas que te interesan', b.ideas) + block('Sitio web', b.sitioWeb ? [b.sitioWeb] : []);
-  $('#pm-summary').innerHTML = html || '<p class="lead" style="margin:0">Aún no elegiste ideas. No importa: partimos desde tu operación y te ayudamos a priorizar.</p>';
-  if (b.sitioWeb && !pmRequest.web.value) pmRequest.web.value = b.sitioWeb;
-  pmExplore.hidden = true; pmBar.hidden = true; pmRequest.hidden = false;
-  $('#pm').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-  setTimeout(() => pmRequest.nombre.focus({ preventScroll: true }), reduced ? 0 : 600);
-});
-$('#pm-back').addEventListener('click', () => { pmExplore.hidden = false; pmBar.hidden = false; pmRequest.hidden = true; });
-
+window.NuvanzaXRay = { brief: xrBrief, start: xrStart };
+function xrMap() {
+  const b = xrBrief(), areas = [...xr.areas];
+  const rows = (areas.length ? areas : XR_START).map((k, i) => {
+    const [cap, t, d] = XR_IDEAS[k];
+    const from = areas.length ? XR_AREAS.find(a => a[0] === k)[1] : 'Punto de partida frecuente';
+    return `<li style="animation-delay:${reduced ? 0 : i * 120}ms"><span class="from">${esc(from)}</span><i class="arrow" aria-hidden="true"></i><span class="to"><small>${cap}</small><b>${t}</b><span>${d}</span></span></li>`;
+  }).join('');
+  const told = [
+    ['Empresa', b.sitioWeb || b.descripcion || 'Sin indicar'],
+    ['Fricción', b.friccion.length ? b.friccion.join(' · ') : 'Por definir juntos'],
+    ['Trabajo manual', b.costoManual ? `≈ ${fmtN(b.costoManual.horasMes)} h/mes` : 'Sin calcular'],
+    ...(b.costoManual && b.costoManual.costoMes ? [['Costo de ese tiempo', `≈ ${fmtCLP(b.costoManual.costoMes)}/mes`]] : [])
+  ].map(([k, v]) => `<p class="kv"><span>${k}</span><b>${esc(v)}</b></p>`).join('');
+  $('#xr-map').innerHTML = `<div class="xr__told"><h4>Lo que nos contaste</h4>${told}</div>
+    <div class="xr__build"><h4>Radiografía preliminar</h4><h3>Esto es lo que podríamos construir.</h3><p>${areas.length ? 'Posibilidades según lo que marcaste.' : 'No marcaste áreas: estos son puntos de partida frecuentes.'} Es una orientación, no un análisis de tu empresa.</p><ol class="xr__rows">${rows}</ol></div>`;
+  xrSofia(b);
+}
+/* Sofía: solo se consulta si existe un endpoint real; si no, se informa con honestidad */
+let sofiaAsked = '';
+async function xrSofia(b) {
+  if (!CONFIG.sofiaEndpoint) return;
+  const key = JSON.stringify(b);
+  if (key === sofiaAsked) return;
+  sofiaAsked = key;
+  const box = $('#xr-sofia');
+  box.innerHTML = '<b>Sofía · prototipo</b><p>Investigando tu empresa…</p>';
+  try {
+    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 15000);
+    const r = await fetch(CONFIG.sofiaEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: key, signal: ctrl.signal });
+    const j = r.ok ? await r.json() : null;
+    const ops = (j && j.oportunidades || []).slice(0, 4), qs = (j && j.preguntas || []).slice(0, 3);
+    if (!ops.length && !qs.length) throw 0;
+    box.innerHTML = '<b>Sofía · prototipo</b>' + (ops.length ? `<p>${ops.map(o => `<strong>${esc(o.titulo)}</strong> — ${esc(o.detalle || '')}`).join('<br>')}</p>` : '') + (qs.length ? `<p>Preguntas para la reunión: ${qs.map(esc).join(' · ')}</p>` : '');
+  } catch { box.innerHTML = '<b>Sofía</b><p>No pudimos completar la investigación automática. Nuestro equipo la hará antes de la reunión.</p>'; }
+}
 /* ==========================================================================
    ENVÍO DE SOLICITUDES — sin envíos simulados
    ========================================================================== */
@@ -434,17 +524,19 @@ async function submitLead(data, text, status, subject, file) {
   download(text, file);
   status.textContent = 'El canal de envío todavía no está configurado, así que no enviamos nada. Descargamos tu solicitud para que la compartas con Nuvanza.';
 }
-pmRequest.addEventListener('submit', e => {
+xrRequest.addEventListener('submit', e => {
   e.preventDefault();
-  const status = $('#pm-status');
-  if (!validate(pmRequest)) { status.textContent = 'Revisa los campos marcados: necesitamos nombre, empresa y un correo válido.'; return; }
-  const f = Object.fromEntries(new FormData(pmRequest));
-  const b = pmBrief(); b.sitioWeb = f.web || b.sitioWeb;
-  const data = { tipo: 'diagnostico', ...f, ...b };
-  const text = ['Solicitud de diagnóstico · Nuvanza Potential Map', `Nombre: ${f.nombre}`, `Empresa: ${f.empresa}`, `Correo: ${f.correo}`, `Sitio web: ${b.sitioWeb || '—'}`, '',
-    `Objetivos: ${b.objetivos.join(', ') || '—'}`, `Áreas: ${b.areas.join(', ') || '—'}`, `Ideas de interés: ${b.ideas.join('; ') || '—'}`, '', f.mensaje || ''].join('\n');
-  submitLead(data, text, status, 'Diagnóstico · ' + f.empresa, 'Nuvanza-diagnostico.txt');
-  if (CONFIG.sofiaEndpoint && b.sitioWeb) fetch(CONFIG.sofiaEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).catch(() => {});
+  const status = $('#xr-status');
+  if (!validate(xrRequest)) { status.textContent = 'Revisa los campos marcados: necesitamos nombre, empresa y un correo válido.'; return; }
+  const f = Object.fromEntries(new FormData(xrRequest));
+  const b = xrBrief();
+  const data = { tipo: 'x-ray', ...f, ...b };
+  const c = b.costoManual;
+  const text = ['Solicitud · Nuvanza X-Ray', `Nombre: ${f.nombre}`, `Empresa: ${f.empresa}`, `Cargo: ${f.cargo || '—'}`, `Correo: ${f.correo}`, '',
+    `Sitio web: ${b.sitioWeb || '—'}`, `Descripción: ${b.descripcion || '—'}`, `Fricción: ${b.friccion.join(', ') || '—'}`,
+    `Trabajo manual: ${c ? `${c.personas} personas × ${c.horasSemanalesPorPersona} h/semana ≈ ${c.horasMes} h/mes` + (c.costoMes ? ` · ≈ ${fmtCLP(c.costoMes)}/mes` : '') : '—'}`,
+    `Posibilidades revisadas: ${b.posibilidades.join('; ')}`].join('\n');
+  submitLead(data, text, status, 'X-Ray · ' + f.empresa, 'Nuvanza-X-Ray.txt');
 });
 const brief = $('#brief'), briefStatus = $('#brief-status'), cal = $('#calendar-link');
 if (CONFIG.calendarUrl) { cal.href = CONFIG.calendarUrl; cal.target = '_blank'; cal.rel = 'noopener'; }
@@ -458,36 +550,36 @@ brief.addEventListener('submit', e => {
 });
 
 /* ==========================================================================
-   MÉTODO
+   Apariciones con intención: preguntas, brecha y método
    ========================================================================== */
-const momentIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('lit'); }), { rootMargin: '0px 0px -45% 0px' });
-$$('.moment').forEach(m => reduced ? m.classList.add('lit') : momentIO.observe(m));
+const litIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add(e.target.id === 'gap' ? 'in' : 'lit'); litIO.unobserve(e.target); } }), { rootMargin: '0px 0px -38% 0px' });
+$$('.pains li, .moment, #gap').forEach(el => reduced ? el.classList.add(el.id === 'gap' ? 'in' : 'lit') : litIO.observe(el));
 
 /* ==========================================================================
-   MINDSET — escenas por desplazamiento, con barridos
+   MINDSET — cortes por desplazamiento: 9 planos, 6 tiempos del manifiesto
    ========================================================================== */
 const mFrames = $$('.mind__frame'), mScenes = $$('.scene');
 const mN = $('#mind-n'), mBar = $('#mind-bar');
-const mobilePos = [, '38% 50%', '78% 50%', '83% 50%', '68% 50%', '74% 50%', '50% 60%'];
-mFrames.forEach((f, i) => { if (mobilePos[i]) f.style.setProperty('--mpos', mobilePos[i]); });
-let scene = -1;
-function setScene(i) {
-  if (i === scene) return;
-  scene = i;
+const beats = mFrames.map(f => Number(f.dataset.beat));
+let frame = -1;
+function setFrame(i) {
+  if (i === frame) return;
+  frame = i;
+  const beat = beats[i];
   mFrames.forEach((f, k) => f.classList.toggle('on', k <= i));
-  mScenes.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
-  mN.textContent = String(i).padStart(2, '0');
-  mind.classList.toggle('is-final', i === mFrames.length - 1);
+  mScenes.forEach(s => { const on = Number(s.dataset.beat) === beat; s.classList.toggle('on', on); s.setAttribute('aria-hidden', String(!on)); });
+  mN.textContent = String(beat).padStart(2, '0');
+  mind.classList.toggle('is-final', beat === beats[beats.length - 1]);
 }
-setScene(0);
+setFrame(0);
 
 /* ==========================================================================
    Bucle de desplazamiento
    ========================================================================== */
 const heroMedia = $('#hero-media'), hero = $('.hero');
-const closeMedia = $('.close__media'), methodPhoto = $('.method__photo');
-const drift = $$('.svc__art img, .integ__art img, .method__art img');
+const closeBand = $('.close__band'), methodPhoto = $('.method__photo');
 function progress(el) { const b = el.getBoundingClientRect(); return clamp(-b.top / (b.height - innerHeight)); }
+const zoom = (el, prop) => { const b = el.getBoundingClientRect(); if (b.top < innerHeight && b.bottom > 0) el.style.setProperty(prop, (1.1 - .1 * clamp((innerHeight - b.top) / (innerHeight + b.height))).toFixed(4)); };
 let ticking = false;
 function onScroll() {
   ticking = false;
@@ -495,20 +587,11 @@ function onScroll() {
   if (!reduced) {
     const hb = hero.getBoundingClientRect();
     if (hb.bottom > 0) heroMedia.style.transform = `translate3d(0,${-hb.top * .28}px,0) scale(${1 + clamp(-hb.top / hb.height) * .08})`;
-    if (!phone.matches) drift.forEach(img => {
-      const r = img.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      img.style.setProperty('--py', (p * -60).toFixed(1) + 'px');
-      img.style.setProperty('--rot', (p * 7).toFixed(2) + 'deg');
-    });
-    const mb = methodPhoto.getBoundingClientRect();
-    if (mb.top < innerHeight && mb.bottom > 0) methodPhoto.style.setProperty('--mz', (1.12 - .12 * clamp((innerHeight - mb.top) / (innerHeight + mb.height))).toFixed(4));
-    const cb = closeMedia.getBoundingClientRect();
-    if (cb.top < innerHeight && cb.bottom > 0) closeMedia.style.setProperty('--cz', (1.12 - .12 * clamp((innerHeight - cb.top) / (innerHeight + cb.height))).toFixed(4));
+    zoom(methodPhoto, '--mz');
+    zoom(closeBand, '--cz');
   }
   const mp = progress(mind);
-  setScene(Math.min(mFrames.length - 1, Math.floor(mp * mFrames.length * .999)));
+  setFrame(Math.min(mFrames.length - 1, Math.floor(mp * mFrames.length * .999)));
   mBar.style.transform = `scaleX(${mp})`;
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -516,7 +599,7 @@ addEventListener('resize', onScroll);
 onScroll();
 
 /* ---------- Apariciones ---------- */
-const risers = $$('.sol__head .lead, .svc__body, .integ__body, .act__head .lead, .demo, .act__cta, .diag__head .lead, .pm, .diag__note, .method__head .lead, .moment, .method__cta, .faq details, .close__copy, .brief');
+const risers = $$('.edge__claim, .edge__ask p, .edge__ask .link, .build__head .lead, .cap, .build__foot, .xr__start, .xr__lenses, .xr__scan, .xr__note, .method__top .lead, .method__photo, .close__copy .lead, .close__alt, .brief, .faq details');
 risers.forEach(el => el.classList.add('rise'));
 if (!reduced) {
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .08, rootMargin: '0px 0px -6% 0px' });
