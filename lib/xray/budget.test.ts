@@ -39,3 +39,11 @@ describe("X-Ray budget", () => {
     await expect(checkAdmission(store, config)).rejects.toThrow(BudgetExceeded)
   })
 })
+
+describe("X-Ray storage on Vercel", () => {
+  it("refuses per-instance memory storage, whose limits would not hold across instances", () => {
+    expect(() => parseConfig({ VERCEL: "1" })).toThrow(/requires Supabase/)
+    expect(parseConfig({ VERCEL: "1", SUPABASE_URL: "https://x.supabase.co", SUPABASE_SECRET_KEY: "test" }).XRAY_STORE).toBe("supabase")
+    expect(parseConfig({}).XRAY_STORE).toBe("memory")
+  })
+})

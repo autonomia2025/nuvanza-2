@@ -20,7 +20,7 @@ Usa `.env.example` como referencia y configura las credenciales en el entorno de
 | `XRAY_RUN_TIMEOUT_S` | `240` | Plazo máximo desde la creación del run. |
 | `XRAY_CACHE_DAYS` | `14` | Vigencia de los datos públicos para reutilización y del enlace del run. |
 | `XRAY_MAX_RUNS_PER_IP_DAY` | `3` | Cuota de solicitudes por IP en el día UTC. Por dominio, se permiten hasta tres investigaciones frescas y un refresco forzado por día. |
-| `XRAY_STORE` | `supabase` con `SUPABASE_URL`, `memory` en los demás casos | Memory dura lo que dura el proceso. Supabase conserva el estado entre invocaciones. |
+| `XRAY_STORE` | `supabase` con `SUPABASE_URL`, `memory` en los demás casos | Memory dura lo que dura el proceso. Supabase conserva el estado entre invocaciones. En Vercel, `memory` se rechaza: X-Ray no corre sin Supabase, porque los límites de gasto y por IP no se sostendrían entre instancias. |
 | `XRAY_EXECUTOR` | `inline` | `inline` usa `after()`. `workflow` requiere Supabase y usa la integración de Next.js del SDK instalada en el repositorio. |
 | `XRAY_IP_HASH_SALT` | aleatoria por proceso con memory | Sal secreta para el HMAC de la IP. Obligatoria para el endpoint público con Supabase. En Vercel se usa el encabezado de IP de Vercel. Con otro proxy, sanitiza `X-Forwarded-For` en el ingreso. |
 | `XRAY_BOOKING_URL` | — | Destino opcional de la agenda. |
@@ -48,3 +48,16 @@ La prueba local con credenciales disponibles se ejecuta con `npx tsx scripts/xra
 Para revisar la interfaz localmente, ejecuta `XRAY_FIXTURE=1 npm run dev -- --webpack` y abre `/xray/r/demo`. La ruta de prueba está deshabilitada en producción y en Vercel. Las solicitudes de contacto del informe y los correos de espera por capacidad se guardan en `xray_followups`.
 
 Para generar las capturas JPEG y comprobar errores de consola y desbordamiento horizontal a 390 y 1440 px, inicia el servidor de revisión con `--port 3100` y ejecuta `NODE_PATH="$(npm root -g)" node scripts/xray-screenshots.cjs` con Playwright y Chromium disponibles. Las capturas se guardan en `docs/capturas-xray/`.
+
+## Configuración actual en Vercel (Production y Preview)
+
+| Variable | Valor |
+|---|---|
+| `XRAY_EXECUTOR` | `workflow` |
+| `XRAY_RUN_BUDGET_USD` | `0.40` (las corridas reales costaron entre US$0,10 y US$0,14) |
+| `XRAY_DAILY_BUDGET_USD` | `2` |
+| `XRAY_MONTHLY_BUDGET_USD` | `15` |
+| `XRAY_MAX_RUNS_PER_IP_DAY` | `2` |
+| `XRAY_INTERNAL_TOKEN`, `XRAY_IP_HASH_SALT` | generados al azar, marcados como sensibles |
+
+Faltan `OPENROUTER_API_KEY` (la ingresa el fundador en Vercel), `SUPABASE_URL` y `SUPABASE_SECRET_KEY`.

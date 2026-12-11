@@ -51,6 +51,10 @@ export function parseConfig(env: Record<string, string | undefined> = process.en
     }
   }
   const store = config.XRAY_STORE ?? (config.SUPABASE_URL ? "supabase" : "memory")
+  // In-memory budgets and rate limits reset per serverless instance, so they cannot protect the API on Vercel.
+  if (store === "memory" && env.VERCEL) {
+    throw new Error("X-Ray on Vercel requires Supabase storage for durable budgets and rate limits.")
+  }
   if (store === "supabase" && (!config.SUPABASE_URL || !config.SUPABASE_SECRET_KEY)) {
     throw new Error("Supabase store requires its server URL and secret key.")
   }
