@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto"
 import { BudgetExceeded, BudgetLedger } from "../budget"
 import type { Usage } from "../openrouter"
 import { StageNameSchema, type StageName } from "../schemas"
-import { StoreError, type Answer, type Attempt, type ConversionEvent, type FollowupIntent, type LeadInput, type NewRun, type Run, type Stage,
+import { StoreError, type Answer, type Attempt, type ConversionEvent, type FollowupIntent, type LeadInput, type NewRun, type PlanDeliveryStatus, type PlanFollowup, type Run, type Stage,
   type Store, type StoredSource, type TerminalStatus, type ContactRequest } from "./index"
 
 export class MemoryStore implements Store {
@@ -15,7 +15,12 @@ export class MemoryStore implements Store {
   private readonly attempts = new Map<string, Attempt & { runId: string; createdAt: string }>()
   private readonly limits = new Map<string, { expires: number; count: number }>()
   private readonly leads = new Map<string, LeadInput>()
-  private readonly followups = new Map<string, LeadInput>()
+  private readonly followups = new Map<string, LeadInput & { consentedAt: string }>()
+  private readonly planFollowups = new Map<string, PlanFollowup & {
+    reportConsentAt: string
+    marketingConsentAt: string | null
+    status: PlanDeliveryStatus
+  }>()
   private readonly events: { id: string; type: ConversionEvent }[] = []
 
   private run(id: string) {
@@ -206,12 +211,30 @@ export class MemoryStore implements Store {
     this.contactRequests.push(structuredClone(input))
   }
 
-  async saveFollowup(domain: string, input: LeadInput, runId?: string, intent: FollowupIntent = "contact") {
+  async saveFollowup(domain: string, input: LeadInput, runId?: string, intent: FollowupIntent = "contact", plan?: PlanFollowup) {
     const key = `${runId ?? domain}:${intent}:${input.email}`
     if (this.followups.has(key)) return false
-    this.followups.set(key, structuredClone(input))
+    const consentedAt = new Date().toISOString()
+    this.followups.set(key, structuredClone({ ...input, consentedAt }))
+    if (plan && runId) {
+      this.planFollowups.set(`${runId}:${plan.receipt}`, structuredClone({
+        ...plan, reportConsentAt: consentedAt, marketingConsentAt: plan.marketingConsent ? consentedAt : null, status: "pending",
+      }))
+    }
     if (runId) await this.addEvent(runId, intent === "report_email" ? "report_email_requested" : "contact_requested")
+    if (plan?.marketingConsent && runId) await this.addEvent(runId, "marketing_consent_given")
     return true
+  }
+
+  async getPlanDelivery(runId: string, receipt: string) {
+    return this.planFollowups.get(`${runId}:${receipt}`)?.status
+  }
+
+  async finishPlanDelivery(runId: string, receipt: string, status: Exclude<PlanDeliveryStatus, "pending">) {
+    const row = this.planFollowups.get(`${runId}:${receipt}`)
+    if (row?.status !== "pending") return
+    row.status = status
+    await this.addEvent(runId, status === "sent" ? "report_email_sent" : "report_email_failed")
   }
 
   async addEvent(id: string, type: ConversionEvent) {

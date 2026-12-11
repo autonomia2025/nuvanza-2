@@ -45,9 +45,11 @@ export const LeadSchema = z.strictObject({
   role: plainText(100).optional(),
   consent: z.literal(true),
   intent: z.enum(["contact", "capacity", "report_email"]).optional(),
+  marketingConsent: z.boolean().optional(),
+  turnstileToken: StartInput.shape.turnstileToken,
 })
 
-export const CapacityLeadSchema = LeadSchema.omit({ intent: true }).extend({ url: StartInput.shape.url })
+export const CapacityLeadSchema = LeadSchema.omit({ intent: true, marketingConsent: true, turnstileToken: true }).extend({ url: StartInput.shape.url })
 
 export const EventInput = z.strictObject({
   slug: SlugSchema,

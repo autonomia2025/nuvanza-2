@@ -4,7 +4,7 @@ import { resolvePrototype } from "../../../../components/prototype/model"
 import { LiquidSculpture } from "../../../../components/xray-visual/liquid-sculpture"
 import { emailOfferVisible, fixtureEnabled, reportCounts, resolveBookingUrl, secondsBetween } from "../../../../lib/xray/presentation"
 import { sourceNumbers } from "../../../../lib/xray/report-model"
-import { findVisibleRun } from "../../../../lib/xray/run-access"
+import { findVisibleRun, hasUnlockedReport } from "../../../../lib/xray/run-access"
 import { xrayServices } from "../../../../lib/xray/runtime"
 import { type Opportunity, type PrototypeConfig } from "../../../../lib/xray/schemas"
 import { ResearchCounts, XrayClose } from "../../_components/xray-close"
@@ -30,7 +30,7 @@ async function loadReport(slug: string) {
   const { store, config } = xrayServices()
   const run = await findVisibleRun(store, slug)
   if (!run) notFound()
-  if (!run.unlockedAt || run.status !== "completed" || !run.report) redirect(`/xray?run=${encodeURIComponent(slug)}`)
+  if (!hasUnlockedReport(run)) redirect(`/xray?run=${encodeURIComponent(slug)}`)
   return { report: run.report, prototype: run.prototype, domain: run.domain,
     createdAt: run.createdAt, completedAt: run.completedAt, bookingUrl: resolveBookingUrl(config.XRAY_BOOKING_URL), demo: false }
 }
@@ -76,6 +76,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
       </header>
       <ReportShell slug={slug} sections={sections} />
       <XrayClose slug={slug} seconds={secondsBetween(createdAt, completedAt)} bookingUrl={bookingUrl}
+        company={report.business.name.text.trim() || domain} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
         fixture={demo} emailOffer={emailOffer} />
     </main>
   </>

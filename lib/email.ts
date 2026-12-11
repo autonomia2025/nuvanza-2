@@ -1,5 +1,12 @@
 // Transactional email through Resend's HTTP API. Server-only: never import from client code.
-export type EmailMessage = { to: string; subject: string; text: string; replyTo?: string }
+export type EmailMessage = {
+  to: string
+  subject: string
+  text: string
+  html?: string
+  replyTo?: string
+  attachments?: { filename: string; content: string }[]
+}
 export type EmailSettings = { RESEND_API_KEY?: string; EMAIL_FROM?: string; NOTIFY_EMAIL_TO?: string }
 
 export function emailConfigured(settings: EmailSettings) {
@@ -17,7 +24,9 @@ export async function sendEmail(settings: EmailSettings, message: EmailMessage, 
     headers: { Authorization: `Bearer ${settings.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: settings.EMAIL_FROM, to: [message.to], subject: oneLine(message.subject, 160), text: message.text,
+      ...(message.html !== undefined ? { html: message.html } : {}),
       ...(message.replyTo ? { reply_to: message.replyTo } : {}),
+      ...(message.attachments?.length ? { attachments: message.attachments } : {}),
     }),
   })
   await response.body?.cancel()

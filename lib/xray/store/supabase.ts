@@ -4,7 +4,7 @@ import { createRedactor } from "../log"
 import type { XrayConfig } from "../config"
 import type { Usage } from "../openrouter"
 import { PrototypeConfigSchema, ReportSchema, StageNameSchema, type StageName } from "../schemas"
-import { StoreError, type Answer, type Attempt, type ConversionEvent, type FollowupIntent, type LeadInput, type NewRun, type Run, type Stage,
+import { StoreError, type Answer, type Attempt, type ConversionEvent, type FollowupIntent, type LeadInput, type NewRun, type PlanDeliveryStatus, type PlanFollowup, type Run, type Stage,
   type Store, type StoredSource, type TerminalStatus, type ContactRequest } from "./index"
 
 type RunRow = {
@@ -177,10 +177,20 @@ export class SupabaseStore implements Store {
     return { created: Boolean(this.checked(await this.db.rpc("xray_save_lead", { p_run: id, p_lead: input }), "save lead")) }
   }
 
-  async saveFollowup(domain: string, input: LeadInput, runId?: string, intent: FollowupIntent = "contact") {
-    return Boolean(this.checked(await this.db.rpc("xray_save_followup", {
-      p_domain: domain, p_run: runId ?? null, p_lead: { ...input, intent: runId ? intent : "capacity" },
+  async saveFollowup(domain: string, input: LeadInput, runId?: string, intent: FollowupIntent = "contact", plan?: PlanFollowup) {
+    return Boolean(this.checked(await this.db.rpc(plan ? "xray_save_followup_v2" : "xray_save_followup", {
+      p_domain: domain, p_run: runId ?? null, p_lead: { ...input, intent: runId ? intent : "capacity", ...plan },
     }), "save followup"))
+  }
+
+  async getPlanDelivery(runId: string, receipt: string) {
+    const row = this.checked(await this.db.from("xray_followups").select("plan_delivery_status")
+      .eq("run_id", runId).eq("id", receipt).maybeSingle(), "read plan delivery")
+    return (row?.plan_delivery_status ?? undefined) as PlanDeliveryStatus | undefined
+  }
+
+  async finishPlanDelivery(runId: string, receipt: string, status: Exclude<PlanDeliveryStatus, "pending">) {
+    this.checked(await this.db.rpc("xray_finish_plan_delivery", { p_run: runId, p_receipt: receipt, p_status: status }), "finish plan delivery")
   }
 
   async saveContactRequest(input: ContactRequest) {

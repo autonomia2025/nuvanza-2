@@ -13,7 +13,24 @@ export type LeadInput = { email: string; name?: string; company?: string; role?:
 export type ContactRequest = { name: string; company: string; email: string; message: string; freeProvider: boolean }
 export type FollowupIntent = "contact" | "report_email"
 export type ConversionEvent = "report_unlocked" | "lead_submitted" | "contact_requested" | "report_email_requested" | "booking_clicked" | "booking_completed"
-  | "report_opened" | "demo_opened" | "shared"
+  | "report_opened" | "demo_opened" | "shared" | "report_email_sent" | "report_email_failed" | "plan_downloaded" | "marketing_consent_given"
+export type ProspectContext = {
+  researchId: string
+  slug: string
+  domain: string
+  company: string
+  market: string | null
+  opportunities: { id: string; title: string }[]
+  firstInitiative: { id: string; title: string } | null
+  bookingOffered: boolean
+}
+export type PlanFollowup = {
+  receipt: string
+  marketingConsent: boolean
+  consentVersion: string
+  prospectContext: ProspectContext
+}
+export type PlanDeliveryStatus = "pending" | "sent" | "failed"
 export type StoredSource = Source & { excerpt?: string }
 export type Run = ResearchRun & {
   domain: string
@@ -65,7 +82,9 @@ export interface Store {
   settleAttempt(id: string, usage: Usage, outcome: Exclude<Attempt["outcome"], "pending">): Promise<void>
   saveAnswers(id: string, answers: Answer[]): Promise<void>
   saveLead(id: string, input: LeadInput): Promise<{ created: boolean }>
-  saveFollowup(domain: string, input: LeadInput, runId?: string, intent?: FollowupIntent): Promise<boolean>
+  saveFollowup(domain: string, input: LeadInput, runId?: string, intent?: FollowupIntent, plan?: PlanFollowup): Promise<boolean>
+  getPlanDelivery(runId: string, receipt: string): Promise<PlanDeliveryStatus | undefined>
+  finishPlanDelivery(runId: string, receipt: string, status: Exclude<PlanDeliveryStatus, "pending">): Promise<void>
   saveContactRequest(input: ContactRequest): Promise<void>
   addEvent(id: string, type: ConversionEvent): Promise<void>
 }

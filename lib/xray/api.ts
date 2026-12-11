@@ -1,6 +1,7 @@
-import { createHash } from "node:crypto"
+import { createHash, randomUUID } from "node:crypto"
 import { after } from "next/server"
 import { z } from "zod"
+import { reportConsentVersion } from "../../app/xray/_components/offer-copy"
 import { AnswersInput, CapacityLeadSchema, checkEmail, ContactInput, createSlug, EventInput, hashIp, LeadSchema, requestIp, StartInput, validBearer } from "./api-input"
 import { BudgetExceeded, checkAdmission } from "./budget"
 import { inlineExecutor } from "./executor/inline"
@@ -9,14 +10,16 @@ import { emailConfigured, oneLine, sendEmail } from "../email"
 import { SITE_URL } from "../site"
 import { createRedactor } from "./log"
 import { scrubContactData } from "./contact-scrub"
+import { sendPlanEmail } from "./plan/delivery"
+import { planModel } from "./plan/model"
 import { prepareTarget } from "./pipeline"
 import { emailOfferVisible, reportCounts } from "./presentation"
-import { findVisibleRun } from "./run-access"
+import { findVisibleRun, hasUnlockedReport } from "./run-access"
 import { xrayServices } from "./runtime"
 import { devProxyEnabled, resolvePublicAddress } from "./safe-fetch"
 import { BusinessProfileSchema, TechSignalSchema } from "./schemas"
 import { publicSources } from "./sources"
-import type { Store } from "./store"
+import type { PlanDeliveryStatus, ProspectContext, Store } from "./store"
 
 type Services = ReturnType<typeof xrayServices>
 type Route = (services: Services) => Promise<Response>
@@ -230,14 +233,52 @@ export function saveLead(request: Request, slug: string) {
     const data = await input(request, LeadSchema)
     const run = await runBySlug(store, slug)
     const lead = prepareLead(data, config)
-    if (data.intent === "contact" || data.intent === "report_email") {
-      const intent = data.intent
-      if (intent === "report_email" && !emailOfferVisible(process.env.XRAY_EMAIL_DELIVERY)) {
-        throw new ApiError(400, "invalid_input")
+    if (data.intent === "report_email") {
+      if (!emailOfferVisible(process.env.XRAY_EMAIL_DELIVERY)) throw new ApiError(400, "invalid_input")
+      if (!hasUnlockedReport(run)) throw new ApiError(403, "report_locked")
+      if (config.TURNSTILE_SECRET_KEY) await verifyTurnstile(data.turnstileToken, config.TURNSTILE_SECRET_KEY, requestIp(request))
+      if (!(await store.rateHit(`report_email:${run.id}`, 3_600, 5))) throw new ApiError(429, "rate_limited")
+      if (emailConfigured(config) && !(await store.rateAvailable("report_email:all", 86_400, 150))) {
+        throw new ApiError(429, "rate_limited")
       }
-      if (run.status !== "completed" || (intent === "contact" && !run.unlockedAt)) throw new ApiError(403, "report_locked")
-      if (!(await store.rateHit(`${intent}:${run.id}`, 3600, 5))) throw new ApiError(429, "rate_limited")
-      if (await store.saveFollowup(run.domain, lead, run.id, intent)) notifyLead(services, lead, run.domain, intent, run.slug)
+      const model = planModel(run.report, {
+        domain: run.domain, slug: run.slug, generatedAt: run.completedAt ?? run.createdAt, bookingUrl: config.XRAY_BOOKING_URL,
+      })
+      const prospectContext: ProspectContext = {
+        researchId: run.id, slug: run.slug, domain: run.domain, company: model.company, market: model.industry ?? null,
+        opportunities: model.opportunities.map(({ id }) => ({ id, title: run.report.opportunities.find((item) => item.id === id)!.title })),
+        firstInitiative: model.firstInitiative && { id: model.firstInitiative.id, title: model.firstInitiative.title },
+        bookingOffered: Boolean(model.bookingUrl),
+      }
+      const receipt = randomUUID()
+      const marketingConsent = data.marketingConsent === true
+      if (!(await store.saveFollowup(run.domain, { ...lead, company: model.company }, run.id, "report_email", {
+        receipt, marketingConsent, consentVersion: reportConsentVersion, prospectContext,
+      }))) return response({ saved: true })
+
+      notifyLead(services, { ...lead, company: model.company }, run.domain, "report_email", run.slug, marketingConsent)
+      after(async () => {
+        let status: Exclude<PlanDeliveryStatus, "pending"> = "failed"
+        try {
+          if (emailConfigured(config) && await store.rateHit("report_email:all", 86_400, 150)) {
+            await sendPlanEmail(config, model, lead)
+            status = "sent"
+          }
+        } catch {
+          services.log("plan email", new Error("Plan email delivery failed."))
+        }
+        try {
+          await store.finishPlanDelivery(run.id, receipt, status)
+        } catch {
+          services.log("plan email", new Error("Plan delivery result could not be saved."))
+        }
+      })
+      return response({ saved: true, receipt }, 202)
+    }
+    if (data.intent === "contact") {
+      if (run.status !== "completed" || !run.unlockedAt) throw new ApiError(403, "report_locked")
+      if (!(await store.rateHit(`contact:${run.id}`, 3600, 5))) throw new ApiError(429, "rate_limited")
+      if (await store.saveFollowup(run.domain, lead, run.id, "contact")) notifyLead(services, lead, run.domain, "contact", run.slug)
       return response({ saved: true })
     }
     if (data.intent === "capacity") {
@@ -249,6 +290,18 @@ export function saveLead(request: Request, slug: string) {
     const { created } = await store.saveLead(run.id, lead)
     if (created) notifyLead(services, lead, run.domain, undefined, run.slug)
     return response({ unlocked: true })
+  })
+}
+
+export function readPlanDelivery(request: Request, slug: string) {
+  return endpoint("read plan delivery", async ({ store }) => {
+    const receipt = z.uuidv4().safeParse(request.headers.get("x-plan-receipt"))
+    if (!receipt.success) throw new ApiError(404, "not_found")
+    const run = await runBySlug(store, slug)
+    if (!hasUnlockedReport(run)) throw new ApiError(403, "report_locked")
+    const status = await store.getPlanDelivery(run.id, receipt.data)
+    if (!status) throw new ApiError(404, "not_found")
+    return response({ status })
   })
 }
 
@@ -282,13 +335,14 @@ const leadLabels: Record<string, string> = {
   contact: "pidió una sesión", report_email: "pidió el informe por correo", capacity: "quiere ser avisado cuando haya cupo",
 }
 
-function notifyLead(services: Services, lead: ReturnType<typeof prepareLead>, domain: string, intent?: string, slug?: string) {
+function notifyLead(services: Services, lead: ReturnType<typeof prepareLead>, domain: string, intent?: string, slug?: string, marketingConsent?: boolean) {
   const { config, log } = services
   notifyTeam(services, `X-Ray · ${domain} ${leadLabels[intent ?? ""] ?? "desbloqueó su informe"}`, [
     `Dominio investigado: ${domain}`,
     `Correo: ${lead.email}${lead.freeProvider ? " (correo personal)" : ""}`,
     lead.name && `Nombre: ${lead.name}`, lead.role && `Cargo: ${lead.role}`, lead.company && `Empresa: ${lead.company}`,
     slug && `Informe: ${SITE_URL}/xray/r/${slug}`,
+    marketingConsent !== undefined && `Comunicaciones comerciales: ${marketingConsent ? "sí, autorizadas" : "no autorizadas"}`,
   ], lead.email)
   const webhook = config.XRAY_LEAD_WEBHOOK_URL
   if (webhook) {
@@ -297,7 +351,7 @@ function notifyLead(services: Services, lead: ReturnType<typeof prepareLead>, do
         const result = await fetch(webhook, {
           method: "POST", redirect: "error", cache: "no-store", signal: AbortSignal.timeout(5_000),
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...lead, domain, consent: true, intent }),
+          body: JSON.stringify({ ...lead, domain, consent: true, intent, marketingConsent }),
         })
         if (!result.ok) log("lead webhook", new Error(`Webhook HTTP ${result.status}.`))
         await result.body?.cancel()

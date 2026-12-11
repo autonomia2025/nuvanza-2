@@ -1,48 +1,150 @@
 .closing {
-  background: #ff5926;
-  color: #23150d;
+  background: var(--signal);
+  color: var(--carbon);
   scroll-margin-top: 70px;
 }
 .closingInner {
   width: min(100% - 48px, 1120px);
   margin-inline: auto;
   display: grid;
-  justify-items: start;
-  gap: 20px;
-  padding-block: clamp(48px, 8vw, 110px);
+  gap: clamp(26px, 4vw, 46px);
+  padding-block: clamp(48px, 8vw, 98px);
 }
-.closingMessage { min-width: 0; display: grid; justify-items: start; gap: 16px; }
+.closingMessage { min-width: 0; display: grid; justify-items: start; gap: 12px; }
 .closing h2 {
-  max-width: 15ch;
-  font-size: clamp(2.65rem, 5.4vw, 5rem);
-  font-weight: 590;
-  letter-spacing: -.072em;
+  max-width: 19ch;
+  font-size: clamp(2.6rem, 5.4vw, 5rem);
+  font-weight: 850;
+  letter-spacing: -.075em;
   line-height: .98;
 }
-.closing h2 em { font-size: 1.16em; white-space: nowrap; }
+.closing h2 em { font-size: 1.14em; white-space: nowrap; }
 .label {
   font: 620 .72rem/1.4 var(--mono);
-  letter-spacing: .1em;
+  letter-spacing: .12em;
   text-transform: uppercase;
 }
-.invitation { max-width: 43ch; font-size: clamp(1rem, 2vw, 1.4rem); line-height: 1.4; }
-.closing a.booking { background: #24170f; border-color: #24170f; color: #fff5ec; min-height: 54px; text-align: left; }
-.closing a.booking:hover { background: #42281b; border-color: #42281b; }
-.closing a.booking:focus-visible { outline-color: #24170f; }
-.contact, .email {
-  width: min(100%, 520px);
-  padding: 0 16px;
-  border: 1px solid #311a1161;
-  border-radius: 10px;
-  color: #24170f;
+.invitation { max-width: 48ch; font-size: clamp(1rem, 2vw, 1.27rem); line-height: 1.4; }
+.options { display: grid; grid-template-columns: minmax(0, 620px); gap: clamp(14px, 2vw, 24px); }
+.option {
+  background: var(--ivory);
+  color: var(--carbon);
+  border: 1px solid #fff9f0;
+  box-shadow: 0 14px 34px #61210d28;
+  border-radius: 9px;
+  padding: clamp(16px, 3vw, 32px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 19px;
 }
-.closingInner > :is(.contact, .email) { background: #fdf0e3; padding-inline: clamp(16px, 2vw, 24px); }
-.contact[open], .email[open] { background: var(--paper); padding-bottom: 16px; }
-.contact summary, .email summary { padding-block: 11px; min-height: 44px; }
-.email summary { padding-block: 16px; }
-.email summary strong { font-size: clamp(1rem, 1.6vw, 1.25rem); line-height: 1.25; }
-.email summary span { display: block; max-width: 48ch; margin-top: 8px; font-size: .9rem; font-weight: 450; }
-.first30 { max-width: 62ch; font-size: .82rem; }
+.option h3 {
+  font-size: clamp(1.65rem, 2.9vw, 2.65rem);
+  font-weight: 850;
+  letter-spacing: -.062em;
+  line-height: 1;
+  max-width: 17ch;
+}
+.planDetails {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(78px, 116px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 2vw, 20px);
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d8d6d0;
+}
+.planCover {
+  min-width: 0;
+  padding: 10px 8px 8px;
+  border-radius: 3px;
+  display: grid;
+  gap: 4px;
+  color: var(--ivory);
+  background: var(--carbon);
+  box-shadow: 3px 4px #d8d6d0;
+}
+.coverLabel { font: 580 .48rem/1.2 var(--mono); color: var(--signal); letter-spacing: .07em; }
+.planCover strong { font-size: clamp(.9rem, 2.1vw, 1.42rem); font-weight: 900; line-height: 1; letter-spacing: -.075em; }
+.coverSubtitle { font-size: .57rem; line-height: 1.1; font-weight: 680; }
+.coverSubtitle em { color: var(--signal); }
+.horizon {
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  align-items: end;
+  gap: 1px;
+  height: 21px;
+  padding-bottom: 1px;
+  border-bottom: 1px solid #86817a;
+}
+.horizon i { background: #d8d6d0; opacity: .68; }
+.horizon i:nth-child(n+22) { background: var(--signal); opacity: 1; }
+.coverCompany { font-size: .54rem; line-height: 1.18; }
+.benefits { display: grid; gap: 7px; padding: 0; margin: 0; list-style: none; }
+.benefits li {
+  position: relative;
+  padding-left: 17px;
+  font-size: clamp(.88rem, 1.3vw, 1rem);
+  line-height: 1.4;
+}
+.benefits li::before {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  left: 0;
+  top: .5em;
+  background: var(--signal-ink);
+}
+.strategy { background: #fffaf2; }
+.first30 {
+  width: 100%;
+  display: grid;
+  gap: 6px;
+  padding: 15px 17px;
+  background: #eee6d9;
+  border-left: 3px solid var(--signal);
+  font-size: .91rem;
+  line-height: 1.5;
+}
+.first30 .label { color: var(--signal-ink); }
+.first30Title { font-size: 1.18rem; font-weight: 820; letter-spacing: -.03em; }
+.closing a.booking {
+  background: var(--carbon);
+  border-color: var(--carbon);
+  color: var(--ivory);
+  min-height: 48px;
+  max-width: 100%;
+  justify-content: space-between;
+  text-align: left;
+}
+.closing a.booking:hover { background: #3a2a21; border-color: #3a2a21; }
+.closing :is(a, button, input, summary):focus-visible { outline: 2px solid #812a0e; outline-offset: 3px; }
+.contact {
+  width: 100%;
+  padding-inline: 12px;
+  border: 1px solid #d8d6d0;
+  border-radius: 4px;
+}
+.contact[open] { padding-bottom: 12px; }
+.contact summary { padding-block: 10px; min-height: 44px; }
+.emailForm, .delivery { width: 100%; }
+.emailForm input:not([type=checkbox]) { min-height: 44px; }
+.emailName label { display: block; }
+.emailName input { display: block; margin-top: 6px; }
+.emailForm fieldset > div:has(input[type=checkbox]) { align-items: start; align-content: center; }
+.emailForm label[for] { display: inline-flex; min-height: 44px; align-items: center; }
+.emailForm a { display: inline-flex; align-items: center; min-height: 44px; color: var(--signal-ink); }
+.marketing { border-top: 1px solid #d8d6d0; padding-top: 9px; }
+.delivery { padding: 13px 15px 5px; background: #eee6d9; border-left: 3px solid var(--signal); }
+.download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--signal-ink);
+  font-weight: 690;
+}
 .counts {
   display: grid;
   grid-template-columns: repeat(4, minmax(min-content, 1fr));
@@ -53,16 +155,8 @@
 .counts dt { font-size: clamp(.72rem, 1.45vw, .86rem); line-height: 1.15; white-space: nowrap; }
 .counts dd { font: italic 400 clamp(1.75rem, 4vw, 3.5rem)/.9 var(--serif); color: #80290f; }
 
-@media (min-width: 1024px) {
-  .closingInner {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    grid-template-areas: "message support" "terms support";
-    gap: 24px clamp(32px, 5vw, 80px);
-    align-items: start;
-  }
-  .closingMessage { grid-area: message; }
-  .closingInner > :is(.email, .contact) { grid-area: support; margin-top: 32px; }
-  .first30 { grid-area: terms; }
+@media (min-width: 840px) {
+  .options[data-pair] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .counts { grid-template-columns: repeat(2, minmax(min-content, 1fr)); }
@@ -71,5 +165,8 @@
 }
 @media (max-width: 520px) {
   .closingInner { width: calc(100% - 36px); }
-  .closing h2 { max-width: 13ch; }
+  .closing h2 { max-width: 15ch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .closing :is(a, button, input, summary) { transition: none; }
 }

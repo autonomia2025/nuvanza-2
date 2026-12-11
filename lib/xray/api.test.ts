@@ -69,12 +69,7 @@ describe("X-Ray route handlers", () => {
       expect((await saveLead(request(email), slug)).status).toBe(400)
       vi.stubEnv("XRAY_EMAIL_DELIVERY", "1")
       expect((await saveLead(request({ ...email, consent: false }), slug)).status).toBe(400)
-      const record = vi.spyOn(store, "addEvent")
-      try {
-        expect(await (await saveLead(request(email), slug)).json()).toEqual({ saved: true })
-        expect(await (await saveLead(request(email), slug)).json()).toEqual({ saved: true })
-        expect(record.mock.calls.filter(([, type]) => type === "report_email_requested")).toHaveLength(1)
-      } finally { record.mockRestore() }
+      expect((await saveLead(request(email), slug)).status).toBe(403)
       expect((await store.getRun(run.id))?.unlockedAt).toBeNull()
     } finally { vi.unstubAllEnvs() }
     expect((await saveLead(request({ email: "equipo@empresa.cl", consent: true }), slug)).status).toBe(200)

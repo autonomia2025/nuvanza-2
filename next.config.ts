@@ -1,8 +1,15 @@
 import type { NextConfig } from "next"
 import { withWorkflow } from "workflow/next"
 
+const planFiles = ["./lib/xray/plan/fonts/**/*", "./public/assets/logo-light.png", "./docs/xray/plan-30-dias/contenido-fundador.md"]
+
 const config: NextConfig = {
   poweredByHeader: false,
+  serverExternalPackages: ["@react-pdf/renderer"],
+  outputFileTracingIncludes: {
+    "/api/xray/runs/*/lead": planFiles,
+    "/xray/r/*/plan": planFiles,
+  },
   experimental: { useTypeScriptCli: false, workerThreads: true },
   async redirects() {
     // Public pages of the previous nuvanza.cl site that Google still has indexed.
@@ -43,7 +50,7 @@ const config: NextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       {
-        source: "/xray/r/:slug",
+        source: "/xray/r/:slug/:document(plan)?",
         headers: [{ key: "Referrer-Policy", value: "no-referrer" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
