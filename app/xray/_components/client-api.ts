@@ -1,4 +1,6 @@
 import type { BusinessProfile, RunStatus, Source, StageName, StageStatus, TechSignal, ValidationQuestion } from "../../../lib/xray/schemas"
+import type { LiveFindings } from "../../../lib/xray/live-findings"
+import type { reportCounts } from "../../../lib/xray/presentation"
 
 export type Progress = {
   status: RunStatus
@@ -10,7 +12,10 @@ export type Progress = {
   answersReceived: boolean
   failure?: string
   stages: { name: StageName; status: StageStatus; durationMs?: number; reason?: "budget" }[]
-  firstFindings: { business: BusinessProfile; technology: TechSignal[]; sources: Source[] } | null
+  firstFindings: { business: BusinessProfile | null; technology: TechSignal[]; sources: Source[] } | null
+  live?: LiveFindings
+  liveSources?: Source[]
+  counts?: ReturnType<typeof reportCounts>
   questions: ValidationQuestion[]
 }
 

@@ -14,12 +14,11 @@ export function Matrix({ model, company }: { model: Model; company: string }) {
   if (!model.capabilities.length) return <p>Sin datos disponibles para construir la matriz.</p>
   return <div className={styles.matrixGroup}>
     <h3>Capacidades digitales observables</h3>
-    <p id="matrix-note">La comparación se limita a lo detectado en las páginas consultadas. {unread.length > 0 &&
-      `Sin lectura directa de ${new Intl.ListFormat("es").format(unread)}. Las menciones externas sirven como referencia, y sus capacidades quedan «sin dato».`
-      }</p>
+    <p id="matrix-note">La comparación se limita a las páginas consultadas.</p>
     <div className={styles.legend} aria-label="Leyenda">
       {Object.entries(statusLabel).map(([key, label]) => <span key={key}><b data-status={key}>{statusMark[key as CapabilityStatus]}</b> {label}</span>)}
     </div>
+    <p className={styles.scrollHint}>Desliza la tabla para comparar →</p>
     <div className={styles.matrixScroll} tabIndex={0} role="region" aria-label="Matriz de capacidades con desplazamiento horizontal">
       <table className={styles.matrix} aria-describedby="matrix-note">
         <thead><tr><th scope="col">Capacidad</th>{labels.map((name, i) => <th scope="col" key={i}>{name}</th>)}</tr></thead>
@@ -36,6 +35,10 @@ export function Matrix({ model, company }: { model: Model; company: string }) {
           </tr>)}</tbody>
       </table>
     </div>
+    {unread.length > 0 && <details className={styles.disclosure}>
+      <summary>Alcance de la comparación</summary>
+      <p>Sin lectura directa de {new Intl.ListFormat("es-CL").format(unread)}. Las menciones externas sirven como referencia y sus capacidades quedan «sin dato».</p>
+    </details>}
     <details className={styles.disclosure}>
       <summary>Evidencia de la matriz</summary>
       <div className={styles.rows}>{model.capabilities.map(({ id, label, cells }) => {
@@ -80,10 +83,20 @@ export function ImpactMap({ model }: { model: Model }) {
 
 export function SolutionFlow({ flow }: { flow: Report["solutions"][number]["flow"] }) {
   return <ol className={styles.solutionFlow}>
-    {flow.map(({ title, description }, index) => <li key={index}>
-      <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><h4>{title}</h4><p>{description}</p>
+    {flow.map(({ title }, index) => <li key={index}>
+      <span aria-hidden="true">{index + 1}</span><h4>{title}</h4>
     </li>)}
   </ol>
+}
+
+export function ScoreBars({ impact, effort }: { impact: number; effort: number }) {
+  return <span className={styles.scoreBars}>
+    {([["Impacto", impact], ["Esfuerzo", effort]] as const).map(([label, value]) =>
+      <span key={label} className={styles.scoreBar} data-measure={label}>
+        <span>{label} <b>{value}/5</b></span>
+        <span aria-hidden="true" className={styles.barTrack}>{scale.map((step) => <i key={step} data-filled={step <= value} />)}</span>
+      </span>)}
+  </span>
 }
 
 export function OpportunityLinks({ items }: { items: Model["opportunities"] }) {
@@ -100,8 +113,10 @@ export function Horizons({ roadmap, model }: { roadmap: Report["roadmap"]; model
       <p className={base.eyebrow}><span /> {title}</p>
       <h3>{objective}</h3>
       <Evidence kind="ai_hypothesis" ids={model.contextSources(opportunityIds)} numbers={model.numbers} />
-      <ul>{actions.map((action, i) => <li key={i}>{action}</li>)}</ul>
-      <OpportunityLinks items={model.linkedOpportunities(opportunityIds)} />
+      <details className={styles.disclosure}><summary>Acciones ({actions.length})</summary>
+        <ul>{actions.map((action, i) => <li key={i}>{action}</li>)}</ul>
+        <OpportunityLinks items={model.linkedOpportunities(opportunityIds)} />
+      </details>
     </li>)}
   </ol>
 }

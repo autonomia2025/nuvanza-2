@@ -3,13 +3,12 @@
 import { useEffect, useState, type FormEvent } from "react"
 import { errorMessage, post, RequestError, type Progress } from "./client-api"
 import { LeadForm } from "./lead-form"
-import { FirstFindings, Questions, StageList } from "./progress"
+import { inProgress, ProgressDeck } from "./progress"
 import { Turnstile } from "./turnstile"
 import base from "../xray.module.css"
 import styles from "./experience.module.css"
 
 type Recent = { reuse: string; canForce: boolean; ageDays: number }
-const inProgress = (status: Progress["status"]) => status === "queued" || status === "running"
 
 function ScanFigure() {
   return <figure className={styles.scan} aria-hidden="true">
@@ -24,7 +23,9 @@ function ScanFigure() {
   </figure>
 }
 
-export function Experience({ initialUrl, initialSlug, siteKey }: { initialUrl: string; initialSlug: string; siteKey?: string }) {
+export function Experience({ initialUrl, initialSlug, siteKey }: {
+  initialUrl: string; initialSlug: string; siteKey?: string
+}) {
   const [url, setUrl] = useState(initialUrl)
   const [slug, setSlug] = useState(initialSlug)
   const [progress, setProgress] = useState<Progress>()
@@ -159,50 +160,7 @@ export function Experience({ initialUrl, initialSlug, siteKey }: { initialUrl: s
     </main>
   )
 
-  const active = Boolean(progress && inProgress(progress.status))
-  const reportUrl = `/xray/r/${encodeURIComponent(slug)}`
-  const privatePath = `/xray?run=${encodeURIComponent(slug)}`
-  const failure = progress?.status === "failed" ? new RequestError(progress.failure ?? "failed").message : undefined
-  const questionsOpen = progress?.stages.find(({ name }) => name === "opportunities")?.status === "pending"
-  const terminalNeedsTitle = progress?.status === "budget_exhausted" ? "Alcanzamos la capacidad de hoy"
-    : failure ? "Investigación interrumpida" : "Tu investigación"
-  return (
-    <main id="contenido" className={`${base.wrap} ${styles.run}`}>
-      <header className={styles.runHead}>
-        <p className={base.eyebrow}><span /> {progress?.domain ?? "Nuvanza X-Ray"}</p>
-        <h1 className={base.heading}>{active ? <>Investigación <em>en curso.</em></> : terminalNeedsTitle}</h1>
-        {active && <p className={base.bodyLead}>Si sales de esta página, la investigación sigue en el servidor. Guarda el enlace privado para retomarla.</p>}
-        {!progress && !pollError && <p role="status" className={base.muted}>Consultando el estado de la investigación…</p>}
-        {(active || progress?.status === "completed") && <div>
-          <p className={base.eyebrow}>Enlace privado de la investigación</p>
-          <a className={styles.privateLink} href={privatePath}>{privatePath} ↗</a>
-        </div>}
-        {pollError && <p role="status" className={base.error}>{pollError}</p>}
-        {pollError && !progress && <div className={styles.actions}>
-          <button className={base.secondary} onClick={() => setRetryCount((count) => count + 1)}>Consultar de nuevo</button>
-          <button className={base.textButton} onClick={reset}>Volver al inicio</button>
-        </div>}
-        {failure && <><p className={base.error} role="alert">{failure}</p><button className={base.secondary} onClick={reset}>Volver al inicio</button></>}
-      </header>
-      {progress && <div className={styles.runGrid} data-active={active}>
-        <div>
-          {progress.firstFindings && <FirstFindings findings={progress.firstFindings} />}
-          {active && (questionsOpen || progress.answersReceived) && progress.questions.length > 0 &&
-            <Questions key={slug} slug={slug} questions={progress.questions} received={progress.answersReceived} />}
-          {progress.status === "completed" && <section className={styles.block} aria-labelledby="unlock">
-            <h2 id="unlock">Tu informe está listo</h2>
-            {progress.unlocked ? <a className={base.button} href={reportUrl}>Abrir mi informe →</a> : <>
-              <p>Usa tu correo profesional para desbloquear el informe completo.</p>
-              <LeadForm slug={slug} mode="unlock" />
-            </>}
-          </section>}
-          {progress.status === "budget_exhausted" && <section className={styles.block}>
-            <h2>Deja tu correo</h2><p>Puedes dejar tu correo para un posible seguimiento.</p>
-            <LeadForm slug={slug} mode="capacity" />
-          </section>}
-        </div>
-        <StageList progress={progress} active={active} />
-      </div>}
-    </main>
-  )
+  return <ProgressDeck key={slug} slug={slug} progress={progress}
+    privatePath={`/xray?run=${encodeURIComponent(slug)}`} pollError={pollError} onReset={reset}
+    onRetry={() => setRetryCount((count) => count + 1)} />
 }

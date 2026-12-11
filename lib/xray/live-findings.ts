@@ -32,8 +32,9 @@ export function liveFindings(stages: Stage[], sources: StoredSource[]) {
   const opportunityIds = new Set(opportunities.map(({ id }) => id))
   const solutions = (readOutput(stages, "solutions")?.solutions ?? [])
     .slice(0, 4)
-    .map(({ id, title, archetype, opportunityIds: ids }) => ({
+    .map(({ id, title, archetype, flow, opportunityIds: ids }) => ({
       id, title, archetype, opportunityIds: ids.filter((opportunityId) => opportunityIds.has(opportunityId)),
+      previewSteps: flow.slice(0, 3).map(({ title }) => title),
     }))
 
   return { competitors, industry, opportunities, solutions }

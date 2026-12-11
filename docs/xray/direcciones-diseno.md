@@ -1,6 +1,6 @@
 # Direcciones visuales de X-Ray
 
-El laboratorio reconstruye tres cortes con el informe de Nuvanza. Los tiempos de los dos primeros cortes se miden desde la primera fuente registrada. El cierre usa 140 s como dato de laboratorio.
+El laboratorio del Paso A reconstruyó tres cortes con el informe de Nuvanza. Los tiempos de los dos primeros cortes se medían desde la primera fuente registrada. El cierre usaba 140 s como dato de laboratorio.
 
 ## A · Laboratorio líquido
 
@@ -21,3 +21,13 @@ El laboratorio reconstruye tres cortes con el informe de Nuvanza. Los tiempos de
 **Vidrio y movimiento.** El vidrio es esmerilado, con un borde fino que conserva la separación entre texto e imagen. Al cierre, un velo breve se retira de la vitrina. La fotografía y las citas quedan disponibles con el movimiento desactivado.
 
 **Tipografía y marca.** Instrument Serif itálica lleva el titular y la duración. Geist sostiene la lectura y Geist Mono identifica citas y puntajes. La composición recoge el marfil y la voz editorial de la landing, con el naranja concentrado en la escultura y los datos destacados.
+
+## Dirección elegida y construida
+
+**Cristal editorial**, con la matriz impacto × esfuerzo y el cierre naranja de Laboratorio líquido. La presentación ocupa la ventana y sigue las etapas de la investigación. La escultura WebGL deforma y fusiona gotas de vidrio entre escenas, con reflejos y refracción detrás de los paneles esmerilados. Las flechas, el teclado y el gesto lateral permiten revisar etapas ya disponibles. «Hay hallazgos nuevos» permite volver al punto más reciente.
+
+La portada muestra los conteos del informe. El resumen conserva el detalle plegado, la matriz competitiva fija su primera columna y los puntos de impacto × esfuerzo abren la evidencia de cada oportunidad. Las soluciones muestran sus flujos y la demostración, y el roadmap ordena sus acciones en una línea de tiempo. Las citas llevan al índice de fuentes.
+
+El cierre usa el intervalo entre la creación y la finalización de cada investigación. La sesión estratégica tiene la acción principal. La oferta por correo aparece en la muestra local o cuando `XRAY_EMAIL_DELIVERY=1`. El fixture conserva las fechas de sus fuentes y muestra ese intervalo de consulta, ya que no registra la duración de la ejecución.
+
+Para revisar, abre `/xray?replay=demo`, agrega `&scene=N` para fijar una escena del 1 al 8 o visita `/xray/r/demo` para el informe. Inicia el servidor local con `XRAY_FIXTURE=1`.

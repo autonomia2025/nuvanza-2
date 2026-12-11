@@ -36,9 +36,12 @@ describe("X-Ray route handlers", () => {
     const claim = { text: "Arriendo de grúas", kind: "observed" as const, sourceIds: [source.id] }
     const business = { name: claim, summary: claim, businessModel: claim, offerings: [], positioning: claim,
       market: claim, location: claim, questions: [{ id: "q1", question: "¿Cómo se registra una solicitud?" }] }
+    await store.beginStage(run.id, "fetch_site", "test")
+    await store.saveStage(run.id, { name: "fetch_site", status: "done", costUsd: 0, attempts: 1, searches: 0, tools: [] }, [source])
+    expect(await (await readRun(slug)).json()).toMatchObject({ firstFindings: { business: null, sources: [source] } })
     await store.beginStage(run.id, "business", "test")
     await store.saveStage(run.id, { name: "business", status: "done", model: "private-model", provider: "private-provider",
-      costUsd: 0.003, attempts: 1, searches: 0, tools: [], output: business }, [source])
+      costUsd: 0.003, attempts: 1, searches: 0, tools: [], output: business })
     const horizon = { objective: "Revisar arriendos", actions: ["Revisar formulario"], opportunityIds: [] }
     const report = ReportSchema.parse({ business, executiveSummary: claim, capabilityMatrix: capabilityMatrix({}, []),
       industry: [], competitors: [], technology: [], opportunities: [], solutions: [], validationQuestions: [], sources: [source],
@@ -53,12 +56,27 @@ describe("X-Ray route handlers", () => {
     expect(locked.headers.get("X-Robots-Tag")).toBe("noindex")
     const result = await locked.json()
     expect(result).toMatchObject({ status: "completed", domain: "empresa.cl", firstFindings: { business },
-      sourceCount: 1, unlocked: false, answersReceived: true, questions: business.questions })
+      sourceCount: 1, unlocked: false, answersReceived: true, questions: business.questions,
+      counts: { sources: 1, competitors: 0, opportunities: 0, solutions: 0 } })
     expect((await readRun(slug, locked.headers.get("ETag"))).status).toBe(304)
     expect(result).not.toHaveProperty("report")
     expect(JSON.stringify(result.stages)).not.toMatch(/cost|private-model|private-provider/)
     expect((await saveLead(request({ email: "demo@mailinator.com", consent: true }), slug)).status).toBe(400)
     expect((await saveLead(request({ email: "equipo@empresa.cl", consent: true, intent: "contact" }), slug)).status).toBe(403)
+    const email = { email: "contacto@empresa.cl", consent: true, intent: "report_email" }
+    vi.stubEnv("XRAY_EMAIL_DELIVERY", "0")
+    try {
+      expect((await saveLead(request(email), slug)).status).toBe(400)
+      vi.stubEnv("XRAY_EMAIL_DELIVERY", "1")
+      expect((await saveLead(request({ ...email, consent: false }), slug)).status).toBe(400)
+      const record = vi.spyOn(store, "addEvent")
+      try {
+        expect(await (await saveLead(request(email), slug)).json()).toEqual({ saved: true })
+        expect(await (await saveLead(request(email), slug)).json()).toEqual({ saved: true })
+        expect(record.mock.calls.filter(([, type]) => type === "report_email_requested")).toHaveLength(1)
+      } finally { record.mockRestore() }
+      expect((await store.getRun(run.id))?.unlockedAt).toBeNull()
+    } finally { vi.unstubAllEnvs() }
     expect((await saveLead(request({ email: "equipo@empresa.cl", consent: true }), slug)).status).toBe(200)
     expect((await readRun(slug, locked.headers.get("ETag"))).status).toBe(200)
     expect((await (await readRun(slug)).json()).report).toEqual(report)

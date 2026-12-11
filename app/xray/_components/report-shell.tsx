@@ -6,10 +6,21 @@ import { event } from "./client-api"
 import base from "../xray.module.css"
 import styles from "./report.module.css"
 
-export function BookingLink({ slug, url, secondary = false }: { slug: string; url?: string; secondary?: boolean }) {
-  return <a className={secondary ? base.secondary : base.button} href={url ?? "#sesion-estrategica"}
+export function BookingLink({ slug, url, fallback = "#sesion-estrategica", className = "" }: {
+  slug: string; url?: string; fallback?: string; className?: string
+}) {
+  return <a className={`${base.button} ${className}`} href={url ?? fallback}
     target={url ? "_blank" : undefined} rel={url ? "noopener noreferrer" : undefined}
-    onClick={() => event(slug, "booking_clicked")}>Agendar sesión estratégica <span aria-hidden="true">↗</span></a>
+    onClick={() => {
+      event(slug, "booking_clicked")
+      if (!url && fallback.startsWith("#")) {
+        const form = document.getElementById(fallback.slice(1))
+        if (form instanceof HTMLDetailsElement) {
+          form.open = true
+          form.querySelector("summary")?.focus({ preventScroll: true })
+        }
+      }
+    }}>Agendar una sesión estratégica sin costo <span aria-hidden="true">↗</span></a>
 }
 
 export function ShareButton({ slug }: { slug: string }) {
@@ -38,8 +49,8 @@ export function ShareButton({ slug }: { slug: string }) {
   </div>
 }
 
-export function ReportShell({ slug, sections, bookingUrl }: {
-  slug: string; sections: Record<ReportSectionId, ReactNode>; bookingUrl?: string
+export function ReportShell({ slug, sections }: {
+  slug: string; sections: Record<ReportSectionId, ReactNode>
 }) {
   const [anchor, setAnchor] = useState("")
   const active = sectionForAnchor(anchor)
@@ -53,7 +64,7 @@ export function ReportShell({ slug, sections, bookingUrl }: {
     }
     function sync() {
       const hash = window.location.hash.slice(1)
-      if (hash === "sesion-estrategica") return
+      if (hash === "sesion-estrategica" || hash === "solicitar-sesion") return
       setAnchor(hash)
     }
     sync()
@@ -74,8 +85,11 @@ export function ReportShell({ slug, sections, bookingUrl }: {
     const frame = requestAnimationFrame(() => {
       const target = document.getElementById(anchor)
       if (!target || target.closest("[hidden]")) return
+      if (target instanceof HTMLDetailsElement) target.open = true
+      const disclosure = target.closest("details")
+      if (disclosure) disclosure.open = true
       target.scrollIntoView({ block: "start" })
-      const focus = target.hasAttribute("tabindex") ? target : target.querySelector<HTMLElement>("h2")
+      const focus = target.hasAttribute("tabindex") ? target : target.querySelector<HTMLElement>("summary, h2")
       focus?.focus({ preventScroll: true })
     })
     return () => cancelAnimationFrame(frame)
@@ -94,7 +108,12 @@ export function ReportShell({ slug, sections, bookingUrl }: {
       return
     }
     event.preventDefault()
-    if (id === anchor) document.getElementById(id)?.scrollIntoView()
+    if (id === anchor) {
+      const target = document.getElementById(id)
+      if (target instanceof HTMLDetailsElement) target.open = true
+      target?.scrollIntoView()
+      target?.querySelector("summary")?.focus({ preventScroll: true })
+    }
     else window.location.hash = id
   }
 
@@ -110,6 +129,5 @@ export function ReportShell({ slug, sections, bookingUrl }: {
         {sections[id]}
       </section>)}
     </div>
-    <div className={styles.mobileBar}><BookingLink slug={slug} url={bookingUrl} /></div>
   </div>
 }

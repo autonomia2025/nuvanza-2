@@ -1,0 +1,75 @@
+.closing {
+  background: #ff5926;
+  color: #23150d;
+  scroll-margin-top: 70px;
+}
+.closingInner {
+  width: min(100% - 48px, 1120px);
+  margin-inline: auto;
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  padding-block: clamp(48px, 8vw, 110px);
+}
+.closingMessage { min-width: 0; display: grid; justify-items: start; gap: 16px; }
+.closing h2 {
+  max-width: 15ch;
+  font-size: clamp(2.65rem, 5.4vw, 5rem);
+  font-weight: 590;
+  letter-spacing: -.072em;
+  line-height: .98;
+}
+.closing h2 em { font-size: 1.16em; white-space: nowrap; }
+.label {
+  font: 620 .72rem/1.4 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.invitation { max-width: 43ch; font-size: clamp(1rem, 2vw, 1.4rem); line-height: 1.4; }
+.closing a.booking { background: #24170f; border-color: #24170f; color: #fff5ec; min-height: 54px; text-align: left; }
+.closing a.booking:hover { background: #42281b; border-color: #42281b; }
+.closing a.booking:focus-visible { outline-color: #24170f; }
+.contact, .email {
+  width: min(100%, 520px);
+  padding: 0 16px;
+  border: 1px solid #311a1161;
+  border-radius: 10px;
+  color: #24170f;
+}
+.closingInner > :is(.contact, .email) { background: #fdf0e3; padding-inline: clamp(16px, 2vw, 24px); }
+.contact[open], .email[open] { background: var(--paper); padding-bottom: 16px; }
+.contact summary, .email summary { padding-block: 11px; min-height: 44px; }
+.email summary { padding-block: 16px; }
+.email summary strong { font-size: clamp(1rem, 1.6vw, 1.25rem); line-height: 1.25; }
+.email summary span { display: block; max-width: 48ch; margin-top: 8px; font-size: .9rem; font-weight: 450; }
+.first30 { max-width: 62ch; font-size: .82rem; }
+.counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(min-content, 1fr));
+  border-block: 1px solid #5e3e2b38;
+}
+.counts div { display: flex; flex-direction: column-reverse; gap: 4px; padding: 8px clamp(8px, 1.2vw, 16px); }
+.counts div + div { border-left: 1px solid #5e3e2b38; }
+.counts dt { font-size: clamp(.72rem, 1.45vw, .86rem); line-height: 1.15; white-space: nowrap; }
+.counts dd { font: italic 400 clamp(1.75rem, 4vw, 3.5rem)/.9 var(--serif); color: #80290f; }
+
+@media (min-width: 1024px) {
+  .closingInner {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-areas: "message support" "terms support";
+    gap: 24px clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+  .closingMessage { grid-area: message; }
+  .closingInner > :is(.email, .contact) { grid-area: support; margin-top: 32px; }
+  .first30 { grid-area: terms; }
+}
+@media (max-width: 760px) {
+  .counts { grid-template-columns: repeat(2, minmax(min-content, 1fr)); }
+  .counts div:nth-child(3) { border-left: 0; }
+  .counts div:nth-child(n+3) { border-top: 1px solid #5e3e2b38; }
+}
+@media (max-width: 520px) {
+  .closingInner { width: calc(100% - 36px); }
+  .closing h2 { max-width: 13ch; }
+}

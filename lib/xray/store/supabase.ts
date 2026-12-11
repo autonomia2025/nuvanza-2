@@ -4,7 +4,7 @@ import { createRedactor } from "../log"
 import type { XrayConfig } from "../config"
 import type { Usage } from "../openrouter"
 import { PrototypeConfigSchema, ReportSchema, StageNameSchema, type StageName } from "../schemas"
-import { StoreError, type Answer, type Attempt, type ConversionEvent, type LeadInput, type NewRun, type Run, type Stage,
+import { StoreError, type Answer, type Attempt, type ConversionEvent, type FollowupIntent, type LeadInput, type NewRun, type Run, type Stage,
   type Store, type StoredSource, type TerminalStatus } from "./index"
 
 type RunRow = {
@@ -177,9 +177,9 @@ export class SupabaseStore implements Store {
     return { created: Boolean(this.checked(await this.db.rpc("xray_save_lead", { p_run: id, p_lead: input }), "save lead")) }
   }
 
-  async saveFollowup(domain: string, input: LeadInput, runId?: string) {
+  async saveFollowup(domain: string, input: LeadInput, runId?: string, intent: FollowupIntent = "contact") {
     return Boolean(this.checked(await this.db.rpc("xray_save_followup", {
-      p_domain: domain, p_run: runId ?? null, p_lead: input,
+      p_domain: domain, p_run: runId ?? null, p_lead: { ...input, intent: runId ? intent : "capacity" },
     }), "save followup"))
   }
 

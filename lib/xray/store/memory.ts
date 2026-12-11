@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto"
 import { BudgetExceeded, BudgetLedger } from "../budget"
 import type { Usage } from "../openrouter"
 import { StageNameSchema, type StageName } from "../schemas"
-import { StoreError, type Answer, type Attempt, type ConversionEvent, type LeadInput, type NewRun, type Run, type Stage,
+import { StoreError, type Answer, type Attempt, type ConversionEvent, type FollowupIntent, type LeadInput, type NewRun, type Run, type Stage,
   type Store, type StoredSource, type TerminalStatus } from "./index"
 
 export class MemoryStore implements Store {
@@ -200,11 +200,11 @@ export class MemoryStore implements Store {
     return { created: true }
   }
 
-  async saveFollowup(domain: string, input: LeadInput, runId?: string) {
-    const key = `${runId ?? domain}:${input.email}`
+  async saveFollowup(domain: string, input: LeadInput, runId?: string, intent: FollowupIntent = "contact") {
+    const key = `${runId ?? domain}:${intent}:${input.email}`
     if (this.followups.has(key)) return false
     this.followups.set(key, structuredClone(input))
-    if (runId) await this.addEvent(runId, "contact_requested")
+    if (runId) await this.addEvent(runId, intent === "report_email" ? "report_email_requested" : "contact_requested")
     return true
   }
 

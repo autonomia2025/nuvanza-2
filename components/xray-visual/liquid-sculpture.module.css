@@ -1,0 +1,16 @@
+.sculpture {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f3ede2;
+}
+.sculpture canvas, .sculpture picture, .sculpture img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sculpture img { object-fit: cover; object-position: 52% 48%; mix-blend-mode: multiply; }
+.sculpture canvas { opacity: 0; }
+.sculpture[data-rendered] canvas { opacity: 1; }

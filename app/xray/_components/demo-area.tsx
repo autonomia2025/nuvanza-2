@@ -46,7 +46,7 @@ export function DemoArea({ slug, config, targets }: {
   const prototype = mode && <Prototype config={config} targets={targets} onClose={() => close()} onJump={jump} />
 
   return <section className={styles.demoArea} id="demostracion" tabIndex={-1} aria-labelledby="demo-heading">
-    <div className={styles.demoIntro}>
+    <div className={`${base.glass} ${styles.demoIntro}`}>
       <div><h3 id="demo-heading">Demostración conceptual</h3><p>Recorre escenarios guiados con datos simulados para explorar cómo se vería la propuesta.</p></div>
       <button ref={launch} className={base.button} disabled={Boolean(mode)} onClick={open}>Abrir demostración →</button>
     </div>

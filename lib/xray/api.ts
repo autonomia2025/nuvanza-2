@@ -7,6 +7,7 @@ import { inlineExecutor } from "./executor/inline"
 import { liveFindings } from "./live-findings"
 import { createRedactor } from "./log"
 import { prepareTarget } from "./pipeline"
+import { emailOfferVisible, reportCounts } from "./presentation"
 import { findVisibleRun } from "./run-access"
 import { xrayServices } from "./runtime"
 import { devProxyEnabled, resolvePublicAddress } from "./safe-fetch"
@@ -168,9 +169,13 @@ export function readRun(slug: string, etag?: string | null) {
     const [stages, sources] = await Promise.all([store.getStages(run.id), store.listSources(run.id)])
     const business = BusinessProfileSchema.safeParse(stages.find(({ name, status }) => name === "business" && status === "done")?.output).data
     const technology = z.array(TechSignalSchema).safeParse(stages.find(({ name, status }) => name === "technology" && status === "done")?.output).data ?? []
-    const firstFindings = business ? {
-      business, technology, sources: publicSources(sources.filter(({ origin }) => origin === "site_fetch")),
+    const crawled = stages.some(({ name, status }) => name === "fetch_site" && status === "done")
+    const firstFindings = crawled || business ? {
+      business: business ?? null, technology, sources: publicSources(sources.filter(({ origin }) => origin === "site_fetch")),
     } : null
+    const live = liveFindings(stages, sources)
+    const cited = new Set(live.industry.flatMap(({ sourceIds }) => sourceIds))
+    const counts = run.status === "completed" && run.report ? reportCounts(run.report) : undefined
     const body = JSON.stringify({
       status: run.status, domain: run.domain, createdAt: run.createdAt, completedAt: run.completedAt,
       sourceCount: sources.length, unlocked: Boolean(run.unlockedAt),
@@ -180,7 +185,8 @@ export function readRun(slug: string, etag?: string | null) {
         name, status: status === "skipped_budget" ? "skipped" : status, durationMs, startedAt, completedAt,
         ...(error === "budget" || status === "skipped_budget" ? { reason: "budget" } : {}),
       })),
-      firstFindings, live: liveFindings(stages, sources), questions: business?.questions ?? [],
+      firstFindings, live, liveSources: publicSources(sources.filter(({ id }) => cited.has(id))),
+      questions: business?.questions ?? [], counts,
       ...(run.unlockedAt && run.report ? { report: run.report, prototype: run.prototype } : {}),
     })
     const tag = `"${createHash("sha256").update(body).digest("base64url")}"`
@@ -221,10 +227,14 @@ export function saveLead(request: Request, slug: string) {
     const data = await input(request, LeadSchema)
     const run = await runBySlug(store, slug)
     const lead = prepareLead(data, config)
-    if (data.intent === "contact") {
-      if (!run.unlockedAt || run.status !== "completed") throw new ApiError(403, "report_locked")
-      if (!(await store.rateHit(`contact:${run.id}`, 3600, 5))) throw new ApiError(429, "rate_limited")
-      if (await store.saveFollowup(run.domain, lead, run.id)) notifyLead(services, lead, run.domain, "contact")
+    if (data.intent === "contact" || data.intent === "report_email") {
+      const intent = data.intent
+      if (intent === "report_email" && !emailOfferVisible(process.env.XRAY_EMAIL_DELIVERY)) {
+        throw new ApiError(400, "invalid_input")
+      }
+      if (run.status !== "completed" || (intent === "contact" && !run.unlockedAt)) throw new ApiError(403, "report_locked")
+      if (!(await store.rateHit(`${intent}:${run.id}`, 3600, 5))) throw new ApiError(429, "rate_limited")
+      if (await store.saveFollowup(run.domain, lead, run.id, intent)) notifyLead(services, lead, run.domain, intent)
       return response({ saved: true })
     }
     if (data.intent === "capacity") {

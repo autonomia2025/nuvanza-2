@@ -28,7 +28,7 @@ export const LeadSchema = z.strictObject({
   company: plainText(120).optional(),
   role: plainText(100).optional(),
   consent: z.literal(true),
-  intent: z.enum(["contact", "capacity"]).optional(),
+  intent: z.enum(["contact", "capacity", "report_email"]).optional(),
 })
 
 export const CapacityLeadSchema = LeadSchema.omit({ intent: true }).extend({ url: StartInput.shape.url })

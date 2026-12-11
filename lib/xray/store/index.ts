@@ -10,7 +10,8 @@ export class StoreError extends Error {
 
 export type Answer = { questionId: string; text: string; kind: "user_provided" }
 export type LeadInput = { email: string; name?: string; company?: string; role?: string; freeProvider: boolean }
-export type ConversionEvent = "report_unlocked" | "lead_submitted" | "contact_requested" | "booking_clicked" | "booking_completed"
+export type FollowupIntent = "contact" | "report_email"
+export type ConversionEvent = "report_unlocked" | "lead_submitted" | "contact_requested" | "report_email_requested" | "booking_clicked" | "booking_completed"
   | "report_opened" | "demo_opened" | "shared"
 export type StoredSource = Source & { excerpt?: string }
 export type Run = ResearchRun & {
@@ -63,7 +64,7 @@ export interface Store {
   settleAttempt(id: string, usage: Usage, outcome: Exclude<Attempt["outcome"], "pending">): Promise<void>
   saveAnswers(id: string, answers: Answer[]): Promise<void>
   saveLead(id: string, input: LeadInput): Promise<{ created: boolean }>
-  saveFollowup(domain: string, input: LeadInput, runId?: string): Promise<boolean>
+  saveFollowup(domain: string, input: LeadInput, runId?: string, intent?: FollowupIntent): Promise<boolean>
   addEvent(id: string, type: ConversionEvent): Promise<void>
 }
 

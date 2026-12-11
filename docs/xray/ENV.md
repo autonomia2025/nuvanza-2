@@ -25,6 +25,7 @@ Usa `.env.example` como referencia y configura las credenciales en el entorno de
 | `XRAY_IP_HASH_SALT` | aleatoria por proceso con memory | Sal secreta para el HMAC de la IP. Obligatoria para el endpoint público con Supabase. En Vercel se usa el encabezado de IP de Vercel. Con otro proxy, sanitiza `X-Forwarded-For` en el ingreso. |
 | `XRAY_BOOKING_URL` | — | Destino opcional de la agenda. |
 | `XRAY_LEAD_WEBHOOK_URL` | — | Destino de servidor para avisar al equipo cuando se guarda un lead. Puede incluir credenciales. |
+| `XRAY_EMAIL_DELIVERY` | Desactivado | Activa con `1` el formulario de informe, PDF y plan de 30 días. Requiere la migración `0004_xray_report_email.sql` y el servicio que prepara y envía los correos. |
 | `XRAY_INTERNAL_TOKEN` | — | Bearer secreto del endpoint interno. Sin este valor, el endpoint rechaza solicitudes. |
 | `TURNSTILE_SECRET_KEY` | — | Credencial opcional de servidor para verificar Turnstile. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | — | Clave pública opcional de Turnstile para el cliente. |
@@ -45,7 +46,7 @@ El build de producción usa Webpack con `withWorkflow` para generar las rutas de
 
 La prueba local con credenciales disponibles se ejecuta con `npx tsx scripts/xray-run.ts <url> [--store memory]`. Imprime el resumen y guarda `{ report, prototype }` en `tmp/xray/` al completar el run.
 
-Para revisar la interfaz localmente, ejecuta `XRAY_FIXTURE=1 npm run dev -- --webpack` y abre `/xray/r/demo`. La ruta de prueba está deshabilitada en producción y en Vercel. Las solicitudes de contacto del informe y los correos de espera por capacidad se guardan en `xray_followups`.
+Para revisar la interfaz localmente, ejecuta `XRAY_FIXTURE=1 npm run dev -- --webpack` y abre `/xray?replay=demo` o `/xray/r/demo`. Agrega `&scene=1` a la URL del replay, cambiando el número del 1 al 8, para abrir una escena fija. El fixture requiere desarrollo local fuera de Vercel. Los registros de contacto, espera por capacidad e informe por correo se guardan en `xray_followups`. Los envíos del fixture son de revisión local.
 
 Para generar las capturas JPEG y comprobar errores de consola y desbordamiento horizontal a 390 y 1440 px, inicia el servidor de revisión con `--port 3100` y ejecuta `NODE_PATH="$(npm root -g)" node scripts/xray-screenshots.cjs` con Playwright y Chromium disponibles. Las capturas se guardan en `docs/capturas-xray/`.
 
