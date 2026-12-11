@@ -11,7 +11,7 @@ const CONFIG = {
   formEndpoint: '/api/contact',
   turnstileSiteKey: '0x4AAAAAAGQ34fF-g-JbX4rx',
   contactEmail: '',
-  calendarUrl: ''
+  calendarUrl: 'https://calendar.app.google/p36KbEU8Kt1zht5x9'
 };
 
 (() => {
