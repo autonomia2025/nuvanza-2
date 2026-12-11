@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react"
 import { errorMessage, post, RequestError, type Progress } from "./client-api"
 import { LeadForm } from "./lead-form"
-import { inProgress, ProgressDeck } from "./progress"
+import { inProgress, ProgressDeck, type CloseOffer } from "./progress"
 import { Turnstile } from "./turnstile"
 import base from "../xray.module.css"
 import styles from "./experience.module.css"
@@ -23,8 +23,8 @@ function ScanFigure() {
   </figure>
 }
 
-export function Experience({ initialUrl, initialSlug, siteKey }: {
-  initialUrl: string; initialSlug: string; siteKey?: string
+export function Experience({ initialUrl, initialSlug, siteKey, offer }: {
+  initialUrl: string; initialSlug: string; siteKey?: string; offer?: CloseOffer
 }) {
   const [url, setUrl] = useState(initialUrl)
   const [slug, setSlug] = useState(initialSlug)
@@ -162,7 +162,7 @@ export function Experience({ initialUrl, initialSlug, siteKey }: {
     </main>
   )
 
-  return <ProgressDeck key={slug} slug={slug} progress={progress}
+  return <ProgressDeck key={slug} slug={slug} progress={progress} offer={offer}
     privatePath={`/xray?run=${encodeURIComponent(slug)}`} pollError={pollError} onReset={reset}
     onRetry={() => setRetryCount((count) => count + 1)} />
 }

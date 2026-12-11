@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { notFound, redirect } from "next/navigation"
 import { resolvePrototype } from "../../../../components/prototype/model"
 import { LiquidSculpture } from "../../../../components/xray-visual/liquid-sculpture"
-import { emailOfferVisible, fixtureEnabled, reportCounts, resolveBookingUrl, secondsBetween } from "../../../../lib/xray/presentation"
+import { emailOfferVisible, fixtureEnabled, reportCounts, resolveBookingUrl } from "../../../../lib/xray/presentation"
 import { sourceNumbers } from "../../../../lib/xray/report-model"
 import { findVisibleRun, hasUnlockedReport } from "../../../../lib/xray/run-access"
 import { xrayServices } from "../../../../lib/xray/runtime"
@@ -75,7 +75,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
         </div>
       </header>
       <ReportShell slug={slug} sections={sections} />
-      <XrayClose slug={slug} seconds={secondsBetween(createdAt, completedAt)} bookingUrl={bookingUrl}
+      <XrayClose slug={slug} bookingUrl={bookingUrl}
         company={report.business.name.text.trim() || domain} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
         fixture={demo} emailOffer={emailOffer} />
     </main>

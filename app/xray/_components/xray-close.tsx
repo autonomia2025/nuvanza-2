@@ -1,4 +1,4 @@
-import { formatDuration, type reportCounts } from "../../../lib/xray/presentation"
+import type { reportCounts } from "../../../lib/xray/presentation"
 import { LeadForm } from "./lead-form"
 import { reportEmailOffer, strategyOffer } from "./offer-copy"
 import { BookingLink } from "./report-shell"
@@ -25,21 +25,11 @@ function PlanCover({ company }: { company: string }) {
   </div>
 }
 
-export function XrayClose({ slug, company, seconds, emailOffer, bookingUrl, siteKey, fixture = false }: {
-  slug: string; company: string; seconds?: number; emailOffer: boolean; bookingUrl?: string; siteKey?: string; fixture?: boolean
+export function XrayClose({ slug, company, emailOffer, bookingUrl, siteKey, fixture = false }: {
+  slug: string; company: string; emailOffer: boolean; bookingUrl?: string; siteKey?: string; fixture?: boolean
 }) {
-  const duration = seconds === undefined ? undefined : formatDuration(seconds)
-  return <section id="sesion-estrategica" tabIndex={-1} className={styles.closing} aria-labelledby="session-heading">
+  return <section id="sesion-estrategica" tabIndex={-1} className={styles.closing} aria-label="Siguientes pasos">
     <div className={styles.closingInner}>
-      <header className={styles.closingMessage}>
-        <p className={styles.label}>Sesión estratégica</p>
-        <h2 id="session-heading">
-          {fixture && duration ? <>Consultamos las fuentes de esta muestra en <em>{duration}.</em></>
-            : duration ? <>Esto lo armamos en <em>{duration}</em> con fuentes públicas.</>
-            : <>Armamos este informe con fuentes públicas.</>}
-        </h2>
-        <p className={styles.invitation}>Imagina lo que podemos hacer juntos con tu equipo y tus datos.</p>
-      </header>
       <div className={styles.options} data-pair={emailOffer || undefined}>
         {emailOffer && <section className={styles.option} aria-labelledby="offer-email">
           <h3 id="offer-email">{reportEmailOffer.title}</h3>

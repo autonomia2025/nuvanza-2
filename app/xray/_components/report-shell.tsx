@@ -6,10 +6,10 @@ import { event } from "./client-api"
 import base from "../xray.module.css"
 import styles from "./report.module.css"
 
-export function BookingLink({ slug, url, fallback = "#sesion-estrategica", className = "", children }: {
-  slug: string; url?: string; fallback?: string; className?: string; children?: ReactNode
+export function BookingLink({ slug, url, fallback = "#sesion-estrategica", className = "", secondary = false, children }: {
+  slug: string; url?: string; fallback?: string; className?: string; secondary?: boolean; children?: ReactNode
 }) {
-  return <a className={`${base.button} ${className}`} href={url ?? fallback}
+  return <a className={`${secondary ? base.secondary : base.button} ${className}`} href={url ?? fallback}
     target={url ? "_blank" : undefined} rel={url ? "noopener noreferrer" : undefined}
     onClick={() => {
       event(slug, "booking_clicked")

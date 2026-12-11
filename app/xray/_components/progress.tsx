@@ -7,6 +7,8 @@ import { sourceNumbers } from "../../../lib/xray/report-model"
 import type { Source, StageStatus, ValidationQuestion } from "../../../lib/xray/schemas"
 import { errorMessage, post, RequestError, stageLabels, type Progress } from "./client-api"
 import { LeadForm } from "./lead-form"
+import { reportEmailOffer, strategyOffer } from "./offer-copy"
+import { BookingLink } from "./report-shell"
 import { Evidence, externalLink, SourceLink } from "./shared"
 import { ResearchCounts } from "./xray-close"
 import base from "../xray.module.css"
@@ -194,7 +196,41 @@ function LiveCards({ scene, live, sources }: { scene: Scene; live?: Progress["li
   return null
 }
 
-function Ready({ progress, slug }: { progress: Progress; slug: string }) {
+/** What the last scene offers: the plan by email and the strategy session. Set by the server. */
+export type CloseOffer = { emailOffer: boolean; bookingUrl?: string; siteKey?: string }
+
+// The two ways forward, the same ones that close the report: receive the report and plan, or book the session.
+function ReadyOffer({ progress, slug, offer, fixture }: { progress: Progress; slug: string; offer: CloseOffer; fixture: boolean }) {
+  const report = `/xray/r/${encodeURIComponent(slug)}`
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [sent, setSent] = useState(false)
+  return <Glass title="">
+    {progress.counts && <ResearchCounts counts={progress.counts} />}
+    <div className={styles.readyActions}>
+      <button className={base.button} onClick={() => {
+        dialog.current?.showModal()
+        dialog.current?.querySelector("input")?.focus()
+      }}>{reportEmailOffer.title} →</button>
+      <BookingLink slug={slug} url={offer.bookingUrl} secondary>{strategyOffer.title} <span aria-hidden="true">↗</span></BookingLink>
+    </div>
+    <dialog className={`${styles.accessDialog} ${styles.planDialog}`} ref={dialog} aria-labelledby="plan-heading">
+      <div className={styles.dialogHeader}>
+        <h2 id="plan-heading">{reportEmailOffer.title}</h2>
+        <button type="button" className={base.textButton} onClick={() => dialog.current?.close()}>Cerrar</button>
+      </div>
+      <p>Te enviamos tu informe X-Ray completo, tu análisis competitivo y el documento «30 días. Una nueva manera de hacer empresa».</p>
+      <LeadForm slug={slug} mode="report_email" siteKey={offer.siteKey} disabled={fixture} onSaved={() => setSent(true)} />
+      {sent && <a className={`${base.button} ${styles.openReport}`} href={report}>Abrir mi informe →</a>}
+    </dialog>
+  </Glass>
+}
+
+function Ready({ progress, slug, offer, fixture }: { progress: Progress; slug: string; offer?: CloseOffer; fixture: boolean }) {
+  if (offer?.emailOffer && offer.bookingUrl) return <ReadyOffer progress={progress} slug={slug} offer={offer} fixture={fixture} />
+  return <ReadyAccess progress={progress} slug={slug} />
+}
+
+function ReadyAccess({ progress, slug }: { progress: Progress; slug: string }) {
   const report = `/xray/r/${encodeURIComponent(slug)}`
   const [reportAnchor, setReportAnchor] = useState("")
   const accessDialog = useRef<HTMLDialogElement>(null)
@@ -228,8 +264,8 @@ function Ready({ progress, slug }: { progress: Progress; slug: string }) {
 }
 
 export function ProgressDeck({ progress, slug, privatePath = "", fixture = false, initialScene, snapshotAt,
-  pollError, onRetry, onReset }: {
-  progress?: Progress; slug: string; privatePath?: string; fixture?: boolean
+  pollError, onRetry, onReset, offer }: {
+  progress?: Progress; slug: string; privatePath?: string; fixture?: boolean; offer?: CloseOffer
   initialScene?: Scene; snapshotAt?: number; pollError?: string; onRetry?: () => void; onReset?: () => void
 }) {
   const [pinned, setPinned] = useState<Scene | undefined>(initialScene)
@@ -362,7 +398,7 @@ export function ProgressDeck({ progress, slug, privatePath = "", fixture = false
             {current === 3 && progress && <Questions slug={slug} questions={progress.questions} received={progress.answersReceived || saved}
               open={active && questionsOpen} fixture={fixture} answers={answers} onChange={setAnswers} onSaved={() => setSaved(true)} />}
             {current >= 4 && current <= 7 && <LiveCards scene={current} live={progress?.live} sources={progress?.liveSources ?? []} />}
-            {current === 8 && progress && <Ready progress={progress} slug={slug} />}
+            {current === 8 && progress && <Ready progress={progress} slug={slug} offer={offer} fixture={fixture} />}
           </div>
         </div>
       </div>

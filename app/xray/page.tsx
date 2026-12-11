@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { fixtureEnabled, type Scene } from "../../lib/xray/presentation"
+import { emailOfferVisible, fixtureEnabled, resolveBookingUrl, type Scene } from "../../lib/xray/presentation"
 import { Experience } from "./_components/experience"
 import { Masthead } from "./_components/shared"
 import { SITE_NAME, SITE_URL } from "../../lib/site"
@@ -61,14 +61,17 @@ export default async function XRayPage({ searchParams }: { searchParams: XRaySea
     ])
     const target = typeof scene === "string" && /^[1-8]$/.test(scene) ? Number(scene) as Scene : undefined
     return <><Masthead /><Replay frames={replayFrames(Date.now())} initialScene={target}
+      offer={{ emailOffer: true, bookingUrl: resolveBookingUrl(process.env.XRAY_BOOKING_URL) ?? "https://www.nuvanza.cl/#contacto" }}
       step={target ? frameForScene[target] : undefined} /></>
   }
 
   const siteKey = process.env.TURNSTILE_SECRET_KEY ? process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY : undefined
+  const offer = { emailOffer: emailOfferVisible(process.env.XRAY_EMAIL_DELIVERY), bookingUrl: resolveBookingUrl(process.env.XRAY_BOOKING_URL),
+    siteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY }
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <Masthead />
     <Experience initialUrl={typeof url === "string" ? url.slice(0, 2048) : ""}
-      initialSlug={typeof run === "string" ? run.slice(0, 80) : ""} siteKey={siteKey} />
+      initialSlug={typeof run === "string" ? run.slice(0, 80) : ""} siteKey={siteKey} offer={offer} />
   </>
 }

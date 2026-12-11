@@ -235,18 +235,21 @@ export function saveLead(request: Request, slug: string) {
     const lead = prepareLead(data, config)
     if (data.intent === "report_email") {
       if (!emailOfferVisible(process.env.XRAY_EMAIL_DELIVERY)) throw new ApiError(400, "invalid_input")
-      if (!hasUnlockedReport(run)) throw new ApiError(403, "report_locked")
+      // Asking for the report by email also opens it, so a visitor gives their email only once.
+      const report = run.status === "completed" ? run.report : undefined
+      if (!report) throw new ApiError(403, "report_locked")
       if (config.TURNSTILE_SECRET_KEY) await verifyTurnstile(data.turnstileToken, config.TURNSTILE_SECRET_KEY, requestIp(request))
       if (!(await store.rateHit(`report_email:${run.id}`, 3_600, 5))) throw new ApiError(429, "rate_limited")
       if (emailConfigured(config) && !(await store.rateAvailable("report_email:all", 86_400, 150))) {
         throw new ApiError(429, "rate_limited")
       }
-      const model = planModel(run.report, {
+      if (!run.unlockedAt) await store.saveLead(run.id, lead)
+      const model = planModel(report, {
         domain: run.domain, slug: run.slug, generatedAt: run.completedAt ?? run.createdAt, bookingUrl: config.XRAY_BOOKING_URL,
       })
       const prospectContext: ProspectContext = {
         researchId: run.id, slug: run.slug, domain: run.domain, company: model.company, market: model.industry ?? null,
-        opportunities: model.opportunities.map(({ id }) => ({ id, title: run.report.opportunities.find((item) => item.id === id)!.title })),
+        opportunities: model.opportunities.map(({ id }) => ({ id, title: report.opportunities.find((item) => item.id === id)!.title })),
         firstInitiative: model.firstInitiative && { id: model.firstInitiative.id, title: model.firstInitiative.title },
         bookingOffered: Boolean(model.bookingUrl),
       }

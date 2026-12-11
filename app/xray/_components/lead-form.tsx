@@ -9,9 +9,9 @@ import close from "./close.module.css"
 
 type Delivery = "pending" | "sent" | "failed" | "unknown"
 
-export function LeadForm({ slug, capacityUrl, mode, disabled = false, reportAnchor = "", siteKey }: {
+export function LeadForm({ slug, capacityUrl, mode, disabled = false, reportAnchor = "", siteKey, onSaved }: {
   slug?: string; capacityUrl?: string; mode: "unlock" | "contact" | "capacity" | "report_email"; disabled?: boolean;
-  reportAnchor?: string; siteKey?: string
+  reportAnchor?: string; siteKey?: string; onSaved?: () => void
 }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
@@ -77,6 +77,7 @@ export function LeadForm({ slug, capacityUrl, mode, disabled = false, reportAnch
       if (mode === "unlock") window.location.assign(`/xray/r/${encodeURIComponent(slug ?? "")}${reportAnchor}`)
       else {
         setSavedEmail(email)
+        onSaved?.()
         if (reportEmail) {
           setReceipt(result.receipt)
           if (!result.receipt) setDelivery("unknown")

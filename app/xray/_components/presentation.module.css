@@ -302,3 +302,10 @@
 @media (max-width: 780px) {
   .art::after { background: linear-gradient(#f8f3ea 0, #f8f3eaba 100px, transparent 230px); }
 }
+
+/* Plan request in the last scene: the report email form needs more room than the unlock form. */
+.planDialog { width: min(560px, calc(100% - 32px)); }
+.planDialog h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.05; letter-spacing: -.03em; }
+.openReport { margin-top: 14px; }
+.planDialog .dialogHeader { align-items: start; }
+.dialogHeader > button { flex-shrink: 0; white-space: nowrap; }

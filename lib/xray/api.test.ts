@@ -13,6 +13,8 @@ vi.mock("./runtime", async () => {
   return { xrayServices: () => ({ config, store, log: vi.fn() }) }
 })
 
+vi.mock("next/server", async (original) => ({ ...(await original<typeof import("next/server")>()), after: vi.fn() }))
+
 const request = (value: unknown) => new Request("https://nuvanza.cl/api/xray/runs", {
   method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(value),
 })
@@ -69,11 +71,15 @@ describe("X-Ray route handlers", () => {
       expect((await saveLead(request(email), slug)).status).toBe(400)
       vi.stubEnv("XRAY_EMAIL_DELIVERY", "1")
       expect((await saveLead(request({ ...email, consent: false }), slug)).status).toBe(400)
-      expect((await saveLead(request(email), slug)).status).toBe(403)
       expect((await store.getRun(run.id))?.unlockedAt).toBeNull()
+      // Asking for the report and plan by email opens the report too.
+      const requested = await saveLead(request(email), slug)
+      expect(requested.status).toBe(202)
+      expect(await requested.json()).toMatchObject({ saved: true, receipt: expect.any(String) })
+      expect((await store.getRun(run.id))?.unlockedAt).toBeTruthy()
     } finally { vi.unstubAllEnvs() }
-    expect((await saveLead(request({ email: "equipo@empresa.cl", consent: true }), slug)).status).toBe(200)
     expect((await readRun(slug, locked.headers.get("ETag"))).status).toBe(200)
+    expect((await saveLead(request({ email: "equipo@empresa.cl", consent: true }), slug)).status).toBe(200)
     expect((await (await readRun(slug)).json()).report).toEqual(report)
     const addEvent = vi.spyOn(store, "addEvent")
     try {
