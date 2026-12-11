@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest"
-import { readRun, saveAnswers, saveEvent, saveLead, startRun } from "./api"
+import { readRun, saveAnswers, saveCapacityLead, saveEvent, saveLead, startRun } from "./api"
 import { createSlug } from "./api-input"
 import { xrayServices } from "./runtime"
 import { ReportSchema } from "./schemas"
@@ -52,11 +52,42 @@ describe("X-Ray route handlers", () => {
     expect(locked.headers.get("Cache-Control")).toBe("no-store")
     expect(locked.headers.get("X-Robots-Tag")).toBe("noindex")
     const result = await locked.json()
-    expect(result).toMatchObject({ status: "completed", firstFindings: { business }, questions: business.questions })
+    expect(result).toMatchObject({ status: "completed", domain: "empresa.cl", firstFindings: { business },
+      sourceCount: 1, unlocked: false, answersReceived: true, questions: business.questions })
+    expect((await readRun(slug, locked.headers.get("ETag"))).status).toBe(304)
     expect(result).not.toHaveProperty("report")
     expect(JSON.stringify(result.stages)).not.toMatch(/cost|private-model|private-provider/)
     expect((await saveLead(request({ email: "demo@mailinator.com", consent: true }), slug)).status).toBe(400)
+    expect((await saveLead(request({ email: "equipo@empresa.cl", consent: true, intent: "contact" }), slug)).status).toBe(403)
     expect((await saveLead(request({ email: "equipo@empresa.cl", consent: true }), slug)).status).toBe(200)
+    expect((await readRun(slug, locked.headers.get("ETag"))).status).toBe(200)
     expect((await (await readRun(slug)).json()).report).toEqual(report)
+    const addEvent = vi.spyOn(store, "addEvent")
+    try {
+      for (const type of ["report_opened", "demo_opened", "booking_clicked", "shared"] as const) {
+        expect((await saveEvent(request({ slug, type }))).status).toBe(202)
+        expect(addEvent).toHaveBeenCalledWith(run.id, type)
+      }
+      const contact = { email: "contacto@empresa.cl", consent: true, intent: "contact" }
+      expect(await (await saveLead(request(contact), slug)).json()).toEqual({ saved: true })
+      expect(await (await saveLead(request(contact), slug)).json()).toEqual({ saved: true })
+      expect(addEvent.mock.calls.filter(([, type]) => type === "contact_requested")).toHaveLength(1)
+    } finally { addEvent.mockRestore() }
+  })
+
+  it("publishes a safe robots failure and collects a consented lead when admission has no run", async () => {
+    const { store } = xrayServices()
+    const slug = createSlug()
+    const run = await store.createRun({ slug, domain: "empresa.cl", targetUrl: "https://empresa.cl/",
+      ipHash: null, budgetUsd: 0.8, timeoutSeconds: 240, cacheDays: 14, dailyLimit: 10, monthlyLimit: 150 })
+    await store.startRun(run.id)
+    await store.beginStage(run.id, "fetch_site", "test")
+    await store.saveStage(run.id, { name: "fetch_site", status: "failed", error: "Access to this path is disallowed by robots.txt.",
+      costUsd: 0, attempts: 1, searches: 0, tools: [] })
+    await store.finishRun(run.id, "failed")
+    expect(await (await readRun(slug)).json()).toMatchObject({ status: "failed", failure: "robots_blocked" })
+    const lead = { url: "empresa.cl", email: "equipo@empresa.cl", consent: true }
+    expect((await saveCapacityLead(request({ ...lead, consent: false }))).status).toBe(400)
+    expect(await (await saveCapacityLead(request(lead))).json()).toEqual({ saved: true })
   })
 })

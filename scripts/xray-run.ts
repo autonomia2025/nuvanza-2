@@ -53,7 +53,7 @@ async function main() {
       await mkdir(directory, { recursive: true, mode: 0o700 })
       const timestamp = new Date().toISOString().replace(/[:.]/g, "-")
       const path = join(directory, `${target.registrableDomain}-${timestamp}.json`)
-      await writeFile(path, JSON.stringify(result.report, null, 2) + "\n", { encoding: "utf8", mode: 0o600, flag: "wx" })
+      await writeFile(path, JSON.stringify({ report: result.report, prototype: result.prototype ?? null }, null, 2) + "\n", { encoding: "utf8", mode: 0o600, flag: "wx" })
       reportPath = path
     } catch {
       writeFailed = true

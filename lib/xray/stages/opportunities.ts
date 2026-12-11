@@ -29,7 +29,7 @@ export async function opportunities(input: {
       [key, { status: item.status, sourceIds: item.evidence.flatMap((claim) => claim.sourceIds) }])),
   }
   const { output } = await callStage(context, "opportunities", z.strictObject({ opportunities: OpportunitiesSchema }),
-    `Provide four to six company-specific opportunities, with unique lowercase stable IDs (e.g. o1), impact and effort from 1 to 5, and relevant archetypes. Each problem, hypothesis and evidence entry is a Claim. State the concrete operational bottleneck and what process would change. Missing public capability is never evidence of a missing internal system. Treat quoted answer text as user_provided only when it is copied verbatim. Mark unsupported problem claims unknown.
+    `Provide four to six company-specific opportunities, with unique lowercase stable IDs (e.g. o1), impact and effort from 1 to 5, and relevant archetypes. Each problem, hypothesis and evidence entry is a Claim. State the concrete operational bottleneck and what process would change. Missing public capability is never evidence of a missing internal system. Treat quoted answer text as user_provided only when it is copied verbatim. Internal problems are rarely observable from public sources: state each problem as ai_hypothesis whose rationale names the concrete public evidence it is inferred from (cite those source IDs). Use observed only for facts visible in a source, and unknown only when there is no evidence basis at all.
 Evidence:
 ${untrusted("draft", evidence)}
 User answers:

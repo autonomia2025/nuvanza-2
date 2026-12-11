@@ -92,11 +92,14 @@ async function readBody(response: Awaited<ReturnType<typeof undiciFetch>>): Prom
  * The proxy resolves DNS, so the pinned-IP check is skipped; URL and host checks still apply.
  * It can never be enabled on Vercel or in a production build.
  */
-function devProxyDispatcher(): Dispatcher | null {
+export function devProxyEnabled(): boolean {
   const proxy = process.env.HTTPS_PROXY ?? process.env.https_proxy
-  if (process.env.XRAY_DEV_FETCH_VIA_PROXY !== "1" || !proxy) return null
-  if (process.env.VERCEL || process.env.NODE_ENV === "production") return null
-  return new ProxyAgent(proxy)
+  if (process.env.XRAY_DEV_FETCH_VIA_PROXY !== "1" || !proxy) return false
+  return !process.env.VERCEL && process.env.NODE_ENV !== "production"
+}
+
+function devProxyDispatcher(): Dispatcher | null {
+  return devProxyEnabled() ? new ProxyAgent((process.env.HTTPS_PROXY ?? process.env.https_proxy)!) : null
 }
 
 async function fetchPage(input: string, opts: SafeFetchOptions, forRobots: boolean): Promise<SafeFetchResult> {

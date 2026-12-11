@@ -76,6 +76,12 @@ export class SupabaseStore implements Store {
     return Boolean(this.checked(await this.db.rpc("xray_rate_hit", { key, window_seconds: seconds, max }), "rate limit"))
   }
 
+  async rateAvailable(key: string, seconds: number, max: number) {
+    const row = this.checked(await this.db.from("rate_limits").select("hits").eq("key", key)
+      .gt("window_started_at", new Date(Date.now() - seconds * 1_000).toISOString()).maybeSingle(), "quota lookup")
+    return !row || row.hits < max
+  }
+
   async findRecentRun(domain: string, days: number) {
     const row = this.checked(await this.db.from("research_runs").select("id,created_at,companies!inner(domain)")
       .eq("companies.domain", domain).eq("status", "completed").is("reused_from", null)
@@ -169,6 +175,12 @@ export class SupabaseStore implements Store {
 
   async saveLead(id: string, input: LeadInput) {
     return { created: Boolean(this.checked(await this.db.rpc("xray_save_lead", { p_run: id, p_lead: input }), "save lead")) }
+  }
+
+  async saveFollowup(domain: string, input: LeadInput, runId?: string) {
+    return Boolean(this.checked(await this.db.rpc("xray_save_followup", {
+      p_domain: domain, p_run: runId ?? null, p_lead: input,
+    }), "save followup"))
   }
 
   async addEvent(id: string, type: ConversionEvent) {

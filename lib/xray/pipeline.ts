@@ -4,7 +4,7 @@ import { BudgetExceeded } from "./budget"
 import type { XrayConfig } from "./config"
 import { createRedactor, makeLogger } from "./log"
 import { type Llm } from "./openrouter"
-import { resolvePublicAddress, safeFetch } from "./safe-fetch"
+import { devProxyEnabled, resolvePublicAddress, safeFetch } from "./safe-fetch"
 import { BusinessProfileSchema, CompetitiveResearchSchema, IndustryFindingSchema, NormalizedTargetSchema,
   QualityReviewSchema, ReportSchema, SolutionDesignSchema, TechSignalSchema, type Report, type StageName } from "./schemas"
 import { publicUrl, SourceRegistry } from "./sources"
@@ -106,7 +106,7 @@ async function executeStage(name: StageName, run: Run, stages: Stage[], context:
   switch (name) {
     case "validate": {
       const target = NormalizedTargetSchema.parse(normalizeTarget(run.targetUrl))
-      await resolve(target.hostname, context.signal)
+      if (!devProxyEnabled()) await resolve(target.hostname, context.signal)
       return target
     }
     case "fetch_site":

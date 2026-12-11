@@ -26,6 +26,10 @@ const config: NextConfig = {
       },
       {
         source: "/xray/r/:slug",
+        headers: [{ key: "Referrer-Policy", value: "no-referrer" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/xray",
         headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
       },
     ]

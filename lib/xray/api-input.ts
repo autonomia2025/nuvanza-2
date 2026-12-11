@@ -28,11 +28,14 @@ export const LeadSchema = z.strictObject({
   company: plainText(120).optional(),
   role: plainText(100).optional(),
   consent: z.literal(true),
+  intent: z.enum(["contact", "capacity"]).optional(),
 })
+
+export const CapacityLeadSchema = LeadSchema.omit({ intent: true }).extend({ url: StartInput.shape.url })
 
 export const EventInput = z.strictObject({
   slug: SlugSchema,
-  type: z.enum(["contact_requested", "booking_clicked"]),
+  type: z.enum(["contact_requested", "booking_clicked", "report_opened", "demo_opened", "shared"]),
 })
 
 const disposable = new Set([

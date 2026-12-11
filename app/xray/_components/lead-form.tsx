@@ -1,0 +1,63 @@
+"use client"
+
+import { useState, type FormEvent } from "react"
+import { errorMessage, post } from "./client-api"
+import styles from "../xray.module.css"
+
+export function LeadForm({ slug, capacityUrl, mode, disabled = false }: {
+  slug?: string; capacityUrl?: string; mode: "unlock" | "contact" | "capacity"; disabled?: boolean
+}) {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState("")
+  const [saved, setSaved] = useState(false)
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const name = String(form.get("name") ?? "").trim()
+    const role = String(form.get("role") ?? "").trim()
+    setBusy(true)
+    setError("")
+    try {
+      await post(slug ? `/api/xray/runs/${encodeURIComponent(slug)}/lead` : "/api/xray/runs/capacity/lead", {
+        email: String(form.get("email")).trim(),
+        consent: form.get("consent") === "on",
+        ...(name && { name }), ...(role && { role }),
+        ...(mode === "contact" && { intent: "contact" }),
+        ...(mode === "capacity" && slug && { intent: "capacity" }),
+        ...(capacityUrl && { url: capacityUrl }),
+      })
+      if (mode === "unlock") window.location.assign(`/xray/r/${encodeURIComponent(slug ?? "")}`)
+      else setSaved(true)
+    } catch (error) {
+      setError(errorMessage(error))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  if (saved) return <p role="status" className={styles.formSuccess}>{mode === "contact"
+    ? "Solicitud registrada. El equipo de Nuvanza te responderá al correo indicado."
+    : "Tu correo quedó registrado para un posible seguimiento."}</p>
+
+  return (
+    <form onSubmit={submit} className={styles.leadForm}>
+      <fieldset disabled={busy || disabled}>
+        <label>Correo profesional<input type="email" name="email" autoComplete="email" maxLength={254} placeholder="nombre@tuempresa.cl" required /></label>
+        {mode !== "capacity" && <div className={styles.formPair}>
+          <label>Nombre <span>opcional</span><input name="name" autoComplete="name" maxLength={100} /></label>
+          <label>Cargo <span>opcional</span><input name="role" autoComplete="organization-title" maxLength={100} /></label>
+        </div>}
+        <label className={styles.consent}><input type="checkbox" name="consent" required />
+          Autorizo a Nuvanza a guardar mis datos y contactarme sobre esta investigación.
+        </label>
+        <p className={styles.muted}>Nuvanza usa estos datos para gestionar tu investigación y su seguimiento.</p>
+        <button className={styles.button} type="submit">
+          {busy ? "Guardando…" : mode === "unlock" ? "Abrir mi informe →" : mode === "contact" ? "Solicitar contacto →" : "Registrar mi correo →"}
+        </button>
+      </fieldset>
+      {disabled && <p className={styles.muted}>Formulario deshabilitado en la vista de revisión local.</p>}
+      {error && <p className={styles.error} role="alert">{error}</p>}
+    </form>
+  )
+}

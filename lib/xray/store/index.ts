@@ -11,6 +11,7 @@ export class StoreError extends Error {
 export type Answer = { questionId: string; text: string; kind: "user_provided" }
 export type LeadInput = { email: string; name?: string; company?: string; role?: string; freeProvider: boolean }
 export type ConversionEvent = "report_unlocked" | "lead_submitted" | "contact_requested" | "booking_clicked" | "booking_completed"
+  | "report_opened" | "demo_opened" | "shared"
 export type StoredSource = Source & { excerpt?: string }
 export type Run = ResearchRun & {
   domain: string
@@ -46,6 +47,7 @@ export type TerminalStatus = Exclude<RunStatus, "queued" | "running">
 export interface Store {
   spendSince(iso: string): Promise<number>
   rateHit(key: string, seconds: number, max: number): Promise<boolean>
+  rateAvailable(key: string, seconds: number, max: number): Promise<boolean>
   findRecentRun(domain: string, days: number): Promise<Pick<Run, "id" | "createdAt"> | undefined>
   createRun(input: NewRun): Promise<Run>
   getRun(id: string): Promise<Run | undefined>
@@ -61,6 +63,7 @@ export interface Store {
   settleAttempt(id: string, usage: Usage, outcome: Exclude<Attempt["outcome"], "pending">): Promise<void>
   saveAnswers(id: string, answers: Answer[]): Promise<void>
   saveLead(id: string, input: LeadInput): Promise<{ created: boolean }>
+  saveFollowup(domain: string, input: LeadInput, runId?: string): Promise<boolean>
   addEvent(id: string, type: ConversionEvent): Promise<void>
 }
 

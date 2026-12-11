@@ -6,15 +6,11 @@
    formEndpoint  : URL que recibe un POST JSON con cada solicitud (CRM, Formspree, etc.)
    contactEmail  : correo comercial; si no hay endpoint se abre el cliente de correo
    calendarUrl   : enlace de agenda (Cal.com, Calendly, Google Calendar…)
-   sofiaEndpoint : futuro motor de Sofía (agente de investigación). Recibe por POST
-                   el brief del X-Ray y puede responder oportunidades y preguntas
-                   (ver «NUVANZA X-RAY» más abajo). Hoy no existe: no se muestra nada inventado.
 --------------------------------------------------------------------------- */
 const CONFIG = {
   formEndpoint: '',
   contactEmail: '',
-  calendarUrl: '',
-  sofiaEndpoint: ''
+  calendarUrl: ''
 };
 
 (() => {
@@ -354,140 +350,10 @@ new IntersectionObserver(([e]) => { demoVisible = e.isIntersecting; }, { thresho
   if (dClock >= STEP_MS) nextStep();
 })(0);
 
-/* ==========================================================================
-   NUVANZA X-RAY — punto de entrada al diagnóstico empresarial.
-   Tres lentes en un solo recorrido: fricción → costo de lo manual (con datos
-   del visitante) → radiografía preliminar de lo que podríamos construir.
-   No inventa análisis: todo sale de lo que la persona responde.
-   Integración futura con Sofía: CONFIG.sofiaEndpoint recibe xrBrief() y puede
-   responder { oportunidades:[{titulo,detalle}], preguntas:[...] }.
-   ========================================================================== */
-const XR_AREAS = [
-  ['atencion', 'Atención y respuestas a clientes'], ['ventas', 'Ventas y cotizaciones'],
-  ['documentos', 'Documentos y facturas'], ['pedidos', 'Pedidos, inventario y despacho'],
-  ['reportes', 'Reportes y decisiones'], ['coordinacion', 'Coordinación entre áreas'],
-  ['planillas', 'Planillas y doble digitación'], ['terreno', 'Equipos en terreno']
-];
-const XR_IDEAS = {
-  atencion: ['Agente de IA', 'Agente de atención conectado a tus sistemas', 'Responde estados, horarios y preguntas frecuentes con información real, y deriva a una persona cuando hace falta.'],
-  ventas: ['Agente de IA', 'Agente que responde y cotiza a cualquier hora', 'Consulta stock y condiciones, prepara la cotización y la deja lista para que un vendedor la apruebe.'],
-  documentos: ['Automatización', 'Lectura y validación automática de documentos', 'Facturas, órdenes y contratos se leen, se comparan con tus reglas y se registran sin digitación.'],
-  pedidos: ['Integración', 'Pedidos conectados de punta a punta', 'Tienda, ERP, inventario y despacho comparten el mismo dato y avisan antes de un quiebre.'],
-  reportes: ['Inteligencia empresarial', 'Panel de dirección con alertas', 'Indicadores definidos contigo, actualizados solos, que avisan cuando algo cambia y explican la causa probable.'],
-  coordinacion: ['Automatización', 'Flujos de aprobación entre áreas', 'Solicitudes y traspasos con responsables y plazos claros, en vez de cadenas de correo.'],
-  planillas: ['Software a medida', 'Aplicación que reemplaza planillas críticas', 'Lo que hoy vive en una planilla compartida pasa a una aplicación con permisos, historial y validaciones.'],
-  terreno: ['Software a medida', 'Aplicación para equipos en terreno', 'Visitas, fotos, firmas y avances registrados desde el celular, conectados con la oficina.']
-};
-const XR_START = ['ventas', 'documentos', 'reportes'];
-const xr = { q: '', web: '', desc: '', areas: new Set(), p: 0, h: 0, c: 0, step: 0 };
-const xrIntro = $('#xr-intro'), xrFlow = $('#xr-flow'), xrStartForm = $('#xr-start'), xrQ = $('#xr-q');
-const xrPanes = $$('.xr__pane', xrFlow), xrSteps = $$('#xr-steps li'), xrAreas = $('#xr-areas');
-const xrRequest = $('#xr-request'), xrResult = $('#xr-result');
-// Montos redondeados a miles: es una estimación, no una cifra contable
-const fmtCLP = n => new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(Math.round(n / 1000) * 1000);
-const fmtN = n => new Intl.NumberFormat('es-CL', { maximumFractionDigits: 0 }).format(n);
-const isWeb = s => /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(s.trim());
+/* ---------- Enlaces anteriores de Nuvanza X-Ray ---------- */
+const xrayUrl = new URLSearchParams(location.search).get('xray');
+if (xrayUrl) location.replace('/xray?url=' + encodeURIComponent(xrayUrl));
 
-xrAreas.innerHTML = XR_AREAS.map(([k, l]) => `<button type="button" aria-pressed="false" data-k="${k}">${l}</button>`).join('');
-$$('button', xrAreas).forEach(b => b.addEventListener('click', () => {
-  const k = b.dataset.k, on = xr.areas.has(k);
-  if (!on && xr.areas.size >= 3) return;
-  on ? xr.areas.delete(k) : xr.areas.add(k);
-  b.setAttribute('aria-pressed', String(!on));
-  xrAreas.classList.toggle('is-max', xr.areas.size >= 3);
-}));
-
-function xrGo(n) {
-  xr.step = n;
-  xrPanes.forEach(p => { p.hidden = Number(p.dataset.step) !== n; });
-  xrSteps.forEach((li, k) => { li.classList.toggle('is-now', k === n); li.classList.toggle('is-done', k < n); });
-  if (n === 1) xrCalc();
-  if (n === 2) xrMap();
-  // Mantiene el panel a la vista, justo bajo la barra de navegación
-  const ft = xrFlow.getBoundingClientRect().top;
-  if (ft < 60 || ft > innerHeight * .45) scrollTo({ top: ft + scrollY - (phone.matches ? 76 : 96), behavior: reduced ? 'auto' : 'smooth' });
-  const focusEl = $('h3, input', xrPanes[n]);
-  if (focusEl) { focusEl.setAttribute('tabindex', focusEl.tagName === 'H3' ? '-1' : focusEl.getAttribute('tabindex') || '0'); setTimeout(() => focusEl.focus({ preventScroll: true }), reduced ? 0 : 450); }
-}
-function xrStart(q) {
-  xr.q = q.trim();
-  xr.web = isWeb(xr.q) ? xr.q.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
-  xr.desc = xr.web ? '' : xr.q;
-  $('#xr-ctx').textContent = xr.q ? '· ' + xr.q : '· tu empresa';
-  xrIntro.hidden = true; xrFlow.hidden = false;
-  xrGo(0);
-}
-xrStartForm.addEventListener('submit', e => { e.preventDefault(); xrStart(xrQ.value); });
-$('#xr-close').addEventListener('click', () => { xrFlow.hidden = true; xrIntro.hidden = false; xrQ.focus({ preventScroll: true }); });
-$$('[data-go]', xrFlow).forEach(b => b.addEventListener('click', () => xrGo(Number(b.dataset.go))));
-// Prellenado desde un enlace: ?xray=tuempresa.cl
-const preset = new URLSearchParams(location.search).get('xray');
-if (preset) xrQ.value = preset.slice(0, 200);
-
-/* Lente 2 · costo de lo manual: solo aritmética con los datos de la persona */
-const num = el => { const v = parseFloat(String(el.value).replace(/\./g, '').replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
-function xrCalc() {
-  xr.p = Math.min(num($('#xr-p')), 500); xr.h = Math.min(num($('#xr-h')), 45); xr.c = num($('#xr-c'));
-  if (!xr.p || !xr.h) { xrResult.innerHTML = '<small>Tu cálculo</small><p>Completa personas y horas para ver cuánto tiempo de tu equipo se va hoy en trabajo manual.</p>'; return; }
-  const hMes = xr.p * xr.h * 4.33;
-  let html = `<small>Con tus datos</small><strong>≈ ${fmtN(hMes)} <em>horas al mes</em></strong><p>de tu equipo dedicadas a trabajo manual.</p>`;
-  if (xr.c) {
-    const cMes = xr.p * xr.c * (xr.h / 42);
-    html += `<div class="xr__money"><small>Lo que hoy cuesta ese tiempo</small><strong>≈ ${fmtCLP(cMes)} <em>al mes</em></strong><p>≈ ${fmtCLP(cMes * 12)} al año.</p></div>`;
-  }
-  xrResult.innerHTML = html;
-}
-['#xr-p', '#xr-h', '#xr-c'].forEach(s => $(s).addEventListener('input', xrCalc));
-$('#xr-c').addEventListener('blur', e => { const v = num(e.target); e.target.value = v ? fmtN(v) : ''; });
-
-/* Lente 3 · radiografía preliminar: lo que nos contaste → lo que podríamos construir */
-function xrBrief() {
-  const areas = [...xr.areas];
-  const ideas = (areas.length ? areas : XR_START).map(k => XR_IDEAS[k]);
-  return {
-    origen: 'Nuvanza X-Ray',
-    sitioWeb: xr.web, descripcion: xr.desc,
-    friccion: areas.map(k => XR_AREAS.find(a => a[0] === k)[1]),
-    costoManual: xr.p && xr.h ? { personas: xr.p, horasSemanalesPorPersona: xr.h, horasMes: Math.round(xr.p * xr.h * 4.33), costoMensualPorPersona: xr.c || null, costoMes: xr.c ? Math.round(xr.p * xr.c * (xr.h / 42)) : null } : null,
-    posibilidades: ideas.map(i => i[1])
-  };
-}
-window.NuvanzaXRay = { brief: xrBrief, start: xrStart };
-function xrMap() {
-  const b = xrBrief(), areas = [...xr.areas];
-  const rows = (areas.length ? areas : XR_START).map((k, i) => {
-    const [cap, t, d] = XR_IDEAS[k];
-    const from = areas.length ? XR_AREAS.find(a => a[0] === k)[1] : 'Punto de partida frecuente';
-    return `<li style="animation-delay:${reduced ? 0 : i * 120}ms"><span class="from">${esc(from)}</span><i class="arrow" aria-hidden="true"></i><span class="to"><small>${cap}</small><b>${t}</b><span>${d}</span></span></li>`;
-  }).join('');
-  const told = [
-    ['Empresa', b.sitioWeb || b.descripcion || 'Sin indicar'],
-    ['Fricción', b.friccion.length ? b.friccion.join(' · ') : 'Por definir juntos'],
-    ['Trabajo manual', b.costoManual ? `≈ ${fmtN(b.costoManual.horasMes)} h/mes` : 'Sin calcular'],
-    ...(b.costoManual && b.costoManual.costoMes ? [['Costo de ese tiempo', `≈ ${fmtCLP(b.costoManual.costoMes)}/mes`]] : [])
-  ].map(([k, v]) => `<p class="kv"><span>${k}</span><b>${esc(v)}</b></p>`).join('');
-  $('#xr-map').innerHTML = `<div class="xr__told"><h4>Lo que nos contaste</h4>${told}</div>
-    <div class="xr__build"><h4>Radiografía preliminar</h4><h3>Esto es lo que podríamos construir.</h3><p>${areas.length ? 'Posibilidades según lo que marcaste.' : 'No marcaste áreas: estos son puntos de partida frecuentes.'} Es una orientación, no un análisis de tu empresa.</p><ol class="xr__rows">${rows}</ol></div>`;
-  xrSofia(b);
-}
-/* Sofía: solo se consulta si existe un endpoint real; si no, se informa con honestidad */
-let sofiaAsked = '';
-async function xrSofia(b) {
-  if (!CONFIG.sofiaEndpoint) return;
-  const key = JSON.stringify(b);
-  if (key === sofiaAsked) return;
-  sofiaAsked = key;
-  const box = $('#xr-sofia');
-  box.innerHTML = '<b>Sofía · prototipo</b><p>Investigando tu empresa…</p>';
-  try {
-    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 15000);
-    const r = await fetch(CONFIG.sofiaEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: key, signal: ctrl.signal });
-    const j = r.ok ? await r.json() : null;
-    const ops = (j && j.oportunidades || []).slice(0, 4), qs = (j && j.preguntas || []).slice(0, 3);
-    if (!ops.length && !qs.length) throw 0;
-    box.innerHTML = '<b>Sofía · prototipo</b>' + (ops.length ? `<p>${ops.map(o => `<strong>${esc(o.titulo)}</strong> — ${esc(o.detalle || '')}`).join('<br>')}</p>` : '') + (qs.length ? `<p>Preguntas para la reunión: ${qs.map(esc).join(' · ')}</p>` : '');
-  } catch { box.innerHTML = '<b>Sofía</b><p>No pudimos completar la investigación automática. Nuestro equipo la hará antes de la reunión.</p>'; }
-}
 /* ==========================================================================
    ENVÍO DE SOLICITUDES — sin envíos simulados
    ========================================================================== */
@@ -524,20 +390,6 @@ async function submitLead(data, text, status, subject, file) {
   download(text, file);
   status.textContent = 'El canal de envío todavía no está configurado, así que no enviamos nada. Descargamos tu solicitud para que la compartas con Nuvanza.';
 }
-xrRequest.addEventListener('submit', e => {
-  e.preventDefault();
-  const status = $('#xr-status');
-  if (!validate(xrRequest)) { status.textContent = 'Revisa los campos marcados: necesitamos nombre, empresa y un correo válido.'; return; }
-  const f = Object.fromEntries(new FormData(xrRequest));
-  const b = xrBrief();
-  const data = { tipo: 'x-ray', ...f, ...b };
-  const c = b.costoManual;
-  const text = ['Solicitud · Nuvanza X-Ray', `Nombre: ${f.nombre}`, `Empresa: ${f.empresa}`, `Cargo: ${f.cargo || '—'}`, `Correo: ${f.correo}`, '',
-    `Sitio web: ${b.sitioWeb || '—'}`, `Descripción: ${b.descripcion || '—'}`, `Fricción: ${b.friccion.join(', ') || '—'}`,
-    `Trabajo manual: ${c ? `${c.personas} personas × ${c.horasSemanalesPorPersona} h/semana ≈ ${c.horasMes} h/mes` + (c.costoMes ? ` · ≈ ${fmtCLP(c.costoMes)}/mes` : '') : '—'}`,
-    `Posibilidades revisadas: ${b.posibilidades.join('; ')}`].join('\n');
-  submitLead(data, text, status, 'X-Ray · ' + f.empresa, 'Nuvanza-X-Ray.txt');
-});
 const brief = $('#brief'), briefStatus = $('#brief-status'), cal = $('#calendar-link');
 if (CONFIG.calendarUrl) { cal.href = CONFIG.calendarUrl; cal.target = '_blank'; cal.rel = 'noopener'; }
 else cal.addEventListener('click', e => { e.preventDefault(); briefStatus.textContent = 'La agenda en línea se habilitará pronto. Mientras tanto, completa el formulario y te contactamos para coordinar.'; });

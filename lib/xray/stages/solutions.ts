@@ -70,7 +70,7 @@ export async function solutions(company: BusinessProfile, opportunities: Opportu
     }
   })
   const { output } = await callStage(context, "solutions", wire,
-    `Design exactly one solution per selected opportunity, as pairs of one matching opportunity ID and one of its archetypes. Give each solution specific flow steps and plausible integrations, and a roadmap in three horizons. Use only observed vendor names or these generic integration names: ${genericIntegrations.join(", ")}. Use the supplied company terminology for a prototype, with simulated:true for sample records, no URLs or HTML, and valid module references. The terminology field is an array of key/label pairs.
+    `Design exactly one solution per selected opportunity, as pairs of one matching opportunity ID and one of its archetypes. Give each solution specific flow steps and plausible integrations, and a roadmap in three horizons. Use only observed vendor names or these generic integration names: ${genericIntegrations.join(", ")}. Use the supplied company terminology for a prototype, with simulated:true for sample records, no URLs or HTML, and valid module references. Identify which selected opportunity each scenario addresses in that scenario's opportunityIds. The terminology field is an array of key/label pairs.
 ${untrusted("draft", { name: company.name, offerings: company.offerings.slice(0, 4), top, technology })}
 ${sourceContext(context.sources, 240)}`,
     (raw) => {

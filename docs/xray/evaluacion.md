@@ -83,6 +83,11 @@ revisor más fuerte) sin salir del objetivo.
    a `gpt-6.2-sol`, configurable.
 4. **Composición.** Su límite de salida subió de 650 a 1.200 tokens.
 5. **Nombre de la empresa.** Venía con comentarios añadidos. Ahora es solo el nombre.
+6. **Oportunidades.** Todos los problemas quedaban en «desconocido». Ahora se plantean como hipótesis de IA, con el
+   fundamento público citado (verificado con socovesa.cl: 4 hipótesis con fundamento).
+7. **Preguntas por validar.** El validador envolvía cada afirmación desconocida en una pregunta genérica, a veces con
+   otra pregunta dentro. Ahora se respetan las preguntas tal cual, el resto se presenta como «Por confirmar con el
+   equipo», y la lista tiene un máximo de 12.
 
 ## 5. Límites de estas pruebas
 
@@ -90,8 +95,27 @@ revisor más fuerte) sin salir del objetivo.
   leer**, así que la matriz de capacidades de competidores quedó en «sin dato». En Vercel no existe esa restricción.
 - El fetch usó un modo de desarrollo que pasa por el proxy del entorno. Ese modo está bloqueado en Vercel y en
   producción.
-- **No se han medido todavía:** calidad visual en escritorio y móvil, conversión, la ejecución duradera con Vercel
-  Workflows ni la persistencia en Supabase. Faltan el proyecto `nuvanza-xray` y un despliegue de preview.
+- **No se han medido todavía:** conversión, la ejecución duradera con Vercel Workflows ni la persistencia en
+  Supabase. Faltan el proyecto `nuvanza-xray` y un despliegue de preview.
+
+## 5b. Interfaz (verificada en navegador)
+
+Recorrido automatizado con Playwright (`scripts/xray-screenshots.cjs`) en 1440 px y 390 px, sobre el informe real de
+nuvanza.cl servido en modo fixture (solo desarrollo):
+
+- Entrada compacta en la landing → `/xray` con la URL precargada; también `/?xray=dominio`.
+- Las 7 secciones del informe, una cita `[1]` hasta su fuente y la demostración conceptual (pasos 1 y 2, enlace a la
+  oportunidad).
+- **Resultado:** sin errores de consola ni de hidratación y sin desborde horizontal en ningún ancho. Capturas en
+  `docs/capturas-xray/`.
+- Ajuste tras revisar las capturas: en móvil la matriz de competencia mostraba una sola columna de competidor; ahora
+  muestra tres y deja ver la siguiente, lo que indica que se puede desplazar.
+- En `next start` (producción) `/xray/r/demo` responde 404, la landing sigue idéntica byte a byte y los informes llevan
+  `X-Robots-Tag: noindex, nofollow`.
+- Migraciones 0001–0003 aplicadas dos veces seguidas en Postgres local sin errores (0003 se hizo idempotente). En las
+  14 tablas está activo RLS. `xray_save_followup` guarda una vez, rechaza el duplicado y registra un solo evento.
+- La demostración conceptual es funcional pero sobria: tablas con datos marcados «simulado». Puede ganar riqueza
+  visual en una siguiente iteración.
 
 ## 6. Próximos ajustes recomendados
 

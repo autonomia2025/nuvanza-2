@@ -15,6 +15,7 @@ export class MemoryStore implements Store {
   private readonly attempts = new Map<string, Attempt & { runId: string; createdAt: string }>()
   private readonly limits = new Map<string, { expires: number; count: number }>()
   private readonly leads = new Map<string, LeadInput>()
+  private readonly followups = new Map<string, LeadInput>()
   private readonly events: { id: string; type: ConversionEvent }[] = []
 
   private run(id: string) {
@@ -46,6 +47,11 @@ export class MemoryStore implements Store {
     if (hit.count >= max) return false
     hit.count++
     return true
+  }
+
+  async rateAvailable(key: string, _seconds: number, max: number) {
+    const hit = this.limits.get(key)
+    return !hit || hit.expires <= Date.now() || hit.count < max
   }
 
   async findRecentRun(domain: string, days: number) {
@@ -192,6 +198,14 @@ export class MemoryStore implements Store {
     await this.addEvent(id, "lead_submitted")
     await this.addEvent(id, "report_unlocked")
     return { created: true }
+  }
+
+  async saveFollowup(domain: string, input: LeadInput, runId?: string) {
+    const key = `${runId ?? domain}:${input.email}`
+    if (this.followups.has(key)) return false
+    this.followups.set(key, structuredClone(input))
+    if (runId) await this.addEvent(runId, "contact_requested")
+    return true
   }
 
   async addEvent(id: string, type: ConversionEvent) {

@@ -5,7 +5,7 @@ Usa `.env.example` como referencia y configura las credenciales en el entorno de
 | Variable | Valor predeterminado | Uso |
 | --- | --- | --- |
 | `OPENROUTER_API_KEY` | — | Credencial de servidor para OpenRouter. |
-| `SUPABASE_URL` / `SUPABASE_SECRET_KEY` | — | URL del proyecto y clave secreta del servidor. Aplica las migraciones `0001_xray.sql` y `0002_xray_motor.sql` en orden. |
+| `SUPABASE_URL` / `SUPABASE_SECRET_KEY` | — | URL del proyecto y clave secreta del servidor. Aplica en orden las migraciones `0001_xray.sql`, `0002_xray_motor.sql` y `0003_xray_experience.sql`. |
 | `XRAY_MODEL_FAST` | `openai/gpt-6-luna` | Extracción, búsqueda y resumen. |
 | `XRAY_MODEL_SMART` | `openai/gpt-6.2-sol` | Oportunidades y diseño de soluciones. |
 | `XRAY_MODEL_REVIEW` | `openai/gpt-6.2-sol` | Revisión de evidencia. |
@@ -39,8 +39,12 @@ Usa `.env.example` como referencia y configura las credenciales en el entorno de
 | `quality` | 0,24 | 3.600 |
 | `compose` | 0,04 | 650 |
 
-El endpoint de inicio responde con `202 {slug}` para un run nuevo. Si hay una investigación reciente del dominio, devuelve `200 {reuse, ageDays}`. El enlace de reutilización identifica un nuevo run que parte de las salidas públicas cacheadas y conserva sus propias respuestas, lead e informe. `force:true` solicita investigación nueva y consume la cuota de refresco cuando hay caché disponible.
+El endpoint de inicio responde con `202 {slug}` para un run nuevo. Si hay una investigación reciente del dominio, devuelve `200 {reuse, ageDays, canForce}`. El enlace de reutilización identifica un nuevo run que parte de las salidas públicas cacheadas y conserva sus propias respuestas, lead e informe. `force:true` solicita investigación nueva y consume la cuota de refresco cuando hay caché disponible.
 
 El build de producción usa Webpack con `withWorkflow` para generar las rutas del SDK. La ejecución con Workflow usa un paso por etapa y conserva los checkpoints en Supabase. El SDK puede reintentar fallas de persistencia. El ledger admite hasta dos intentos de OpenRouter por etapa incluso tras reanudarla. Si falta el costo de una llamada que pudo facturarse, la reserva sigue contando para admisión. El costo facturado informado se conserva con el identificador de generación para conciliación.
 
-La prueba local con credenciales disponibles se ejecuta con `npx tsx scripts/xray-run.ts <url> [--store memory]`. Imprime el resumen y guarda el informe en `tmp/xray/` al completar el run.
+La prueba local con credenciales disponibles se ejecuta con `npx tsx scripts/xray-run.ts <url> [--store memory]`. Imprime el resumen y guarda `{ report, prototype }` en `tmp/xray/` al completar el run.
+
+Para revisar la interfaz localmente, ejecuta `XRAY_FIXTURE=1 npm run dev -- --webpack` y abre `/xray/r/demo`. La ruta de prueba está deshabilitada en producción y en Vercel. Las solicitudes de contacto del informe y los correos de espera por capacidad se guardan en `xray_followups`.
+
+Para generar las capturas JPEG y comprobar errores de consola y desbordamiento horizontal a 390 y 1440 px, inicia el servidor de revisión con `--port 3100` y ejecuta `NODE_PATH="$(npm root -g)" node scripts/xray-screenshots.cjs` con Playwright y Chromium disponibles. Las capturas se guardan en `docs/capturas-xray/`.

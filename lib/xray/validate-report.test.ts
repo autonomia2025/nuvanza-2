@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import type { BusinessProfile, Claim, Competitor, Report, TechSignal } from "./schemas"
 import { capabilityMatrix } from "./stages/capabilities"
 import type { StoredSource } from "./store"
-import { isInternalFigureSupported, validateReport } from "./validate-report"
+import { asQuestion, isInternalFigureSupported, validateReport } from "./validate-report"
 
 const source = (id: string, url: string, origin: StoredSource["origin"], excerpt?: string): StoredSource =>
   ({ id, url, title: "Example", origin, excerpt, retrievedAt: "2026-12-10T00:00:00Z" })
@@ -53,5 +53,13 @@ describe("deterministic report evidence", () => {
     expect(isInternalFigureSupported("Costos de $500", ["Los costos fueron $500.000"])).toBe(false)
     expect(isInternalFigureSupported("Tiene tres empleados", ["Hay seis empleados"])).toBe(false)
     expect(isInternalFigureSupported("Tiene tres empleados", ["Hay tres empleados"])).toBe(true)
+  })
+})
+
+describe("validation questions from unknown claims", () => {
+  it("keeps questions as they are and never nests one question inside another", () => {
+    expect(asQuestion("¿Qué canales usa el equipo?")).toBe("¿Qué canales usa el equipo?")
+    expect(asQuestion("Qué canales usa el equipo?")).toBe("¿Qué canales usa el equipo?")
+    expect(asQuestion("Cobertura fuera de Santiago.")).toBe("Por confirmar con el equipo: Cobertura fuera de Santiago.")
   })
 })

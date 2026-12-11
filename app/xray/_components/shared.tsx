@@ -1,0 +1,66 @@
+import type { ReactNode } from "react"
+import type { Claim, EpistemicKind, Source, TechSignal } from "../../../lib/xray/schemas"
+import styles from "../xray.module.css"
+
+const epistemicLabels: Record<EpistemicKind, string> = {
+  observed: "Observado", user_provided: "Dato del usuario", documented_trend: "Tendencia documentada",
+  ai_hypothesis: "Hipótesis IA", unknown: "Desconocido",
+}
+
+export function Masthead({ report = false }: { report?: boolean }) {
+  return (
+    <header className={styles.masthead}>
+      <div className={styles.wrap}>
+        <a href="/" aria-label="Nuvanza, inicio"><img src="/assets/logo.png" width="143" height="27" alt="Nuvanza" /></a>
+        <a href="/xray" className={styles.product}><span /> X-Ray</a>
+        <a href={report ? "/xray" : "/#x-ray"} className={styles.mastLink}>{report ? "Nueva investigación" : "Volver a Nuvanza"} <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+  )
+}
+
+export function Evidence({ kind, ids = [], numbers, preview = false }: {
+  kind: EpistemicKind; ids?: string[]; numbers?: Record<string, number>; preview?: boolean
+}) {
+  return (
+    <div className={styles.evidence}>
+      <span className={styles.badge} data-kind={kind}>{epistemicLabels[kind]}</span>
+      {numbers && <span className={styles.refs}>{[...new Set(ids)].map((id) => {
+        const number = numbers[id]
+        return number ? <a key={id} href={`#${preview ? "hallazgo-fuente" : "fuente"}-${number}`} aria-label={`Ver fuente ${number}`}>[{number}]</a> : null
+      })}</span>}
+    </div>
+  )
+}
+
+export function ClaimText({ claim, numbers, preview }: { claim: Claim; numbers: Record<string, number>; preview?: boolean }) {
+  return (
+    <div className={styles.claim}>
+      <Evidence kind={claim.kind} ids={claim.sourceIds} numbers={numbers} preview={preview} />
+      <p>{claim.text}</p>
+      {claim.rationale && (
+        <details className={styles.rationale}>
+          <summary>Fundamento</summary>
+          <p>{claim.rationale}</p>
+        </details>
+      )}
+    </div>
+  )
+}
+
+export function Technology({ signals, numbers, preview }: { signals: TechSignal[]; numbers: Record<string, number>; preview?: boolean }) {
+  if (!signals.length) return <div className={styles.claim}><Evidence kind="unknown" /><p>Sin señales tecnológicas disponibles.</p></div>
+  return <ul className={styles.technology}>{signals.map((signal, index) => (
+    <li key={`${signal.name}-${index}`}>
+      <Evidence kind="observed" ids={signal.sourceIds} numbers={numbers} preview={preview} />
+      <p><strong>{signal.name}</strong> · {signal.category}</p>
+      <small>Firma en {signal.evidence.location === "html" ? "HTML" : "encabezados"}: <code>{signal.evidence.pattern}</code></small>
+    </li>
+  ))}</ul>
+}
+
+export const externalLink = { target: "_blank", rel: "noopener noreferrer nofollow" } as const
+
+export function SourceLink({ source, children }: { source: Source; children: ReactNode }) {
+  return <a href={source.url} {...externalLink}>{children} <span aria-hidden="true">↗</span></a>
+}

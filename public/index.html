@@ -160,90 +160,33 @@
 <!-- ============ 4 · NUVANZA X-RAY ============ -->
 <section class="xr" id="x-ray" data-theme="light">
   <div class="wrap">
-    <div class="xr__intro" id="xr-intro">
+    <div class="xr__intro">
       <div class="xr__copy">
         <p class="eyebrow">Nuvanza X-Ray · Diagnóstico empresarial</p>
         <h2 class="h-xl split">Descubre qué está frenando el potencial de <em>tu empresa.</em></h2>
-        <form class="xr__start" id="xr-start" novalidate>
-          <label for="xr-q">Tu sitio web o tu negocio en una frase</label>
+        <form class="xr__start" action="/xray" method="get">
+          <label for="xr-q">Sitio web de tu empresa</label>
           <div class="xr__field">
-            <input id="xr-q" name="q" type="text" maxlength="200" autocomplete="url" placeholder="tuempresa.cl" enterkeyhint="go">
+            <input id="xr-q" name="url" type="text" inputmode="url" maxlength="2048" required autocomplete="url" placeholder="tuempresa.cl" enterkeyhint="go">
             <button class="btn btn--signal btn--lg" type="submit">Iniciar X-Ray <i>→</i></button>
           </div>
-          <p class="xr__hint">Dos minutos. Sin registro para empezar.</p>
+          <p class="xr__hint">Investigación con IA sobre fuentes públicas. Gratis. Sin registro para empezar.</p>
         </form>
         <ol class="xr__lenses">
-          <li><b>01</b>Dónde se está frenando tu empresa</li>
-          <li><b>02</b>Cuánto cuesta hoy el trabajo manual, con tus datos</li>
-          <li><b>03</b>Qué podríamos construir</li>
+          <li><b>01</b>Investigación del negocio y competencia</li>
+          <li><b>02</b>Oportunidades con fuentes verificables</li>
+          <li><b>03</b>Demostración conceptual</li>
         </ol>
       </div>
       <figure class="xr__scan" aria-hidden="true">
         <img class="xr__img" src="assets/img/pieza-inteligencia.webp" alt="" width="1280" height="1600" loading="lazy">
         <div class="xr__ray"><img src="assets/img/pieza-inteligencia.webp" alt="" width="1280" height="1600" loading="lazy"></div>
         <i class="xr__line"></i>
-        <span class="xr__hud xr__hud--1">Fricción</span>
-        <span class="xr__hud xr__hud--2">Costo oculto</span>
-        <span class="xr__hud xr__hud--3">Potencial</span>
+        <span class="xr__hud xr__hud--1">Negocio</span>
+        <span class="xr__hud xr__hud--2">Evidencia</span>
+        <span class="xr__hud xr__hud--3">Soluciones</span>
       </figure>
     </div>
-
-    <div class="xr__flow" id="xr-flow" hidden>
-      <header class="xr__bar">
-        <p><b>Nuvanza X-Ray</b><span id="xr-ctx"></span></p>
-        <ol class="xr__steps" id="xr-steps" aria-label="Pasos"><li>Fricción</li><li>Costo</li><li>Radiografía</li><li>Reunión</li></ol>
-        <button type="button" class="xr__close" id="xr-close" aria-label="Volver al inicio del X-Ray">×</button>
-      </header>
-
-      <div class="xr__pane" data-step="0">
-        <h3>¿Dónde sientes que tu empresa pierde más?</h3>
-        <p class="xr__sub">Elige hasta tres. Si no estás seguro, sigue igual: lo vemos juntos.</p>
-        <div class="xr__chips" id="xr-areas"></div>
-        <div class="xr__nav"><span></span><button type="button" class="btn btn--carbon btn--lg" data-go="1">Continuar <i>→</i></button></div>
-      </div>
-
-      <div class="xr__pane" data-step="1" hidden>
-        <h3>¿Cuánto tiempo se va hoy en trabajo manual?</h3>
-        <p class="xr__sub">Opcional. Usa tus propios números: el cálculo ocurre en tu navegador y no se envía hasta que lo decidas.</p>
-        <div class="xr__calc">
-          <div class="xr__inputs">
-            <label class="xr__num"><span>Personas que lo hacen</span><input id="xr-p" type="number" inputmode="numeric" min="1" max="500" placeholder="3"></label>
-            <label class="xr__num"><span>Horas semanales de cada una</span><input id="xr-h" type="number" inputmode="decimal" min="0.5" max="45" step="0.5" placeholder="8"></label>
-            <label class="xr__num"><span>Costo mensual por persona <small>(opcional, CLP)</small></span><input id="xr-c" type="text" inputmode="numeric" maxlength="13" placeholder="1.200.000"></label>
-          </div>
-          <div class="xr__result" id="xr-result" aria-live="polite"></div>
-        </div>
-        <p class="xr__formula">Cálculo: personas × horas semanales × 4,33 semanas. Costo: proporción de una jornada de 42 horas semanales × costo mensual. Es lo que cuesta hoy ese tiempo, no un ahorro garantizado.</p>
-        <div class="xr__nav"><button type="button" class="link" data-go="0">← Atrás</button><button type="button" class="btn btn--carbon btn--lg" data-go="2">Ver mi radiografía <i>→</i></button></div>
-      </div>
-
-      <div class="xr__pane" data-step="2" hidden>
-        <div class="xr__map" id="xr-map"></div>
-        <div class="xr__sofia" id="xr-sofia"><b>Próximamente · Sofía</b><p>Nuestra agente de investigación analizará tu empresa, te hará las preguntas correctas y preparará una propuesta preliminar. Hoy esa parte la hace nuestro equipo antes de la reunión.</p></div>
-        <div class="xr__nav"><button type="button" class="link" data-go="1">← Atrás</button><button type="button" class="btn btn--signal btn--lg" data-go="3">Quiero mi X-Ray completo <i>→</i></button></div>
-      </div>
-
-      <form class="xr__pane xr__req" data-step="3" id="xr-request" novalidate hidden>
-        <div>
-          <h3>Convirtamos esta radiografía en un plan.</h3>
-          <ol class="xr__next">
-            <li>Revisamos lo que nos contaste e investigamos tu empresa.</li>
-            <li>Te proponemos una reunión de diagnóstico.</li>
-            <li>Te mostramos qué conviene construir primero, con alcance e inversión.</li>
-          </ol>
-        </div>
-        <div class="xr__fields">
-          <label class="field"><input name="nombre" required autocomplete="name" maxlength="80" placeholder=" "><span>Nombre</span></label>
-          <label class="field"><input name="empresa" required autocomplete="organization" maxlength="120" placeholder=" "><span>Empresa</span></label>
-          <label class="field"><input name="correo" type="email" required autocomplete="email" maxlength="120" placeholder=" "><span>Correo</span></label>
-          <label class="field"><input name="cargo" autocomplete="organization-title" maxlength="80" placeholder=" "><span>Cargo (opcional)</span></label>
-          <button class="btn btn--carbon btn--lg btn--block" type="submit">Solicitar mi X-Ray completo <i>↗</i></button>
-          <p class="form__status" id="xr-status" role="status"></p>
-          <button type="button" class="link xr__back" data-go="2">← Volver a la radiografía</button>
-        </div>
-      </form>
-    </div>
-    <p class="xr__note">El X-Ray no inventa análisis ni puntajes: la radiografía se arma solo con lo que nos cuentas y el costo, solo con tus números.</p>
   </div>
 </section>
 

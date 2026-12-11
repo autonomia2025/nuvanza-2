@@ -385,6 +385,7 @@ export const PrototypeConfigSchema = z.strictObject({
   scenarios: z.array(z.strictObject({
     id: prototypeId,
     title: short,
+    opportunityIds: z.array(prototypeId).min(1).max(20).optional(),
     steps: z.array(z.strictObject({ moduleId: prototypeId, instruction: detail })).min(1).max(10),
   })).min(1).max(4),
   opportunityIds: z.array(prototypeId).min(1).max(20),
@@ -407,6 +408,10 @@ export const PrototypeConfigSchema = z.strictObject({
     }
   })
   config.scenarios.forEach(({ steps }, scenario) => {
+    const ids = config.scenarios[scenario].opportunityIds
+    if (ids && (new Set(ids).size !== ids.length || ids.some((id) => !config.opportunityIds.includes(id)))) {
+      ctx.addIssue({ code: "custom", path: ["scenarios", scenario, "opportunityIds"], message: "Use distinct opportunities from the prototype." })
+    }
     steps.forEach(({ moduleId }, step) => {
       if (!moduleIds.has(moduleId)) {
         ctx.addIssue({ code: "custom", path: ["scenarios", scenario, "steps", step, "moduleId"], message: "Unknown module ID." })

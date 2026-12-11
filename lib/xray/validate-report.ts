@@ -108,7 +108,7 @@ export function validateDraft<T extends ReportDraft | Omit<ReportDraft, "solutio
   const questions = [...result.validationQuestions, ...(review?.questions ?? []).map((question) => visit(question) as ValidationQuestion),
     ...unknowns.map((text, index) => ({
       id: `validar-hallazgo-${index + 1}`,
-      question: `¿Qué información puede compartir el equipo para aclarar este punto: «${text.slice(0, 350)}»?`,
+      question: asQuestion(text.slice(0, 350)),
     }))]
   const usedIds = new Set<string>()
   const usedText = new Set<string>()
@@ -118,8 +118,15 @@ export function validateDraft<T extends ReportDraft | Omit<ReportDraft, "solutio
     usedIds.add(question.id)
     usedText.add(text)
     return true
-  }).slice(0, 20)
+  }).slice(0, 12)
   return result
+}
+
+/** Unknown claims are often already phrased as questions; never wrap a question inside another one. */
+export function asQuestion(text: string) {
+  const trimmed = text.trim().replace(/[.\s]+$/, "")
+  if (/^¿/.test(trimmed) || /\?$/.test(trimmed)) return trimmed.startsWith("¿") ? trimmed : `¿${trimmed}`
+  return `Por confirmar con el equipo: ${trimmed}.`
 }
 
 export function validateReport(report: Omit<Report, "sources">, sources: StoredSource[], technology: TechSignal[], answers: Answer[]) {

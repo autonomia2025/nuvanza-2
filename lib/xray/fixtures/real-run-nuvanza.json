@@ -1220,39 +1220,11 @@
     },
     {
       "id": "validar-hallazgo-1",
-      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «Calificación y organización de oportunidades según necesidades, plazos y presupuesto.»?"
+      "question": "Por confirmar con el equipo: Calificación y organización de oportunidades según necesidades, plazos y presupuesto."
     },
     {
       "id": "validar-hallazgo-2",
-      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «Preparación de cotizaciones con información del negocio, sujetas a aprobación de la empresa.»?"
-    },
-    {
-      "id": "validar-hallazgo-3",
-      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «No se identifica la ubicación de la empresa ni los territorios donde opera.»?"
-    },
-    {
-      "id": "validar-hallazgo-4",
-      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «En KIA Italia, los datos compartidos durante la conversación crean automáticamente un prospecto en Salesforce; el asistente también responde consultas sobre precios, características, disponibilidad, versiones y financiamiento.»?"
-    },
-    {
-      "id": "validar-hallazgo-5",
-      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «¿En qué casos el vendedor debe releer la conversación de WhatsApp o repetir preguntas para retomar una consulta que Sofía ya atendió?»?"
-    },
-    {
-      "id": "validar-hallazgo-6",
-      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «¿Qué proporción de los borradores de Sofía se devuelve o queda en espera antes del envío por datos incompletos, condiciones fuera de regla o falta de un responsable de revisión?»?"
-    },
-    {
-      "id": "validar-hallazgo-7",
-      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «¿Cuántas reuniones coordinadas por Sofía quedan sin confirmar, se cancelan o terminan en inasistencia sin un nuevo intento de coordinación?»?"
-    },
-    {
-      "id": "validar-hallazgo-8",
-      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «¿En qué paso, si alguno, se detienen las empresas que inician la prueba de Nuvanza antes de completar una primera gestión con Sofía: configurar el canal, probar una respuesta o ejecutar una acción comercial?»?"
-    },
-    {
-      "id": "validar-hallazgo-9",
-      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «¿Puede hoy el equipo comercial de una empresa usuaria distinguir qué consultas quedaron solo respondidas y cuáles no avanzaron a una cotización enviada o a una reunión agendada, cuando correspondía?»?"
+      "question": "Por confirmar con el equipo: Preparación de cotizaciones con información del negocio, sujetas a aprobación de la empresa."
     }
   ],
   "sources": [
