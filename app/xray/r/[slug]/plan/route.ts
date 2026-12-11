@@ -55,8 +55,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
       log("plan download", new Error("Plan download event could not be saved."))
     }
     return response
-  } catch {
-    log?.("plan download", new Error("Plan PDF could not be generated."))
+  } catch (error) {
+    log?.("plan download", error instanceof Error ? error : new Error("Plan PDF could not be generated."))
     return failure(503)
   }
 }
