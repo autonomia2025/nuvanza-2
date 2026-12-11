@@ -338,6 +338,7 @@ export function saveContactRequest(request: Request) {
     const { allowed, freeProvider } = checkEmail(data.correo)
     if (!allowed) throw new ApiError(400, "invalid_email")
     if (config.XRAY_STORE === "supabase" && !config.XRAY_IP_HASH_SALT) throw new Error("Missing IP salt.")
+    if (config.TURNSTILE_SECRET_KEY) await verifyTurnstile(data.verificacion || undefined, config.TURNSTILE_SECRET_KEY, requestIp(request))
     const ip = hashIp(requestIp(request), config.XRAY_IP_HASH_SALT)
     if (!(await store.rateHit(`contact:${ip}`, 86_400, 5)) || !(await store.rateHit("contact:all", 86_400, 200))) {
       throw new ApiError(429, "rate_limited")

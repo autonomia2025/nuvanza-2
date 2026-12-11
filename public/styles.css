@@ -606,3 +606,4 @@ a.inline{border-bottom:1px solid var(--signal);color:var(--carbon)}
   .xr__line{top:54%}
 }
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.brief__human:not(:empty){margin:4px 0 14px;min-height:65px}

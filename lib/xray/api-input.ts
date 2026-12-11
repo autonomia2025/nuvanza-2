@@ -30,6 +30,7 @@ export const ContactInput = z.object({
   correo: z.email().max(120).transform((email) => email.toLowerCase()),
   mensaje: messageText(2000),
   sitio: z.string().max(200).optional(),
+  verificacion: z.string().max(2_048).optional(),
 })
 
 export const AnswersInput = z.strictObject({

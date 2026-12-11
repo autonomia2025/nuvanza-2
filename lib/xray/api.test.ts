@@ -131,4 +131,28 @@ describe("X-Ray route handlers", () => {
     expect((await saveContactRequest(contact(valid))).status).toBe(429)
     expect(saved).toHaveLength(5)
   })
+
+  it("requires a valid Turnstile token on the contact form once a secret is configured", async () => {
+    const { config } = xrayServices()
+    const saved = (xrayServices().store as unknown as { contactRequests: unknown[] }).contactRequests
+    const before = saved.length
+    const contact = (verificacion?: string) => new Request("https://nuvanza.cl/api/contact", {
+      method: "POST", headers: { "Content-Type": "application/json", "X-Forwarded-For": "198.51.100.7" },
+      body: JSON.stringify({ nombre: "Ana", empresa: "Grúas Sur", correo: "ana@gruassur.cl", mensaje: "Hola", verificacion }),
+    })
+    const fetchMock = vi.spyOn(globalThis, "fetch")
+    Object.assign(config, { TURNSTILE_SECRET_KEY: "turnstile-test-secret" })
+    try {
+      expect(await (await saveContactRequest(contact())).json()).toEqual({ error: "verification_failed" })
+      fetchMock.mockResolvedValueOnce(Response.json({ success: false }))
+      expect((await saveContactRequest(contact("bad-token"))).status).toBe(400)
+      fetchMock.mockResolvedValueOnce(Response.json({ success: true }))
+      expect((await saveContactRequest(contact("good-token"))).status).toBe(200)
+      expect(String(fetchMock.mock.calls.at(-1)?.[0])).toBe("https://challenges.cloudflare.com/turnstile/v0/siteverify")
+      expect(saved).toHaveLength(before + 1)
+    } finally {
+      Object.assign(config, { TURNSTILE_SECRET_KEY: undefined })
+      fetchMock.mockRestore()
+    }
+  })
 })

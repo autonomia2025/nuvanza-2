@@ -9,6 +9,7 @@
 --------------------------------------------------------------------------- */
 const CONFIG = {
   formEndpoint: '/api/contact',
+  turnstileSiteKey: '0x4AAAAAAGQ34fF-g-JbX4rx',
   contactEmail: '',
   calendarUrl: ''
 };
@@ -378,11 +379,15 @@ async function submitLead(data, text, status, subject, file) {
     status.textContent = 'Enviando…';
     try {
       const r = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const code = r.ok ? '' : ((await r.json().catch(() => ({}))).error || '');
       status.textContent = r.ok ? 'Recibimos tu solicitud. Te escribiremos al correo que indicaste.'
         : r.status === 429 ? 'Ya recibimos varias solicitudes desde tu conexión. Intenta nuevamente mañana.'
-        : r.status === 400 ? 'Revisa tu correo: no parece válido.'
+        : code === 'verification_failed' ? 'No pudimos verificar que eres una persona. Espera unos segundos e intenta de nuevo.'
+        : code === 'invalid_email' ? 'Revisa tu correo: no parece válido.'
+        : r.status === 400 ? 'Revisa los datos del formulario e intenta nuevamente.'
         : 'No pudimos enviar la solicitud. Intenta nuevamente en unos minutos.';
       if (r.ok) brief.reset();
+      human.reset();
     } catch { status.textContent = 'No pudimos enviar la solicitud. Revisa tu conexión e intenta nuevamente.'; }
     return;
   }
@@ -397,10 +402,44 @@ async function submitLead(data, text, status, subject, file) {
 const brief = $('#brief'), briefStatus = $('#brief-status'), cal = $('#calendar-link');
 if (CONFIG.calendarUrl) { cal.href = CONFIG.calendarUrl; cal.target = '_blank'; cal.rel = 'noopener'; }
 else cal.addEventListener('click', e => { e.preventDefault(); briefStatus.textContent = 'La agenda en línea se habilitará pronto. Mientras tanto, completa el formulario y te contactamos para coordinar.'; });
-brief.addEventListener('submit', e => {
+/* Verificación anti-bots (Cloudflare Turnstile): se carga solo cuando alguien empieza a llenar el formulario.
+   Si no se puede cargar, el formulario igual envía y el servidor decide. */
+const human = (() => {
+  const slot = $('#brief-human');
+  let widget, token = '', loading;
+  function load() {
+    if (loading || !CONFIG.turnstileSiteKey || !slot) return loading;
+    loading = new Promise(resolve => {
+      window.nuvanzaTurnstile = () => {
+        widget = window.turnstile.render(slot, {
+          sitekey: CONFIG.turnstileSiteKey, language: 'es', size: 'flexible', 'response-field': false,
+          callback: t => { token = t; }, 'expired-callback': () => { token = ''; }, 'error-callback': () => { token = ''; },
+        });
+        resolve();
+      };
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=nuvanzaTurnstile';
+      s.async = true; s.onerror = () => resolve();
+      setTimeout(resolve, 6000);
+      document.head.append(s);
+    });
+    return loading;
+  }
+  async function value() {
+    await load();
+    for (let i = 0; i < 40 && widget !== undefined && !token; i++) await new Promise(r => setTimeout(r, 200));
+    return token;
+  }
+  function reset() { token = ''; if (widget !== undefined) window.turnstile.reset(widget); }
+  return { load, value, reset };
+})();
+brief.addEventListener('focusin', () => human.load(), { once: true });
+brief.addEventListener('submit', async e => {
   e.preventDefault();
   if (!validate(brief)) { briefStatus.textContent = 'Revisa los campos marcados: necesitamos nombre, empresa, un correo válido y una breve descripción.'; return; }
+  briefStatus.textContent = 'Verificando…';
   const f = Object.fromEntries(new FormData(brief));
+  f.verificacion = await human.value();
   const text = [`Nombre: ${f.nombre}`, `Empresa: ${f.empresa}`, `Correo: ${f.correo}`, '', f.mensaje].join('\n');
   submitLead({ tipo: 'proyecto', ...f }, text, briefStatus, 'Proyecto · ' + f.empresa, 'Nuvanza-solicitud.txt');
 });
