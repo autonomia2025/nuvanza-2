@@ -1,0 +1,1338 @@
+{
+  "executiveSummary": {
+    "text": "Nuvanza ofrece a Sofía, un asistente comercial por WhatsApp que prepara cotizaciones y colabora con vendedores. Si se valida que cotizaciones incompletas o sujetas a revisión retrasan su envío, podría probarse una validación previa basada en las reglas de cada empresa y medir el tiempo hasta el envío y las devoluciones por motivo.",
+    "kind": "ai_hypothesis",
+    "sourceIds": [
+      "S1"
+    ],
+    "rationale": "La oferta publicada confirma la preparación de cotizaciones, pero no documenta demoras ni devoluciones. Por eso, la oportunidad propuesta es condicional y requiere validar primero si ese cuello de botella existe."
+  },
+  "business": {
+    "name": {
+      "text": "Nuvanza",
+      "kind": "observed",
+      "sourceIds": [
+        "S1"
+      ],
+      "rationale": "El sitio se identifica como “nuvanza” y usa el nombre Nuvanza en su contenido."
+    },
+    "summary": {
+      "text": "Nuvanza ofrece un equipo comercial basado en WhatsApp y asistido por IA. Su asistente, Sofía, responde consultas, califica oportunidades, prepara cotizaciones, coordina reuniones y realiza seguimiento, junto con los vendedores y bajo las reglas de la empresa.",
+      "kind": "observed",
+      "sourceIds": [
+        "S1"
+      ],
+      "rationale": "Estas funciones y la colaboración con el equipo comercial se describen en el sitio."
+    },
+    "businessModel": {
+      "text": "Probablemente comercializa una plataforma de software por suscripción; el sitio menciona planes y una prueba gratuita de 14 días, pero no especifica precios, condiciones de pago ni modalidad contractual.",
+      "kind": "ai_hypothesis",
+      "sourceIds": [
+        "S1"
+      ],
+      "rationale": "La hipótesis se basa en la presencia de una sección de planes, una plataforma y una prueba gratuita de 14 días. No hay evidencia suficiente para confirmar cómo se cobra el servicio."
+    },
+    "offerings": [
+      {
+        "text": "Asistente de IA para responder consultas de clientes por WhatsApp en cualquier horario.",
+        "kind": "observed",
+        "sourceIds": [
+          "S1"
+        ]
+      },
+      {
+        "text": "Calificación y organización de oportunidades según necesidades, plazos y presupuesto.",
+        "kind": "unknown",
+        "sourceIds": [
+          "S1"
+        ],
+        "rationale": "La portada señala que Sofía identifica las necesidades del cliente, pero no confirma que califique u organice oportunidades por plazo y presupuesto."
+      },
+      {
+        "text": "Preparación de cotizaciones con información del negocio, sujetas a aprobación de la empresa.",
+        "kind": "unknown",
+        "sourceIds": [
+          "S1"
+        ],
+        "rationale": "La portada confirma que Sofía prepara cotizaciones y opera bajo las reglas de la empresa, pero no indica qué datos usa ni si existe una aprobación antes del envío."
+      },
+      {
+        "text": "Coordinación de reuniones y seguimiento de oportunidades y clientes.",
+        "kind": "observed",
+        "sourceIds": [
+          "S1"
+        ]
+      },
+      {
+        "text": "Demostración personalizada gratuita y prueba de 14 días.",
+        "kind": "observed",
+        "sourceIds": [
+          "S1"
+        ],
+        "rationale": "El sitio invita a crear una demostración con información pública del negocio y ofrece 14 días gratis."
+      }
+    ],
+    "positioning": {
+      "text": "Se presenta como un equipo comercial para WhatsApp con IA, que atiende consultas de forma oportuna y cubre tareas de respuesta, cotización y seguimiento, manteniendo a los vendedores y las reglas de la empresa en el proceso.",
+      "kind": "observed",
+      "sourceIds": [
+        "S1"
+      ],
+      "rationale": "El sitio destaca la atención en segundos y a cualquier hora, junto con la intervención del equipo y el control de las reglas."
+    },
+    "market": {
+      "text": "Empresas que reciben consultas comerciales por WhatsApp y necesitan gestionarlas desde la atención inicial hasta la cotización, coordinación de reuniones o seguimiento. No se identifica un sector industrial específico.",
+      "kind": "ai_hypothesis",
+      "sourceIds": [
+        "S1"
+      ],
+      "rationale": "El perfil se infiere de las funciones y del canal que Nuvanza promociona; la portada no confirma los segmentos que prioriza o atiende."
+    },
+    "location": {
+      "text": "No se identifica la ubicación de la empresa ni los territorios donde opera.",
+      "kind": "unknown",
+      "sourceIds": [],
+      "rationale": "El contenido proporcionado no indica domicilio ni cobertura geográfica de Nuvanza."
+    },
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "¿En qué país o países está disponible actualmente Nuvanza y cuál es su domicilio comercial?",
+        "rationale": "El sitio no informa ubicación ni cobertura geográfica."
+      },
+      {
+        "id": "Q2",
+        "question": "¿Qué planes ofrece Nuvanza y cómo se determina el precio: por usuario, volumen de conversaciones u otro criterio?",
+        "rationale": "El sitio menciona planes y una prueba gratuita, pero no muestra precios ni condiciones comerciales en el contenido disponible."
+      },
+      {
+        "id": "Q3",
+        "question": "¿Con qué sistemas o canales, además de WhatsApp, se integra actualmente Sofía para gestionar cotizaciones, reuniones y seguimiento?",
+        "rationale": "El sitio menciona WhatsApp y referencias a web, Instagram y Facebook para crear una demostración, pero no aclara qué canales o sistemas se integran en la operación habitual."
+      }
+    ]
+  },
+  "competitors": [
+    {
+      "id": "C1",
+      "name": "Pulse360",
+      "url": "https://www.pulse360.cl/",
+      "positioning": {
+        "text": "Se presenta como un CRM con IA y WhatsApp para empresas en Chile; su asistente puede generar cotizaciones a partir de una matriz de productos y crear clientes y oportunidades en el CRM.",
+        "kind": "observed",
+        "sourceIds": [
+          "S6"
+        ],
+        "rationale": "El resultado describe Pulse360 como “CRM con IA y WhatsApp para empresas en Chile” y señala que Pulsito crea clientes y oportunidades en el CRM y arma cotizaciones desde una matriz de productos."
+      },
+      "capabilities": {
+        "online_store": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "online_booking": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "live_chat": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "whatsapp": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "contact_form": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "client_portal": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "blog_news": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "newsletter": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "pricing": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "multi_language": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "site_search": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "job_board": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "app_store": {
+          "status": "unknown",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "C2",
+      "name": "IMPULSA Suite",
+      "url": "https://www.impulsasuite.com/chile",
+      "positioning": {
+        "text": "Ofrece una plataforma de atención que reúne varios agentes en un número de WhatsApp, integra una bandeja con Facebook e Instagram y usa IA para responder y derivar conversaciones.",
+        "kind": "observed",
+        "sourceIds": [
+          "S7"
+        ],
+        "rationale": "El resultado indica que la plataforma atiende clientes desde una sola plataforma, con varios agentes en un número de WhatsApp, una bandeja unificada con Facebook e Instagram e IA contextual que responde y deriva conversaciones."
+      },
+      "capabilities": {
+        "online_store": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "online_booking": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "live_chat": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "whatsapp": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "contact_form": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "client_portal": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "blog_news": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "newsletter": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "pricing": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "multi_language": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "site_search": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "job_board": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "app_store": {
+          "status": "unknown",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "C3",
+      "name": "AiBot",
+      "url": "https://aibot.cl/",
+      "positioning": {
+        "text": "Se presenta como un bot de WhatsApp con IA para ventas y ecommerce en Chile; atiende y califica consultas, cotiza con datos de precio y stock del catálogo y entrega el lead al vendedor con un resumen de la conversación.",
+        "kind": "observed",
+        "sourceIds": [
+          "S8"
+        ],
+        "rationale": "El resultado lo describe como un bot de WhatsApp con IA para ventas y ecommerce en Chile, y detalla la calificación, cotización con precio y stock del catálogo y traspaso del lead al vendedor."
+      },
+      "capabilities": {
+        "online_store": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "online_booking": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "live_chat": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "whatsapp": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "contact_form": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "client_portal": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "blog_news": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "newsletter": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "pricing": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "multi_language": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "site_search": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "job_board": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "app_store": {
+          "status": "unknown",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "C4",
+      "name": "NetGenius OS",
+      "url": "https://netgenius.cl/crm-ia-whatsapp/",
+      "positioning": {
+        "text": "Combina CRM e IA con una bandeja omnicanal que incluye WhatsApp, además de calificación de leads, agenda, cotizaciones y seguimiento automatizado.",
+        "kind": "observed",
+        "sourceIds": [
+          "S9"
+        ],
+        "rationale": "El resultado describe una bandeja que incluye WhatsApp, un pipeline con scoring, un asistente IA que califica y agenda, cotizaciones y automatizaciones de seguimiento."
+      },
+      "capabilities": {
+        "online_store": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "online_booking": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "live_chat": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "whatsapp": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "contact_form": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "client_portal": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "blog_news": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "newsletter": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "pricing": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "multi_language": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "site_search": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "job_board": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "app_store": {
+          "status": "unknown",
+          "evidence": []
+        }
+      }
+    }
+  ],
+  "capabilityMatrix": {
+    "rows": {
+      "online_store": {
+        "label": "Tienda online o carrito",
+        "company": {
+          "status": "not_observed",
+          "evidence": []
+        },
+        "competitors": {
+          "C1": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C2": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C3": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C4": {
+            "status": "unknown",
+            "evidence": []
+          }
+        }
+      },
+      "online_booking": {
+        "label": "Reserva online",
+        "company": {
+          "status": "not_observed",
+          "evidence": []
+        },
+        "competitors": {
+          "C1": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C2": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C3": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C4": {
+            "status": "unknown",
+            "evidence": []
+          }
+        }
+      },
+      "live_chat": {
+        "label": "Chat en vivo",
+        "company": {
+          "status": "not_observed",
+          "evidence": []
+        },
+        "competitors": {
+          "C1": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C2": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C3": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C4": {
+            "status": "unknown",
+            "evidence": []
+          }
+        }
+      },
+      "whatsapp": {
+        "label": "WhatsApp",
+        "company": {
+          "status": "not_observed",
+          "evidence": []
+        },
+        "competitors": {
+          "C1": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C2": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C3": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C4": {
+            "status": "unknown",
+            "evidence": []
+          }
+        }
+      },
+      "contact_form": {
+        "label": "Formulario de contacto",
+        "company": {
+          "status": "not_observed",
+          "evidence": []
+        },
+        "competitors": {
+          "C1": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C2": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C3": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C4": {
+            "status": "unknown",
+            "evidence": []
+          }
+        }
+      },
+      "client_portal": {
+        "label": "Portal de clientes o acceso",
+        "company": {
+          "status": "not_observed",
+          "evidence": []
+        },
+        "competitors": {
+          "C1": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C2": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C3": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C4": {
+            "status": "unknown",
+            "evidence": []
+          }
+        }
+      },
+      "blog_news": {
+        "label": "Blog o noticias",
+        "company": {
+          "status": "observed",
+          "evidence": [
+            {
+              "text": "Blog o noticias",
+              "kind": "observed",
+              "sourceIds": [
+                "S1"
+              ],
+              "rationale": "Patrón «href=\"[enlace sin fuente]» en https://www.nuvanza.cl/"
+            }
+          ]
+        },
+        "competitors": {
+          "C1": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C2": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C3": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C4": {
+            "status": "unknown",
+            "evidence": []
+          }
+        }
+      },
+      "newsletter": {
+        "label": "Suscripción a newsletter",
+        "company": {
+          "status": "not_observed",
+          "evidence": []
+        },
+        "competitors": {
+          "C1": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C2": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C3": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C4": {
+            "status": "unknown",
+            "evidence": []
+          }
+        }
+      },
+      "pricing": {
+        "label": "Página de precios",
+        "company": {
+          "status": "not_observed",
+          "evidence": []
+        },
+        "competitors": {
+          "C1": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C2": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C3": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C4": {
+            "status": "unknown",
+            "evidence": []
+          }
+        }
+      },
+      "multi_language": {
+        "label": "Sitio multilingüe",
+        "company": {
+          "status": "not_observed",
+          "evidence": []
+        },
+        "competitors": {
+          "C1": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C2": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C3": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C4": {
+            "status": "unknown",
+            "evidence": []
+          }
+        }
+      },
+      "site_search": {
+        "label": "Buscador interno",
+        "company": {
+          "status": "not_observed",
+          "evidence": []
+        },
+        "competitors": {
+          "C1": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C2": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C3": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C4": {
+            "status": "unknown",
+            "evidence": []
+          }
+        }
+      },
+      "job_board": {
+        "label": "Bolsa de trabajo",
+        "company": {
+          "status": "not_observed",
+          "evidence": []
+        },
+        "competitors": {
+          "C1": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C2": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C3": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C4": {
+            "status": "unknown",
+            "evidence": []
+          }
+        }
+      },
+      "app_store": {
+        "label": "Enlaces a aplicaciones",
+        "company": {
+          "status": "not_observed",
+          "evidence": []
+        },
+        "competitors": {
+          "C1": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C2": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C3": {
+            "status": "unknown",
+            "evidence": []
+          },
+          "C4": {
+            "status": "unknown",
+            "evidence": []
+          }
+        }
+      }
+    }
+  },
+  "industry": [
+    {
+      "id": "I1",
+      "type": "trend",
+      "region": "Internacional",
+      "claim": {
+        "text": "En casos documentados de atención y ventas por WhatsApp, organizaciones están incorporando asistentes conversacionales con IA para atender consultas y apoyar interacciones con clientes.",
+        "kind": "documented_trend",
+        "sourceIds": [
+          "S14",
+          "S15",
+          "S18"
+        ],
+        "rationale": "La búsqueda encontró ejemplos publicados de Club Med, SegurLine y KIA Italia que describen asistentes o experiencias conversacionales en WhatsApp."
+      },
+      "sourceIds": [
+        "S14",
+        "S15",
+        "S18"
+      ]
+    },
+    {
+      "id": "I2",
+      "type": "case",
+      "region": "Brasil y otros 13 países",
+      "claim": {
+        "text": "Club Med desplegó GM Copilot, un asistente de IA que gestiona el 50% de las conversaciones con clientes brasileños y que también fue implementado en otros 13 países.",
+        "kind": "documented_trend",
+        "sourceIds": [
+          "S16"
+        ],
+        "rationale": "La historia de cliente de Microsoft documenta el despliegue inicial en Brasil y su expansión internacional."
+      },
+      "sourceIds": [
+        "S16"
+      ]
+    },
+    {
+      "id": "I3",
+      "type": "automation",
+      "region": "Brasil",
+      "claim": {
+        "text": "Club Med automatizó por completo el 30% de las interacciones con clientes en tres meses y automatizó parcialmente otro 50%; la fuente también reporta una reducción del tiempo promedio de primera respuesta en WhatsApp.",
+        "kind": "documented_trend",
+        "sourceIds": [
+          "S14"
+        ],
+        "rationale": "La entrevista de Forrester con Club Med informa esos resultados y señala que la respuesta inicial por WhatsApp pasó de aproximadamente 4–6 horas a 30–40 minutos."
+      },
+      "sourceIds": [
+        "S14"
+      ]
+    },
+    {
+      "id": "I4",
+      "type": "case",
+      "region": "Italia",
+      "claim": {
+        "text": "KIA Italia implementó una experiencia conversacional de ventas con IA en WhatsApp, conectada con Salesforce, para captar y calificar prospectos interesados en vehículos.",
+        "kind": "documented_trend",
+        "sourceIds": [
+          "S18"
+        ],
+        "rationale": "El caso de Infobip describe la campaña de KIA Italia, el diálogo de calificación y la integración con Salesforce."
+      },
+      "sourceIds": [
+        "S18"
+      ]
+    },
+    {
+      "id": "I6",
+      "type": "case",
+      "region": "No especificada",
+      "claim": {
+        "text": "SegurLine permite solicitar cotizaciones de seguros por WhatsApp o su sitio web y utiliza un asistente automatizado para presentar opciones de planes; luego, un agente revisa la solicitud y continúa el proceso por WhatsApp.",
+        "kind": "documented_trend",
+        "sourceIds": [
+          "S15"
+        ],
+        "rationale": "La historia de WhatsApp for Business describe el flujo automatizado de cotización y la posterior intervención de un agente."
+      },
+      "sourceIds": [
+        "S15"
+      ]
+    }
+  ],
+  "technology": [
+    {
+      "name": "Next.js",
+      "category": "Framework",
+      "evidence": {
+        "pattern": "\\/_next\\/(?:static|image)|__NEXT_DATA__|self\\.__next_f",
+        "location": "html"
+      },
+      "url": "https://www.nuvanza.cl/",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "name": "Vercel",
+      "category": "Infraestructura",
+      "evidence": {
+        "pattern": "server · vercel|^[a-z]{3}\\d+::",
+        "location": "header"
+      },
+      "url": "https://www.nuvanza.cl/",
+      "sourceIds": [
+        "S1"
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "nuvanza-traspaso-comercial",
+      "title": "Entregar al vendedor una ficha de traspaso desde Sofía",
+      "problem": {
+        "text": "¿En qué casos el vendedor debe releer la conversación de WhatsApp o repetir preguntas para retomar una consulta que Sofía ya atendió?",
+        "kind": "unknown",
+        "sourceIds": [
+          "S1"
+        ],
+        "rationale": "El sitio describe la atención inicial de Sofía, pero no muestra cómo recibe el vendedor el contexto ni cuánto trabajo implica retomar la consulta."
+      },
+      "hypothesis": {
+        "text": "Si se confirma ese retrabajo, usar la ficha de traspaso como punto de partida para el vendedor: necesidad del cliente, datos confirmados, preguntas pendientes, responsable y próxima acción. Medir el tiempo entre la derivación y la primera gestión del vendedor.",
+        "kind": "ai_hypothesis",
+        "sourceIds": [
+          "S1"
+        ],
+        "rationale": "Sofía identifica la necesidad del cliente, lo que da un punto de partida para probar el traspaso. La ficha es una propuesta: no se confirma que exista ni que el vendedor deba repetir preguntas."
+      },
+      "impact": 4,
+      "effort": 3,
+      "evidence": [
+        {
+          "text": "Nuvanza presenta a Sofía como el asistente que responde consultas comerciales por WhatsApp e identifica qué necesita cada cliente.",
+          "kind": "observed",
+          "sourceIds": [
+            "S1"
+          ],
+          "rationale": "El sitio atribuye explícitamente ambas tareas a Sofía."
+        }
+      ],
+      "archetypes": [
+        "commercial_management",
+        "ai_agents"
+      ]
+    },
+    {
+      "id": "nuvanza-revision-cotizaciones",
+      "title": "Separar las cotizaciones listas de las que requieren revisión",
+      "problem": {
+        "text": "¿Qué proporción de los borradores de Sofía se devuelve o queda en espera antes del envío por datos incompletos, condiciones fuera de regla o falta de un responsable de revisión?",
+        "kind": "unknown",
+        "sourceIds": [
+          "S1"
+        ],
+        "rationale": "El sitio confirma la preparación de cotizaciones, pero no permite determinar si existen devoluciones o demoras, ni cómo se gestionan."
+      },
+      "hypothesis": {
+        "text": "Si se confirman demoras, incorporar una validación previa con las reglas que defina cada empresa. Los borradores completos seguirían el flujo habitual; los casos con pendientes llegarían al revisor con el motivo y el dato por corregir. Medir el tiempo desde el borrador hasta el envío y las devoluciones por motivo.",
+        "kind": "ai_hypothesis",
+        "sourceIds": [
+          "S1"
+        ],
+        "rationale": "La preparación de la cotización es el punto propuesto para probar la validación. La portada no confirma demoras, un revisor ni un flujo de aprobación vigente."
+      },
+      "impact": 5,
+      "effort": 4,
+      "evidence": [
+        {
+          "text": "El sitio de Nuvanza incluye la preparación de cotizaciones entre las funciones de Sofía.",
+          "kind": "observed",
+          "sourceIds": [
+            "S1"
+          ],
+          "rationale": "La descripción pública menciona expresamente que Sofía prepara la cotización."
+        }
+      ],
+      "archetypes": [
+        "commercial_management",
+        "document_management",
+        "automation"
+      ]
+    },
+    {
+      "id": "nuvanza-recuperacion-agenda",
+      "title": "Recuperar por WhatsApp las reuniones que no se concretan",
+      "problem": {
+        "text": "¿Cuántas reuniones coordinadas por Sofía quedan sin confirmar, se cancelan o terminan en inasistencia sin un nuevo intento de coordinación?",
+        "kind": "unknown",
+        "sourceIds": [
+          "S1"
+        ],
+        "rationale": "El sitio informa que Sofía agenda reuniones, pero no permite verificar qué sucede cuando una reunión no se concreta."
+      },
+      "hypothesis": {
+        "text": "Si se detectan reuniones sin continuidad, probar un flujo diferenciado: solicitar confirmación antes de la cita, ofrecer nuevos horarios ante una cancelación y, tras una inasistencia registrada, hacer un intento de reagendamiento por WhatsApp. Medir cuántas reuniones se recuperan y efectivamente se realizan.",
+        "kind": "ai_hypothesis",
+        "sourceIds": [
+          "S1"
+        ],
+        "rationale": "Sofía ya se presenta como interlocutora en WhatsApp y coordinadora de reuniones. La prueba extendería ese recorrido a los casos en que la primera cita no se concreta."
+      },
+      "impact": 3,
+      "effort": 3,
+      "evidence": [
+        {
+          "text": "Nuvanza describe la coordinación de reuniones como parte del flujo comercial de Sofía.",
+          "kind": "observed",
+          "sourceIds": [
+            "S1"
+          ],
+          "rationale": "La portada indica que Sofía agenda la reunión."
+        }
+      ],
+      "archetypes": [
+        "commercial_management",
+        "automation"
+      ]
+    },
+    {
+      "id": "nuvanza-activacion-prueba",
+      "title": "Guiar la prueba de 14 días hasta una primera gestión comercial",
+      "problem": {
+        "text": "¿En qué paso, si alguno, se detienen las empresas que inician la prueba de Nuvanza antes de completar una primera gestión con Sofía: configurar el canal, probar una respuesta o ejecutar una acción comercial?",
+        "kind": "unknown",
+        "sourceIds": [
+          "S1"
+        ],
+        "rationale": "La oferta pública confirma el periodo de prueba, pero no informa cómo se activa ni en qué paso se interrumpe el avance."
+      },
+      "hypothesis": {
+        "text": "Registrar el avance por hito durante la prueba y, si se identifica un punto de abandono, orientar la ayuda al paso pendiente: configurar WhatsApp, validar una respuesta o completar una cotización o reunión de prueba. Medir el tiempo desde el inicio de la prueba hasta la primera gestión completada.",
+        "kind": "ai_hypothesis",
+        "sourceIds": [
+          "S1"
+        ],
+        "rationale": "El periodo de 14 días delimita la medición y las funciones publicadas de Sofía ofrecen hitos concretos para evaluar el avance."
+      },
+      "impact": 4,
+      "effort": 3,
+      "evidence": [
+        {
+          "text": "Nuvanza ofrece públicamente una prueba gratuita de 14 días y presenta la atención por WhatsApp, la cotización y el agendamiento como funciones de Sofía.",
+          "kind": "observed",
+          "sourceIds": [
+            "S1"
+          ],
+          "rationale": "La portada contiene la invitación a probar el servicio y enumera esas acciones."
+        }
+      ],
+      "archetypes": [
+        "commercial_management",
+        "business_intelligence",
+        "automation"
+      ]
+    },
+    {
+      "id": "nuvanza-medicion-embudo",
+      "title": "Medir dónde se detienen las oportunidades atendidas por Sofía",
+      "problem": {
+        "text": "¿Puede hoy el equipo comercial de una empresa usuaria distinguir qué consultas quedaron solo respondidas y cuáles no avanzaron a una cotización enviada o a una reunión agendada, cuando correspondía?",
+        "kind": "unknown",
+        "sourceIds": [
+          "S1"
+        ],
+        "rationale": "El sitio describe estas acciones, pero no permite verificar cómo se mide el avance entre ellas ni qué reportes están disponibles."
+      },
+      "hypothesis": {
+        "text": "Si las etapas no se pueden distinguir con los registros actuales, asociar a cada oportunidad la primera respuesta, la necesidad identificada y el resultado que corresponda: cotización enviada o reunión agendada. Usar una revisión semanal para separar los casos que no requerían continuar de aquellos que quedaron detenidos y asignar una acción a estos últimos.",
+        "kind": "ai_hypothesis",
+        "sourceIds": [
+          "S1"
+        ],
+        "rationale": "La propuesta pública distingue la respuesta inicial, la identificación de la necesidad, la cotización y el agendamiento. Esos hitos permiten evaluar el avance sin asumir que todas las consultas deben recorrer la misma secuencia."
+      },
+      "impact": 4,
+      "effort": 4,
+      "evidence": [
+        {
+          "text": "La descripción de Sofía distingue entre responder una consulta, entender la necesidad, preparar una cotización y agendar una reunión.",
+          "kind": "observed",
+          "sourceIds": [
+            "S1"
+          ],
+          "rationale": "El sitio enumera esas acciones como funciones del asistente comercial."
+        }
+      ],
+      "archetypes": [
+        "business_intelligence",
+        "commercial_management"
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "id": "revision-cotizaciones-sofia",
+      "title": "Revisión de cotizaciones de Sofía antes del envío",
+      "opportunityIds": [
+        "nuvanza-revision-cotizaciones"
+      ],
+      "flow": [
+        {
+          "title": "Validar el circuito de aprobación",
+          "description": "Por validar [S1]: ¿Quién aprueba las cotizaciones preparadas por Sofía y qué faltantes o excepciones provocan devoluciones o esperas? Revisar una muestra de borradores con el equipo antes de configurar reglas."
+        },
+        {
+          "title": "Revisar el borrador contra las reglas de la empresa",
+          "description": "Al registrar un borrador de Sofía, verificar los campos obligatorios y las condiciones autorizadas por la empresa. Separar los borradores listos para aprobación de aquellos que requieren corrección o una decisión sobre una excepción."
+        },
+        {
+          "title": "Asignar la revisión con un motivo explícito",
+          "description": "Derivar cada pendiente al responsable definido, con el campo o la condición que debe resolver. Volver a validar el borrador cuando se corrija y mantener la aprobación humana como requisito para el envío."
+        },
+        {
+          "title": "Registrar aprobación y envío por separado",
+          "description": "Guardar la hora de creación del borrador, la decisión del revisor y la hora efectiva de envío. Medir el tiempo de borrador a envío y clasificar las devoluciones por motivo."
+        }
+      ],
+      "integrations": [
+        {
+          "name": "Gestor documental",
+          "purpose": "Integración propuesta para versionar borradores y conservar el motivo de devolución y la aprobación de la versión final."
+        },
+        {
+          "name": "CRM",
+          "purpose": "Integración propuesta para vincular la cotización con su oportunidad y registrar el envío efectivo."
+        }
+      ],
+      "archetype": "document_management"
+    },
+    {
+      "id": "ficha-traspaso-sofia",
+      "title": "Ficha de traspaso de Sofía al vendedor",
+      "opportunityIds": [
+        "nuvanza-traspaso-comercial"
+      ],
+      "flow": [
+        {
+          "title": "Identificar cuándo intervenir",
+          "description": "Por validar [S1]: ¿En qué derivaciones desde WhatsApp el vendedor debe releer la conversación o repetir preguntas? Usar esos casos para definir cuándo corresponde generar una ficha."
+        },
+        {
+          "title": "Preparar una ficha desde la conversación",
+          "description": "Cuando corresponda derivar, reunir la necesidad del cliente, los datos confirmados, las preguntas pendientes y una próxima acción sugerida. Dejar como pendiente lo que el cliente no haya confirmado."
+        },
+        {
+          "title": "Entregar la ficha a un responsable",
+          "description": "Asociar la ficha a la oportunidad existente o enviarla a una bandeja de asignación si no hay responsable. El vendedor revisa el contexto y confirma la próxima acción antes de retomar el contacto."
+        },
+        {
+          "title": "Medir el tiempo hasta la primera gestión",
+          "description": "Registrar la derivación y la primera gestión efectiva del vendedor, sin contar la apertura de la ficha como gestión. Comparar los tiempos y revisar si se repiten preguntas ya respondidas."
+        }
+      ],
+      "integrations": [
+        {
+          "name": "CRM",
+          "purpose": "Integración propuesta para asociar la ficha a la oportunidad, asignar al vendedor y registrar la primera gestión."
+        }
+      ],
+      "archetype": "commercial_management"
+    },
+    {
+      "id": "activacion-prueba-sofia",
+      "title": "Activación de la prueba de 14 días por hitos",
+      "opportunityIds": [
+        "nuvanza-activacion-prueba"
+      ],
+      "flow": [
+        {
+          "title": "Definir qué cuenta como primera gestión",
+          "description": "La prueba de 14 días está anunciada en [S1]. Por validar: ¿en qué paso, si alguno, se detienen las empresas y qué acción demuestra que lograron usar Sofía? Probar como hitos candidatos la configuración de WhatsApp, una respuesta de prueba validada y una cotización de prueba aprobada o una reunión de prueba confirmada."
+        },
+        {
+          "title": "Registrar el avance de cada prueba",
+          "description": "Marcar el inicio y guardar la hora de cada hito confirmado. Distinguir una respuesta validada de una gestión completada y evitar contar dos veces un mismo evento."
+        },
+        {
+          "title": "Ofrecer ayuda para el siguiente paso pendiente",
+          "description": "Si no hay avance dentro del plazo que defina el piloto, indicar solo la acción pendiente: configurar WhatsApp, validar una respuesta o completar la gestión elegida. Omitir el aviso si el hito ya se completó o la prueba terminó."
+        },
+        {
+          "title": "Evaluar el avance al cierre de la prueba",
+          "description": "Medir el tiempo desde el inicio hasta la primera gestión completada y revisar qué hito quedó pendiente en las pruebas que terminaron sin completarla."
+        }
+      ],
+      "integrations": [
+        {
+          "name": "Base de datos",
+          "purpose": "Integración propuesta para registrar el inicio, el estado y la fecha de cada hito por cuenta de prueba."
+        },
+        {
+          "name": "Correo electrónico",
+          "purpose": "Canal propuesto para enviar al administrador de la prueba una ayuda vinculada al paso pendiente, si corresponde."
+        },
+        {
+          "name": "Calendario",
+          "purpose": "Integración propuesta para confirmar el hito de reunión cuando esa sea la gestión de prueba elegida."
+        }
+      ],
+      "archetype": "automation"
+    }
+  ],
+  "roadmap": {
+    "shortTerm": {
+      "objective": "Confirmar dónde hay retrabajo o espera antes de implementar cambios en el flujo de Sofía y en la prueba de 14 días [S1].",
+      "actions": [
+        "Revisar borradores con el responsable comercial para identificar quién aprueba, qué motivos justifican una devolución y qué fechas están disponibles para medir el tiempo hasta el envío.",
+        "Observar derivaciones de WhatsApp y registrar qué antecedentes vuelven a pedir los vendedores y cuándo ocurre la primera gestión efectiva.",
+        "Recorrer la prueba de principio a fin con el equipo de Nuvanza y definir los eventos que confirmarán la configuración del canal, la respuesta validada y la primera gestión."
+      ],
+      "opportunityIds": [
+        "nuvanza-revision-cotizaciones",
+        "nuvanza-traspaso-comercial",
+        "nuvanza-activacion-prueba"
+      ]
+    },
+    "mediumTerm": {
+      "objective": "Pilotear los tres flujos con responsables definidos y registros suficientes para compararlos con la línea base.",
+      "actions": [
+        "Aplicar las reglas de cotización acordadas a un grupo acotado de borradores, con revisión humana obligatoria y registro de devoluciones por motivo.",
+        "Probar la ficha de traspaso con un equipo comercial y comparar el tiempo hasta la primera gestión y las preguntas repetidas con casos comparables.",
+        "Registrar los hitos de un grupo de cuentas que inicien la prueba. Activar la ayuda solo en el paso donde se confirme falta de avance y revisar los resultados al cierre de cada prueba."
+      ],
+      "opportunityIds": [
+        "nuvanza-revision-cotizaciones",
+        "nuvanza-traspaso-comercial",
+        "nuvanza-activacion-prueba"
+      ]
+    },
+    "longTerm": {
+      "objective": "Ampliar únicamente los flujos cuyo piloto muestre una mejora medible frente a la línea base.",
+      "actions": [
+        "Extender la revisión de cotizaciones si disminuye el tiempo hasta el envío o el número de devoluciones, sin omitir aprobaciones.",
+        "Ampliar el traspaso si los vendedores retoman antes las consultas o repiten menos preguntas. Ajustar los campos que no ayudan a decidir la próxima acción.",
+        "Mantener las ayudas de activación que se asocien a un mayor avance hasta la primera gestión en grupos comparables y retirar los avisos que no aporten."
+      ],
+      "opportunityIds": [
+        "nuvanza-revision-cotizaciones",
+        "nuvanza-traspaso-comercial",
+        "nuvanza-activacion-prueba"
+      ]
+    }
+  },
+  "validationQuestions": [
+    {
+      "id": "Q1",
+      "question": "¿En qué país o países está disponible actualmente Nuvanza y cuál es su domicilio comercial?",
+      "rationale": "El sitio no informa ubicación ni cobertura geográfica."
+    },
+    {
+      "id": "Q2",
+      "question": "¿Qué planes ofrece Nuvanza y cómo se determina el precio: por usuario, volumen de conversaciones u otro criterio?",
+      "rationale": "El sitio menciona planes y una prueba gratuita, pero no muestra precios ni condiciones comerciales en el contenido disponible."
+    },
+    {
+      "id": "Q3",
+      "question": "¿Con qué sistemas o canales, además de WhatsApp, se integra actualmente Sofía para gestionar cotizaciones, reuniones y seguimiento?",
+      "rationale": "El sitio menciona WhatsApp y referencias a web, Instagram y Facebook para crear una demostración, pero no aclara qué canales o sistemas se integran en la operación habitual."
+    },
+    {
+      "id": "validar-cotizaciones",
+      "question": "¿Qué datos usa Sofía para preparar una cotización, quién la aprueba si corresponde y qué registros permiten medir las devoluciones o el tiempo hasta el envío?",
+      "rationale": "Distingue la preparación publicada del flujo de revisión y de cualquier demora no demostrada."
+    },
+    {
+      "id": "validar-traspaso",
+      "question": "¿Qué datos registra Sofía al calificar una consulta —incluidos plazo y presupuesto, si corresponde—, qué recibe el vendedor y en qué casos debe releer el chat o repetir preguntas?",
+      "rationale": "Valida los criterios de calificación y si existe retrabajo al retomar la consulta."
+    },
+    {
+      "id": "validar-caso-kia",
+      "question": "¿Qué pasaje del caso de KIA Italia confirma que el asistente responde sobre precios, características, disponibilidad, versiones y financiamiento?",
+      "rationale": "El extracto citado confirma la creación del prospecto en Salesforce, pero no ese listado."
+    },
+    {
+      "id": "validar-mercado-y-cobro",
+      "question": "¿Qué segmentos y territorios atiende actualmente Nuvanza, y bajo qué modalidad cobra una vez terminada la prueba gratuita?",
+      "rationale": "La portada no confirma el mercado efectivo, la cobertura geográfica ni el cobro por suscripción."
+    },
+    {
+      "id": "validar-reuniones",
+      "question": "¿Se registran las reuniones pendientes de confirmación, las cancelaciones y las inasistencias? En cada caso, ¿queda registrado si hubo un intento de reagendamiento?",
+      "rationale": "Permite verificar si hay reuniones que quedan sin continuidad."
+    },
+    {
+      "id": "validar-activacion",
+      "question": "¿Qué pasos debe completar una empresa para realizar su primera gestión con Sofía durante la prueba y en cuál, si alguno, se detiene según los registros disponibles?",
+      "rationale": "Permite confirmar los pasos reales de activación sin asumir que existe abandono."
+    },
+    {
+      "id": "validar-seguimiento",
+      "question": "¿Qué registro permite distinguir una consulta resuelta con la primera respuesta de otra que quedó sin cotización enviada o sin reunión agendada cuando correspondía?",
+      "rationale": "Verifica si ya existe visibilidad sobre consultas que requerían una gestión posterior."
+    },
+    {
+      "id": "validar-hallazgo-1",
+      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «Calificación y organización de oportunidades según necesidades, plazos y presupuesto.»?"
+    },
+    {
+      "id": "validar-hallazgo-2",
+      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «Preparación de cotizaciones con información del negocio, sujetas a aprobación de la empresa.»?"
+    },
+    {
+      "id": "validar-hallazgo-3",
+      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «No se identifica la ubicación de la empresa ni los territorios donde opera.»?"
+    },
+    {
+      "id": "validar-hallazgo-4",
+      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «En KIA Italia, los datos compartidos durante la conversación crean automáticamente un prospecto en Salesforce; el asistente también responde consultas sobre precios, características, disponibilidad, versiones y financiamiento.»?"
+    },
+    {
+      "id": "validar-hallazgo-5",
+      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «¿En qué casos el vendedor debe releer la conversación de WhatsApp o repetir preguntas para retomar una consulta que Sofía ya atendió?»?"
+    },
+    {
+      "id": "validar-hallazgo-6",
+      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «¿Qué proporción de los borradores de Sofía se devuelve o queda en espera antes del envío por datos incompletos, condiciones fuera de regla o falta de un responsable de revisión?»?"
+    },
+    {
+      "id": "validar-hallazgo-7",
+      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «¿Cuántas reuniones coordinadas por Sofía quedan sin confirmar, se cancelan o terminan en inasistencia sin un nuevo intento de coordinación?»?"
+    },
+    {
+      "id": "validar-hallazgo-8",
+      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «¿En qué paso, si alguno, se detienen las empresas que inician la prueba de Nuvanza antes de completar una primera gestión con Sofía: configurar el canal, probar una respuesta o ejecutar una acción comercial?»?"
+    },
+    {
+      "id": "validar-hallazgo-9",
+      "question": "¿Qué información puede compartir el equipo para aclarar este punto: «¿Puede hoy el equipo comercial de una empresa usuaria distinguir qué consultas quedaron solo respondidas y cuáles no avanzaron a una cotización enviada o a una reunión agendada, cuando correspondía?»?"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://www.nuvanza.cl/",
+      "title": "Nuvanza · Tu equipo comercial en WhatsApp, con IA",
+      "origin": "site_fetch",
+      "retrievedAt": "2026-12-11T00:04:48.659Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.pulse360.cl/",
+      "title": "Pulse360 · CRM con IA y WhatsApp para empresas en Chile",
+      "origin": "web_search",
+      "retrievedAt": "2026-12-11T00:05:02.379Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.impulsasuite.com/chile",
+      "title": "Digitalización Comercial en Chile - IMPULSA Suite",
+      "origin": "web_search",
+      "retrievedAt": "2026-12-11T00:05:02.379Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://aibot.cl/",
+      "title": "Bot de WhatsApp con IA para ventas y ecommerce en Chile | AiBot",
+      "origin": "web_search",
+      "retrievedAt": "2026-12-11T00:05:02.379Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://netgenius.cl/crm-ia-whatsapp/",
+      "title": "CRM WhatsApp Chile con IA | NetGenius OS",
+      "origin": "web_search",
+      "retrievedAt": "2026-12-11T00:05:02.379Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://kontactacloud.cl/",
+      "title": "CRM con IA y cotizador técnico por WhatsApp | Kontacta Cloud",
+      "origin": "web_search",
+      "retrievedAt": "2026-12-11T00:05:02.379Z"
+    },
+    {
+      "id": "S14",
+      "url": "https://www.forrester.com/blogs/inside-club-meds-conversational-ai-strategy-an-interview-with-siddhartha-chatterjee/",
+      "title": "Club Med's Conversational AI Strategy",
+      "origin": "web_search",
+      "retrievedAt": "2026-12-11T00:05:06.734Z"
+    },
+    {
+      "id": "S15",
+      "url": "https://whatsappbusiness.com/resources/success-stories/segurline/",
+      "title": "SegurLine | WhatsApp for Business",
+      "origin": "web_search",
+      "retrievedAt": "2026-12-11T00:05:06.734Z"
+    },
+    {
+      "id": "S16",
+      "url": "https://www.microsoft.com/en/customers/story/23616-club-med-azure-open-ai-service",
+      "title": "Club Med empowers customer experience with Azure OpenAI Service | Microsoft Customer Stories",
+      "origin": "web_search",
+      "retrievedAt": "2026-12-11T00:05:06.734Z"
+    },
+    {
+      "id": "S17",
+      "url": "https://www.commbox.io/customers/shlomo-group-sixt/",
+      "title": "Shlomo Group Sixt - Automotive CommBox Customer Story",
+      "origin": "web_search",
+      "retrievedAt": "2026-12-11T00:05:06.734Z"
+    },
+    {
+      "id": "S18",
+      "url": "https://www.infobip.com/customer/kia-italia",
+      "title": "KIA Italia: Boosting car sales with AI on WhatsApp",
+      "origin": "web_search",
+      "retrievedAt": "2026-12-11T00:05:06.734Z"
+    }
+  ],
+  "stageNotes": []
+}
