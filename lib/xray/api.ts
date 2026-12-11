@@ -6,6 +6,7 @@ import { BudgetExceeded, checkAdmission } from "./budget"
 import { inlineExecutor } from "./executor/inline"
 import { liveFindings } from "./live-findings"
 import { createRedactor } from "./log"
+import { scrubContactData } from "./contact-scrub"
 import { prepareTarget } from "./pipeline"
 import { emailOfferVisible, reportCounts } from "./presentation"
 import { findVisibleRun } from "./run-access"
@@ -216,7 +217,7 @@ export function saveAnswers(request: Request, slug: string) {
     const questionIds = new Set(profile?.questions.map(({ id }) => id))
     if (!profile || body.answers.some(({ questionId }) => !questionIds.has(questionId))) throw new ApiError(400, "invalid_answers")
     const redact = createRedactor(config)
-    await store.saveAnswers(run.id, body.answers.map((answer) => ({ ...answer, text: redact(answer.text), kind: "user_provided" })))
+    await store.saveAnswers(run.id, body.answers.map((answer) => ({ ...answer, text: scrubContactData(redact(answer.text)), kind: "user_provided" })))
     return response({ saved: true })
   })
 }
