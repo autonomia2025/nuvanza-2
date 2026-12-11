@@ -218,8 +218,8 @@ export const ResearchRunSchema = z.strictObject({
 })
 
 export const QualityReviewSchema = z.strictObject({
-  corrections: z.array(z.strictObject({ claimPath: label, replacement: ClaimSchema })).max(40),
-  questions: z.array(ValidationQuestionSchema).max(20),
+  corrections: z.array(z.strictObject({ claimPath: label, replacement: ClaimSchema })).max(15),
+  questions: z.array(ValidationQuestionSchema).max(8),
 })
 
 export const ReportSchema = z.strictObject({

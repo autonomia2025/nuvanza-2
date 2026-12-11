@@ -1,7 +1,7 @@
 import { z } from "zod"
 
 const budgets = { business: 0.04, competitive: 0.06, industry: 0.06, opportunities: 0.23, solutions: 0.28, quality: 0.24, compose: 0.04 }
-const tokens = { business: 2_600, competitive: 2_000, industry: 2_600, opportunities: 4_000, solutions: 5_000, quality: 3_600, compose: 650 }
+const tokens = { business: 2_600, competitive: 2_000, industry: 2_600, opportunities: 4_000, solutions: 5_000, quality: 6_000, compose: 650 }
 const llmStage = z.enum(["business", "competitive", "industry", "opportunities", "solutions", "quality", "compose"])
 const positive = z.coerce.number().finite().positive()
 const integer = (max: number) => z.coerce.number().int().min(1).max(max)
@@ -16,7 +16,7 @@ const schema = z.object({
   SUPABASE_SECRET_KEY: z.string().optional(),
   XRAY_MODEL_FAST: model.default("openai/gpt-6-luna"),
   XRAY_MODEL_SMART: model.default("openai/gpt-6.2-sol"),
-  XRAY_MODEL_REVIEW: model.default("anthropic/claude-sonnet-5"),
+  XRAY_MODEL_REVIEW: model.default("openai/gpt-6.2-sol"),
   XRAY_MODEL_FALLBACK_FAST: z.union([model, z.literal("off")]).default("deepseek/deepseek-v4.1-flash"),
   XRAY_SEARCH_ENGINE: z.enum(["exa", "parallel"]).default("exa"),
   XRAY_SEARCH_MODE: z.literal("fast").default("fast"),

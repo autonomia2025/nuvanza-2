@@ -1,6 +1,6 @@
 import { Resolver } from "node:dns/promises"
 import { isIP } from "node:net"
-import { Agent, fetch as undiciFetch } from "undici"
+import { Agent, ProxyAgent, fetch as undiciFetch, type Dispatcher } from "undici"
 import type { SiteHeaders } from "./schemas"
 import { assertPublicAddress, normalizeTarget, resolveTargetReference } from "./url-safety"
 
@@ -87,6 +87,18 @@ async function readBody(response: Awaited<ReturnType<typeof undiciFetch>>): Prom
   }
 }
 
+/**
+ * Development-only escape hatch for sandboxes whose only egress is an HTTPS proxy without local DNS.
+ * The proxy resolves DNS, so the pinned-IP check is skipped; URL and host checks still apply.
+ * It can never be enabled on Vercel or in a production build.
+ */
+function devProxyDispatcher(): Dispatcher | null {
+  const proxy = process.env.HTTPS_PROXY ?? process.env.https_proxy
+  if (process.env.XRAY_DEV_FETCH_VIA_PROXY !== "1" || !proxy) return null
+  if (process.env.VERCEL || process.env.NODE_ENV === "production") return null
+  return new ProxyAgent(proxy)
+}
+
 async function fetchPage(input: string, opts: SafeFetchOptions, forRobots: boolean): Promise<SafeFetchResult> {
   const timeout = AbortSignal.timeout(TIMEOUT_MS)
   const signal = opts.signal ? AbortSignal.any([opts.signal, timeout]) : timeout
@@ -96,14 +108,17 @@ async function fetchPage(input: string, opts: SafeFetchOptions, forRobots: boole
     if (opts.robotsCache && !(await robotsAllowed(target.url, opts.robotsCache, signal))) {
       throw new Error("Access to this path is disallowed by robots.txt.")
     }
-    const pinned = await resolvePublicAddress(target.hostname, signal)
+    const devDispatcher = devProxyDispatcher()
+    const pinned = devDispatcher ? null : await resolvePublicAddress(target.hostname, signal)
     const hostname = target.hostname
     // Keep the URL hostname for HTTP Host and TLS verification. Only socket DNS is overridden.
-    const agent = new Agent({
+    const agent: Dispatcher = devDispatcher ?? new Agent({
       connect: {
         lookup(requestedHost, options, callback) {
           if (requestedHost !== hostname) {
             callback(new Error("Unexpected hostname during connection."), "", 0)
+          } else if (!pinned) {
+            callback(new Error("Missing pinned address."), "", 0)
           } else if (options.all) {
             callback(null, [pinned])
           } else {

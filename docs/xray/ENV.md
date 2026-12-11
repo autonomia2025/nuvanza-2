@@ -8,7 +8,7 @@ Usa `.env.example` como referencia y configura las credenciales en el entorno de
 | `SUPABASE_URL` / `SUPABASE_SECRET_KEY` | — | URL del proyecto y clave secreta del servidor. Aplica las migraciones `0001_xray.sql` y `0002_xray_motor.sql` en orden. |
 | `XRAY_MODEL_FAST` | `openai/gpt-6-luna` | Extracción, búsqueda y resumen. |
 | `XRAY_MODEL_SMART` | `openai/gpt-6.2-sol` | Oportunidades y diseño de soluciones. |
-| `XRAY_MODEL_REVIEW` | `anthropic/claude-sonnet-5` | Revisión de evidencia. |
+| `XRAY_MODEL_REVIEW` | `openai/gpt-6.2-sol` | Revisión de evidencia. |
 | `XRAY_MODEL_FALLBACK_FAST` | `deepseek/deepseek-v4.1-flash` | Respaldo de las etapas rápidas. Usa `off` para deshabilitarlo. |
 | `XRAY_SEARCH_ENGINE` / `XRAY_SEARCH_MODE` | `exa` / `fast` | Motor `exa` o `parallel`, con modo `fast`. |
 | `XRAY_RUN_BUDGET_USD` | `0.80` | Tope de reservas y gasto por run. Máximo configurable de US$0,99. |

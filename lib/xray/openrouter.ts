@@ -6,6 +6,7 @@ import { createRedactor } from "./log"
 
 type JsonSchema = {
   type?: string | string[]
+  format?: string
   properties?: Record<string, JsonSchema>
   required?: string[]
   items?: JsonSchema
@@ -20,7 +21,8 @@ type JsonSchema = {
 export function strictFormat(schema: z.ZodType) {
   const original = z.toJSONSchema(schema, { target: "draft-7" }) as JsonSchema
   function strict(node: JsonSchema): JsonSchema {
-    const { $schema, oneOf, anyOf, ...fields } = node
+    // `format` (e.g. "uri") makes OpenAI reject strict schemas when web search is on; Zod still validates it.
+    const { $schema, oneOf, anyOf, format: _format, ...fields } = node
     const rest: JsonSchema = fields
     if (node.items) rest.items = strict(node.items)
     if (anyOf || oneOf) rest.anyOf = (anyOf ?? oneOf ?? []).map(strict)
@@ -120,6 +122,7 @@ const responseSchema = z.object({
     server_tool_use_details: z.object({ web_search_requests: count.nullish() }).nullish(),
   }).nullish(),
   choices: z.array(z.object({
+    finish_reason: z.string().nullish(),
     message: z.object({
       content: z.string().nullish(),
       annotations: z.array(z.unknown()).nullish(),
@@ -131,7 +134,7 @@ const annotation = z.object({
   url_citation: z.object({ url: z.string(), title: z.string().nullish(), content: z.string().nullish() }),
 })
 const price = z.union([number, z.string().regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i)]).transform(Number).pipe(number)
-const catalogSchema = z.object({ data: z.array(z.object({ id: z.string(), pricing: z.unknown() })) })
+const catalogSchema = z.object({ data: z.array(z.object({ id: z.string(), pricing: z.unknown(), supported_parameters: z.array(z.string()).nullish() })) })
 const pricingSchema = z.object({ prompt: price, completion: price, request: price.optional() })
 const base = "https://openrouter.ai/api/v1"
 
@@ -160,6 +163,9 @@ export class OpenRouter implements Llm {
     }
   }
 
+  /** Parameters each catalog model accepts; with require_parameters, sending an unsupported one excludes the model. */
+  private params = new Map<string, Set<string>>()
+
   private async loadPrices(signal: AbortSignal) {
     if (!this.prices || this.prices.expires <= Date.now()) {
       const pending = (async () => {
@@ -174,6 +180,7 @@ export class OpenRouter implements Llm {
           const parsed = pricingSchema.safeParse(entry.pricing)
           if (parsed.success) {
             prices.set(entry.id, { input: parsed.data.prompt, output: parsed.data.completion, request: parsed.data.request ?? 0 })
+            this.params.set(entry.id, new Set(entry.supported_parameters ?? []))
           }
         }
         return prices
@@ -199,7 +206,11 @@ export class OpenRouter implements Llm {
     const prices = await this.loadPrices(options.signal)
     const primary = prices.get(options.models[0])
     if (!primary) throw new CompletionFailure("OpenRouter pricing is unavailable for the primary model.")
+    // Fallback models must accept every parameter we send; web search needs `tools`.
+    const accepts = (id: string, name: string) => this.params.get(id)?.has(name) ?? false
     const models = [...new Set(options.models)].filter((id) => prices.has(id))
+      .filter((id, index) => index === 0 || ((!options.search || accepts(id, "tools")) && accepts(id, "structured_outputs")))
+    const useTemperature = models.every((id) => accepts(id, "temperature"))
     const ceiling = models.reduce((max, model) => {
       const current = prices.get(model) ?? primary
       return { input: Math.max(max.input, current.input), output: Math.max(max.output, current.output), request: Math.max(max.request, current.request) }
@@ -226,10 +237,7 @@ export class OpenRouter implements Llm {
       let raw: unknown
       let citations: Citation[] = []
       try {
-        const response = await this.fetcher(`${base}/chat/completions`, {
-          method: "POST", headers, redirect: "error", cache: "no-store",
-          signal: AbortSignal.any([options.signal, AbortSignal.timeout(60_000)]),
-          body: JSON.stringify({
+        const body = JSON.stringify({
             model: models[0],
             ...(models.length > 1 ? { models } : {}),
             messages,
@@ -239,7 +247,7 @@ export class OpenRouter implements Llm {
             },
             response_format: { type: "json_schema", json_schema: { name: options.name, strict: true, schema: format.schema } },
             max_tokens: options.maxTokens,
-            temperature: 0.2,
+            ...(useTemperature ? { temperature: 0.2 } : {}),
             ...(options.search ? {
               tools: [{ type: "openrouter:web_search", parameters: {
                 engine: this.config.XRAY_SEARCH_ENGINE, mode: this.config.XRAY_SEARCH_MODE,
@@ -247,10 +255,21 @@ export class OpenRouter implements Llm {
               } }],
               max_tool_calls: 1,
             } : {}),
-          }),
+          })
+        if (process.env.XRAY_DEBUG_DUMP_DIR && process.env.NODE_ENV !== "production") {
+          const { writeFile } = await import("node:fs/promises")
+          await writeFile(`${process.env.XRAY_DEBUG_DUMP_DIR}/${options.name}-${attempt}.json`, body).catch(() => undefined)
+        }
+        const response = await this.fetcher(`${base}/chat/completions`, {
+          method: "POST", headers, redirect: "error", cache: "no-store",
+          signal: AbortSignal.any([options.signal, AbortSignal.timeout(60_000)]),
+          body,
         })
         if (!response.ok) {
           outcome = response.status < 500 ? "rejected" : "uncertain"
+          if (process.env.XRAY_DEBUG_LLM === "1" && process.env.NODE_ENV !== "production") {
+            console.error("[xray:debug]", options.name, "HTTP", response.status, this.redact((await response.clone().text()).slice(0, 600)))
+          }
           await response.body?.cancel().catch(() => undefined)
           throw new CompletionFailure(`OpenRouter completion HTTP ${response.status}.`,
             response.status === 429 || response.status >= 500, retryAfter(response.headers.get("retry-after")))
@@ -295,6 +314,11 @@ export class OpenRouter implements Llm {
           return { output: parsed.data, citations }
         }
         outcome = "invalid"
+        if (process.env.XRAY_DEBUG_LLM === "1" && process.env.NODE_ENV !== "production") {
+          console.error("[xray:debug]", options.name, usage.model, "finish:", result.choices?.[0]?.finish_reason,
+            "content:", this.redact(String(message?.content ?? "")).slice(0, 600),
+            "issues:", parsed.error.issues.slice(0, 8).map((i) => `${i.path.join(".")}: ${i.message}`).join(" | "))
+        }
         if (raw !== undefined) {
           const issues = parsed.error.issues.slice(0, 12).map(({ path, code, message }) =>
             `${path.join(".").slice(0, 120)} (${code}): ${message.slice(0, 170)}`)
