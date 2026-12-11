@@ -12,7 +12,7 @@ Esta lista reúne lo que falta antes de usarlo con clientes reales, por orden de
 | 5 | **Mejoras del motor** | Cortar antes cuando un sitio casi no tiene información (ahorra unos US$0,06), y seguir solo con búsqueda web cuando un sitio bloquea el acceso (como carey.cl, que respondió 429). | Pendiente |
 | 6 | **Demostraciones más ricas** | Funcionan, pero son sobrias: tablas con datos marcados «simulado». | Pendiente |
 | 7 | **Integración con Sofía** | La estructura de datos está preparada (vista `sofia_context`); la integración no está hecha. | Pendiente |
-| 8 | **Dominio y plan de Vercel** | Hoy está en nuvanza-2.vercel.app, no en nuvanza.cl. El plan gratuito de Vercel es para uso personal no comercial. | Pendiente: decisión del fundador |
+| 8 | **Plan de Vercel** | El dominio ya está listo: desde el 11-12-2026 www.nuvanza.cl sirve el proyecto nuvanza-2 y nuvanza.cl redirige a www (308). Falta el plan: el gratuito de Vercel es para uso personal no comercial. | Pendiente: decisión del fundador |
 | 9 | **Back office** | Panel interno para ver investigaciones, contactos, costos y conversión, y gestionar el seguimiento. | Pendiente: por definir alcance |
 
 ## Hecho recientemente
