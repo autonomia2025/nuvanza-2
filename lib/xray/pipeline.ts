@@ -49,7 +49,7 @@ type PipelineDependencies = {
   log?: StageContext["log"]
 }
 
-function readOutput<K extends StageName>(stages: Stage[], name: K): z.output<(typeof pipelineSchemas)[K]> | undefined {
+export function readOutput<K extends StageName>(stages: Stage[], name: K): z.output<(typeof pipelineSchemas)[K]> | undefined {
   const stage = stages.find((candidate) => candidate.name === name)
   if (stage?.status !== "done") return undefined
   return pipelineSchemas[name].safeParse(stage.output).data as z.output<(typeof pipelineSchemas)[K]> | undefined

@@ -4,6 +4,7 @@ import { z } from "zod"
 import { AnswersInput, CapacityLeadSchema, checkEmail, createSlug, EventInput, hashIp, LeadSchema, requestIp, StartInput, validBearer } from "./api-input"
 import { BudgetExceeded, checkAdmission } from "./budget"
 import { inlineExecutor } from "./executor/inline"
+import { liveFindings } from "./live-findings"
 import { createRedactor } from "./log"
 import { prepareTarget } from "./pipeline"
 import { findVisibleRun } from "./run-access"
@@ -179,7 +180,7 @@ export function readRun(slug: string, etag?: string | null) {
         name, status: status === "skipped_budget" ? "skipped" : status, durationMs, startedAt, completedAt,
         ...(error === "budget" || status === "skipped_budget" ? { reason: "budget" } : {}),
       })),
-      firstFindings, questions: business?.questions ?? [],
+      firstFindings, live: liveFindings(stages, sources), questions: business?.questions ?? [],
       ...(run.unlockedAt && run.report ? { report: run.report, prototype: run.prototype } : {}),
     })
     const tag = `"${createHash("sha256").update(body).digest("base64url")}"`
