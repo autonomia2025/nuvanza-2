@@ -5,7 +5,7 @@ Esta lista reúne lo que falta antes de usarlo con clientes reales, por orden de
 
 | # | Pendiente | Por qué importa | Estado |
 |---|---|---|---|
-| 1 | **Envío del informe por correo** | Los avisos al equipo ya funcionan (ver abajo). Falta oferta «Recibe tu informe y tu plan de acción de 30 días» necesita un servicio de correo (por ejemplo Resend) y generar ese plan. El plan debe seguir rigurosamente la forma real en que opera Nuvanza (el fundador enviará ese material) y su objetivo es que nos contraten: nada de promesas genéricas. Incluye la versión PDF del informe. La oferta queda oculta hasta activar `XRAY_EMAIL_DELIVERY=1`. | Pendiente: material de operación del fundador |
+| 1 | **Envío del informe por correo** | Los avisos al equipo ya funcionan (ver abajo). Falta la oferta «Recibe tu informe y tu plan de acción de 30 días»: Resend ya está listo; falta generar ese plan. El plan debe seguir rigurosamente la forma real en que opera Nuvanza (el fundador enviará ese material) y su objetivo es que nos contraten: nada de promesas genéricas. Incluye la versión PDF del informe. La oferta queda oculta hasta activar `XRAY_EMAIL_DELIVERY=1`. | Pendiente: material de operación del fundador |
 | 2 | **Enlace de agenda** | «Agendar sesión estratégica» lleva al formulario de contacto. Falta el enlace real de agenda en `XRAY_BOOKING_URL`. | Pendiente: falta el enlace |
 | 3 | **Protección contra bots** (Cloudflare Turnstile, gratis) | Sin ella, un bot puede agotar el cupo diario de US$2 y dejar sin servicio a los visitantes reales ese día. | Pendiente |
 | 4 | **Medición de conversión** | Los eventos se guardan (informe abierto, demo abierta, contacto, agenda), pero no hay un panel para verlos. | Pendiente |
