@@ -14,9 +14,15 @@ Esta lista reúne lo que falta antes de usarlo con clientes reales, por orden de
 | 7 | **Integración con Sofía** | La estructura de datos está preparada (vista `sofia_context`); la integración no está hecha. | Pendiente |
 | 8 | **Plan de Vercel** | El dominio ya está listo: desde el 11-12-2026 www.nuvanza.cl sirve el proyecto nuvanza-2 y nuvanza.cl redirige a www (308). Falta el plan: el gratuito de Vercel es para uso personal no comercial. | Pendiente: decisión del fundador |
 | 9 | **Back office** | Panel interno para ver investigaciones, contactos, costos y conversión, y gestionar el seguimiento. | Pendiente: por definir alcance |
+| 10 | **Google Search Console y contenido SEO** | Lo técnico está hecho (ver abajo). Falta verificar el dominio en Search Console y enviar el sitemap, para que Google lo rastree y mida búsquedas. Después, para posicionar en búsquedas competitivas: páginas propias por servicio y casos reales cuando existan. | Pendiente: acceso del fundador a Search Console |
 
 ## Hecho recientemente
 
+- **SEO técnico** (commit 821de17): título y descripción con palabras clave, URL canónica, tarjetas para redes
+  sociales con imágenes 1200×630, datos estructurados (organización, sitio, preguntas frecuentes y la aplicación X-Ray),
+  robots.txt, sitemap.xml, favicon.ico, manifiesto e íconos, y llms.txt. `/xray` vuelve a ser indexable; las
+  investigaciones e informes siguen fuera de Google. Las copias en *.vercel.app llevan noindex. Lighthouse SEO: 100 en
+  la portada y en /xray (antes 63).
 - **Presentación en vivo e informe visual** (dirección «Cristal editorial»), publicados el 11-12-2026. Verificados con
   el recorrido automático en 1440 y 390 px y con una investigación real en preview (socovesa.cl: 129 s, US$0,14).
   Falta mirarlos en un celular físico para confirmar la fluidez de la escultura animada.
