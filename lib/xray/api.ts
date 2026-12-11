@@ -1,10 +1,12 @@
 import { createHash } from "node:crypto"
 import { after } from "next/server"
 import { z } from "zod"
-import { AnswersInput, CapacityLeadSchema, checkEmail, createSlug, EventInput, hashIp, LeadSchema, requestIp, StartInput, validBearer } from "./api-input"
+import { AnswersInput, CapacityLeadSchema, checkEmail, ContactInput, createSlug, EventInput, hashIp, LeadSchema, requestIp, StartInput, validBearer } from "./api-input"
 import { BudgetExceeded, checkAdmission } from "./budget"
 import { inlineExecutor } from "./executor/inline"
 import { liveFindings } from "./live-findings"
+import { emailConfigured, oneLine, sendEmail } from "../email"
+import { SITE_URL } from "../site"
 import { createRedactor } from "./log"
 import { scrubContactData } from "./contact-scrub"
 import { prepareTarget } from "./pipeline"
@@ -235,7 +237,7 @@ export function saveLead(request: Request, slug: string) {
       }
       if (run.status !== "completed" || (intent === "contact" && !run.unlockedAt)) throw new ApiError(403, "report_locked")
       if (!(await store.rateHit(`${intent}:${run.id}`, 3600, 5))) throw new ApiError(429, "rate_limited")
-      if (await store.saveFollowup(run.domain, lead, run.id, intent)) notifyLead(services, lead, run.domain, intent)
+      if (await store.saveFollowup(run.domain, lead, run.id, intent)) notifyLead(services, lead, run.domain, intent, run.slug)
       return response({ saved: true })
     }
     if (data.intent === "capacity") {
@@ -245,7 +247,7 @@ export function saveLead(request: Request, slug: string) {
       return response({ saved: true })
     }
     const { created } = await store.saveLead(run.id, lead)
-    if (created) notifyLead(services, lead, run.domain)
+    if (created) notifyLead(services, lead, run.domain, undefined, run.slug)
     return response({ unlocked: true })
   })
 }
@@ -276,7 +278,18 @@ function prepareLead(data: z.infer<typeof LeadSchema>, config: Services["config"
   }
 }
 
-function notifyLead({ config, log }: Services, lead: ReturnType<typeof prepareLead>, domain: string, intent?: string) {
+const leadLabels: Record<string, string> = {
+  contact: "pidió una sesión", report_email: "pidió el informe por correo", capacity: "quiere ser avisado cuando haya cupo",
+}
+
+function notifyLead(services: Services, lead: ReturnType<typeof prepareLead>, domain: string, intent?: string, slug?: string) {
+  const { config, log } = services
+  notifyTeam(services, `X-Ray · ${domain} ${leadLabels[intent ?? ""] ?? "desbloqueó su informe"}`, [
+    `Dominio investigado: ${domain}`,
+    `Correo: ${lead.email}${lead.freeProvider ? " (correo personal)" : ""}`,
+    lead.name && `Nombre: ${lead.name}`, lead.role && `Cargo: ${lead.role}`, lead.company && `Empresa: ${lead.company}`,
+    slug && `Informe: ${SITE_URL}/xray/r/${slug}`,
+  ], lead.email)
   const webhook = config.XRAY_LEAD_WEBHOOK_URL
   if (webhook) {
     after(async () => {
@@ -293,6 +306,49 @@ function notifyLead({ config, log }: Services, lead: ReturnType<typeof prepareLe
       }
     })
   }
+}
+
+// Emails the team after the response is sent; delivery failures are logged, never shown to the visitor.
+function notifyTeam({ config, log }: Services, subject: string, lines: (string | false | undefined)[], replyTo?: string) {
+  const to = config.NOTIFY_EMAIL_TO
+  if (!to || !emailConfigured(config)) return
+  after(async () => {
+    try {
+      await sendEmail(config, { to, subject, replyTo, text: [...lines.filter(Boolean), "", "Enviado automáticamente por nuvanza.cl"].join("\n") })
+    } catch (error) {
+      log("team email", error)
+    }
+  })
+}
+
+// Browsers send Origin on cross-site POSTs; only accept the form from our own pages.
+function sameOrigin(request: Request) {
+  const origin = request.headers.get("origin")
+  if (!origin) return true
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host")
+  try { return new URL(origin).host === host } catch { return false }
+}
+
+export function saveContactRequest(request: Request) {
+  return endpoint("save contact request", async (services) => {
+    const { store, config } = services
+    if (!sameOrigin(request)) throw new ApiError(403, "forbidden")
+    const data = await input(request, ContactInput)
+    if (data.sitio) return response({ saved: true })
+    const { allowed, freeProvider } = checkEmail(data.correo)
+    if (!allowed) throw new ApiError(400, "invalid_email")
+    if (config.XRAY_STORE === "supabase" && !config.XRAY_IP_HASH_SALT) throw new Error("Missing IP salt.")
+    const ip = hashIp(requestIp(request), config.XRAY_IP_HASH_SALT)
+    if (!(await store.rateHit(`contact:${ip}`, 86_400, 5)) || !(await store.rateHit("contact:all", 86_400, 200))) {
+      throw new ApiError(429, "rate_limited")
+    }
+    await store.saveContactRequest({ name: data.nombre, company: data.empresa, email: data.correo, message: data.mensaje, freeProvider })
+    notifyTeam(services, `Nueva solicitud de ${oneLine(data.nombre, 60)} · ${oneLine(data.empresa, 60)}`, [
+      `Nombre: ${data.nombre}`, `Empresa: ${data.empresa}`, `Correo: ${data.correo}${freeProvider ? " (correo personal)" : ""}`,
+      "", "Mensaje:", data.mensaje, "", "Responde este correo para escribirle directamente.",
+    ], data.correo)
+    return response({ saved: true })
+  })
 }
 
 export function saveEvent(request: Request) {

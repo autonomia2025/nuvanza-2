@@ -37,6 +37,9 @@ const schema = z.object({
   XRAY_INTERNAL_TOKEN: z.string().optional(),
   XRAY_IP_HASH_SALT: z.string().optional(),
   TURNSTILE_SECRET_KEY: z.string().optional(),
+  RESEND_API_KEY: z.string().optional(),
+  EMAIL_FROM: z.string().max(200).optional(),
+  NOTIFY_EMAIL_TO: z.email().optional(),
 })
 
 export function parseConfig(env: Record<string, string | undefined> = process.env) {

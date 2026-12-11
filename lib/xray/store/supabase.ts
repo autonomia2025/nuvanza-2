@@ -5,7 +5,7 @@ import type { XrayConfig } from "../config"
 import type { Usage } from "../openrouter"
 import { PrototypeConfigSchema, ReportSchema, StageNameSchema, type StageName } from "../schemas"
 import { StoreError, type Answer, type Attempt, type ConversionEvent, type FollowupIntent, type LeadInput, type NewRun, type Run, type Stage,
-  type Store, type StoredSource, type TerminalStatus } from "./index"
+  type Store, type StoredSource, type TerminalStatus, type ContactRequest } from "./index"
 
 type RunRow = {
   id: string
@@ -181,6 +181,12 @@ export class SupabaseStore implements Store {
     return Boolean(this.checked(await this.db.rpc("xray_save_followup", {
       p_domain: domain, p_run: runId ?? null, p_lead: { ...input, intent: runId ? intent : "capacity" },
     }), "save followup"))
+  }
+
+  async saveContactRequest(input: ContactRequest) {
+    this.checked(await this.db.from("contact_requests").insert({
+      name: input.name, company: input.company, email: input.email, message: input.message, free_provider: input.freeProvider,
+    }), "save contact request")
   }
 
   async addEvent(id: string, type: ConversionEvent) {

@@ -3,7 +3,7 @@ import type { XrayConfig } from "./config"
 export function createRedactor(config: XrayConfig) {
   const secrets = [
     config.OPENROUTER_API_KEY, config.SUPABASE_SECRET_KEY, config.XRAY_INTERNAL_TOKEN,
-    config.XRAY_IP_HASH_SALT, config.TURNSTILE_SECRET_KEY, config.XRAY_LEAD_WEBHOOK_URL,
+    config.XRAY_IP_HASH_SALT, config.TURNSTILE_SECRET_KEY, config.XRAY_LEAD_WEBHOOK_URL, config.RESEND_API_KEY,
   ].filter((value): value is string => Boolean(value))
   return (value: string) => {
     for (const secret of secrets) {

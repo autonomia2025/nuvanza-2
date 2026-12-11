@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest"
-import { readRun, saveAnswers, saveCapacityLead, saveEvent, saveLead, startRun } from "./api"
+import { readRun, saveAnswers, saveCapacityLead, saveContactRequest, saveEvent, saveLead, startRun } from "./api"
 import { createSlug } from "./api-input"
 import { xrayServices } from "./runtime"
 import { ReportSchema } from "./schemas"
@@ -107,5 +107,28 @@ describe("X-Ray route handlers", () => {
     const lead = { url: "empresa.cl", email: "equipo@empresa.cl", consent: true }
     expect((await saveCapacityLead(request({ ...lead, consent: false }))).status).toBe(400)
     expect(await (await saveCapacityLead(request(lead))).json()).toEqual({ saved: true })
+  })
+
+  it("stores landing contact requests from our own origin and ignores bots", async () => {
+    const { store } = xrayServices()
+    const saved = (store as unknown as { contactRequests: unknown[] }).contactRequests
+    const contact = (body: unknown, origin = "https://nuvanza.cl") => new Request("https://nuvanza.cl/api/contact", {
+      method: "POST", headers: { "Content-Type": "application/json", Origin: origin, Host: "nuvanza.cl",
+        "X-Forwarded-For": "203.0.113.9" }, body: JSON.stringify(body),
+    })
+    const valid = { tipo: "proyecto", nombre: "Ana", empresa: "Grúas Sur", correo: "Ana@GruasSur.cl",
+      mensaje: "Queremos automatizar cotizaciones.\r\n\r\n\r\nGracias." }
+
+    expect((await saveContactRequest(contact(valid, "https://otro.cl"))).status).toBe(403)
+    expect((await saveContactRequest(contact({ ...valid, correo: "no-es-correo" }))).status).toBe(400)
+    expect((await saveContactRequest(contact({ ...valid, sitio: "https://spam.example" }))).status).toBe(200)
+    expect(saved).toHaveLength(0)
+
+    expect((await saveContactRequest(contact(valid))).status).toBe(200)
+    expect(saved).toEqual([{ name: "Ana", company: "Grúas Sur", email: "ana@gruassur.cl",
+      message: "Queremos automatizar cotizaciones.\n\nGracias.", freeProvider: false }])
+    for (let i = 0; i < 4; i++) await saveContactRequest(contact(valid))
+    expect((await saveContactRequest(contact(valid))).status).toBe(429)
+    expect(saved).toHaveLength(5)
   })
 })

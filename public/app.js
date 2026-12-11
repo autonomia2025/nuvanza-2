@@ -8,7 +8,7 @@
    calendarUrl   : enlace de agenda (Cal.com, Calendly, Google Calendar…)
 --------------------------------------------------------------------------- */
 const CONFIG = {
-  formEndpoint: '',
+  formEndpoint: '/api/contact',
   contactEmail: '',
   calendarUrl: ''
 };
@@ -378,7 +378,11 @@ async function submitLead(data, text, status, subject, file) {
     status.textContent = 'Enviando…';
     try {
       const r = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      status.textContent = r.ok ? 'Recibimos tu solicitud. Te escribiremos al correo que indicaste.' : 'No pudimos enviar la solicitud. Intenta nuevamente en unos minutos.';
+      status.textContent = r.ok ? 'Recibimos tu solicitud. Te escribiremos al correo que indicaste.'
+        : r.status === 429 ? 'Ya recibimos varias solicitudes desde tu conexión. Intenta nuevamente mañana.'
+        : r.status === 400 ? 'Revisa tu correo: no parece válido.'
+        : 'No pudimos enviar la solicitud. Intenta nuevamente en unos minutos.';
+      if (r.ok) brief.reset();
     } catch { status.textContent = 'No pudimos enviar la solicitud. Revisa tu conexión e intenta nuevamente.'; }
     return;
   }

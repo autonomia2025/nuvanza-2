@@ -17,6 +17,21 @@ function plainText(max: number) {
     .pipe(z.string().min(1).max(max))
 }
 
+function messageText(max: number) {
+  return z.string().max(max * 2).transform((value) => value.replace(/\r\n?/gu, "\n")
+    .replace(/[<>\u0000-\u0009\u000b-\u001f\u007f]/gu, " ").replace(/[ \t]+/gu, " ").replace(/\n{3,}/gu, "\n\n").trim())
+    .pipe(z.string().min(1).max(max))
+}
+
+// Landing contact form. Field names match public/index.html; `sitio` is a honeypot humans never see.
+export const ContactInput = z.object({
+  nombre: plainText(80),
+  empresa: plainText(120),
+  correo: z.email().max(120).transform((email) => email.toLowerCase()),
+  mensaje: messageText(2000),
+  sitio: z.string().max(200).optional(),
+})
+
 export const AnswersInput = z.strictObject({
   answers: z.array(z.strictObject({ questionId: z.string().trim().min(1).max(80), text: plainText(600) }))
     .max(3).refine((answers) => new Set(answers.map(({ questionId }) => questionId)).size === answers.length),

@@ -3,7 +3,7 @@ import { BudgetExceeded, BudgetLedger } from "../budget"
 import type { Usage } from "../openrouter"
 import { StageNameSchema, type StageName } from "../schemas"
 import { StoreError, type Answer, type Attempt, type ConversionEvent, type FollowupIntent, type LeadInput, type NewRun, type Run, type Stage,
-  type Store, type StoredSource, type TerminalStatus } from "./index"
+  type Store, type StoredSource, type TerminalStatus, type ContactRequest } from "./index"
 
 export class MemoryStore implements Store {
   private readonly runs = new Map<string, Run>()
@@ -198,6 +198,12 @@ export class MemoryStore implements Store {
     await this.addEvent(id, "lead_submitted")
     await this.addEvent(id, "report_unlocked")
     return { created: true }
+  }
+
+  readonly contactRequests: ContactRequest[] = []
+
+  async saveContactRequest(input: ContactRequest) {
+    this.contactRequests.push(structuredClone(input))
   }
 
   async saveFollowup(domain: string, input: LeadInput, runId?: string, intent: FollowupIntent = "contact") {
