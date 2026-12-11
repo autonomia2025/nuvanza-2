@@ -10,3 +10,4 @@ next-env.d.ts
 /tmp/xray/
 /.workflow-data/
 /AGENTS.md
+/supabase/.temp/
