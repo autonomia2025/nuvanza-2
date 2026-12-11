@@ -21,6 +21,12 @@ const config: NextConfig = {
         ],
       },
       {
+        // Only www.nuvanza.cl is canonical: keep *.vercel.app copies out of search results.
+        source: "/:path*",
+        has: [{ type: "host", value: "(?<vercelHost>.+)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         source: "/assets/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },

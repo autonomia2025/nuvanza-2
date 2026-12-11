@@ -1,0 +1,31 @@
+# Nuvanza
+
+> Nuvanza es una empresa de inteligencia artificial aplicada e ingeniería tecnológica. Diseña agentes de IA, automatiza procesos y desarrolla software a medida para transformar la forma en que opera una empresa.
+
+## Qué construye
+
+- Agentes de inteligencia artificial
+- Automatización de procesos
+- Software a medida
+- Integraciones con los sistemas que la empresa ya usa (CRM, ERP, planillas, correo, WhatsApp o software propio), por API o construyendo el puente cuando no existe
+- Inteligencia empresarial
+
+## Cómo trabaja
+
+1. Comprendemos: entra en la operación, conversa con quienes hacen el trabajo y encuentra dónde se pierde tiempo, dinero u oportunidades. Entregable: un mapa de oportunidades priorizadas.
+2. Diseñamos: define la solución, su alcance, la inversión y cómo se medirá que funciona. Entregable: una propuesta concreta.
+3. Construimos: desarrolla e integra por etapas, probando con casos reales de la operación. Entregable: una solución funcionando.
+4. Evolucionamos: soporte con responsables definidos, mantenimiento, optimización según los datos y nuevas oportunidades.
+
+No tiene planes predeterminados: el costo y los plazos se definen en una propuesta según el alcance, y se puede empezar por una primera etapa acotada.
+
+## Nuvanza X-Ray
+
+Diagnóstico empresarial gratuito, sin registro para empezar. A partir del sitio web de una empresa, investiga con IA y fuentes públicas el negocio, la competencia y la industria, y muestra oportunidades con fuentes verificables y una demostración conceptual.
+
+- [Iniciar un X-Ray](https://www.nuvanza.cl/xray)
+
+## Enlaces
+
+- [Sitio](https://www.nuvanza.cl/)
+- [Preguntas frecuentes](https://www.nuvanza.cl/#preguntas)
