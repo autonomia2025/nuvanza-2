@@ -5,7 +5,7 @@ Esta lista reúne lo que falta antes de usarlo con clientes reales, por orden de
 
 | # | Pendiente | Por qué importa | Estado |
 |---|---|---|---|
-| 1 | **Avisos de contacto** | Cuando alguien pide una sesión desde un informe, el dato queda en Supabase pero nadie recibe aviso. Hay que definir el canal (correo, Slack u otro) y configurar `XRAY_LEAD_WEBHOOK_URL` o equivalente. | Pendiente: falta elegir canal |
+| 1 | **Avisos de contacto y envío por correo** | Cuando alguien pide una sesión, el dato queda en Supabase pero nadie recibe aviso. Además, la oferta «Recibe tu informe y tu plan de acción de 30 días» necesita un servicio de correo (por ejemplo Resend) y generar ese plan. La oferta queda oculta hasta activar `XRAY_EMAIL_DELIVERY=1`. | Pendiente: elegir servicio de correo |
 | 2 | **Enlace de agenda** | «Agendar sesión estratégica» lleva al formulario de contacto. Falta el enlace real de agenda en `XRAY_BOOKING_URL`. | Pendiente: falta el enlace |
 | 3 | **Protección contra bots** (Cloudflare Turnstile, gratis) | Sin ella, un bot puede agotar el cupo diario de US$2 y dejar sin servicio a los visitantes reales ese día. | Pendiente |
 | 4 | **Medición de conversión** | Los eventos se guardan (informe abierto, demo abierta, contacto, agenda), pero no hay un panel para verlos. | Pendiente |
@@ -18,4 +18,5 @@ Esta lista reúne lo que falta antes de usarlo con clientes reales, por orden de
 ## En curso
 
 - **Rediseño de la experiencia de carga** como una presentación dinámica que muestra los hallazgos reales a medida
-  que aparecen, con estética líquida y de vidrio. Lo diseña y construye Codex con las skills Impeccable y Wondel.ai.
+  que aparecen, con estética líquida y de vidrio, más el informe rediseñado y el cierre con sesión y correo. Dirección
+  elegida: «Cristal editorial». Lo construye Codex con las skills Impeccable y Wondel.ai.
