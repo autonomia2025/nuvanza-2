@@ -14,10 +14,12 @@ Esta lista reúne lo que falta antes de usarlo con clientes reales, por orden de
 | 7 | **Integración con Sofía** | La estructura de datos está preparada (vista `sofia_context`); la integración no está hecha. | Pendiente |
 | 8 | **Plan de Vercel** | El dominio ya está listo: desde el 11-12-2026 www.nuvanza.cl sirve el proyecto nuvanza-2 y nuvanza.cl redirige a www (308). Falta el plan: el gratuito de Vercel es para uso personal no comercial. | Pendiente: decisión del fundador |
 | 9 | **Back office** | Panel interno para ver investigaciones, contactos, costos y conversión, y gestionar el seguimiento. | Pendiente: por definir alcance |
-| 10 | **Google Search Console y contenido SEO** | Lo técnico está hecho (ver abajo). Falta verificar el dominio en Search Console y enviar el sitemap, para que Google lo rastree y mida búsquedas. Después, para posicionar en búsquedas competitivas: páginas propias por servicio y casos reales cuando existan. | Pendiente: acceso del fundador a Search Console |
+| 10 | **Google Search Console y contenido SEO** | Lo técnico está hecho (ver abajo). El dominio ya está verificado por DNS. Falta enviar `sitemap.xml` y pedir la indexación de `/` y `/xray` en Inspección de URLs, para que Google reemplace la portada anterior. Después, para posicionar en búsquedas competitivas: páginas propias por servicio. | Pendiente: el fundador, en Search Console |
 | 11 | **Constituir Nuvanza SpA y completar los datos legales** | Guía lista en `docs/CONSTITUIR-EMPRESA.md`. Las páginas legales y el pie nuevo están publicados desde el 11-12-2026 (decisión del fundador: aún no hay clientes), con marcas «Pendiente» visibles. Faltan en `lib/company.ts`: razón social, RUT, domicilio, ciudad de los tribunales; y confirmar los plazos de conservación (12 meses investigaciones, 24 meses contactos, 48 h límites de uso) y programar su borrado automático. Conviene que un abogado revise los textos. | Pendiente: datos del fundador |
 
 ## Hecho recientemente
+
+- **Casos reales y logos de clientes** publicados el 11-12-2026 (sección `#casos` y franja de logos). Las páginas del sitio anterior redirigen con 308 a la página nueva más parecida.
 
 - **Formulario de contacto y avisos por correo** (publicado el 11-12-2026, commit dd8d233). El formulario de la portada
   antes no enviaba nada; ahora guarda cada solicitud en Supabase (`contact_requests`) y avisa por correo con Resend a
