@@ -4,6 +4,18 @@ import { withWorkflow } from "workflow/next"
 const config: NextConfig = {
   poweredByHeader: false,
   experimental: { useTypeScriptCli: false, workerThreads: true },
+  async redirects() {
+    // Public pages of the previous nuvanza.cl site that Google still has indexed.
+    // Permanent redirects pass their ranking to the closest page of the new site.
+    return [
+      { source: "/conoce-a-sofia", destination: "/xray", permanent: true },
+      { source: "/demo", destination: "/xray", permanent: true },
+      { source: "/a-quien-le-hablaria", destination: "/xray", permanent: true },
+      { source: "/fuentes-de-datos", destination: "/privacidad", permanent: true },
+      { source: "/registro", destination: "/#contacto", permanent: true },
+      { source: "/entrar", destination: "/", permanent: true },
+    ]
+  },
   async rewrites() {
     return {
       beforeFiles: [{ source: "/", destination: "/index.html" }],

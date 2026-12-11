@@ -138,6 +138,24 @@ h1 em,h2 em,h3 em,.h-xl em,.h-l em{font-family:var(--serif);font-style:italic;fo
 .hero__scroll::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,var(--signal) 50%,rgba(247,245,240,.2) 50%);background-size:200% 100%;animation:cue 2.4s var(--ease-io) infinite}
 @keyframes cue{from{background-position:100% 0}to{background-position:-100% 0}}
 
+/* ==========================================================================
+   Empresas
+   ========================================================================== */
+.trust{background:var(--white);padding-block:clamp(26px,3.5vw,50px);border-bottom:1px solid var(--line)}
+.trust__inner{display:grid;justify-items:stretch}
+.trust .eyebrow{margin-bottom:clamp(14px,1.5vw,22px)}
+.trust__marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.trust__marks li{display:grid;place-items:center;min-height:clamp(78px,7.5vw,108px);padding:12px}
+.trust__marks li+li{border-inline-start:1px solid var(--line)}
+.trust__link{justify-self:end;margin-top:14px}
+.trust a:focus-visible,.cases a:focus-visible{outline-color:var(--signal-text)}
+.client-logo{height:auto}
+.client-logo--soc{width:clamp(104px,11vw,152px)}
+.client-logo--ecosan{width:clamp(112px,12vw,162px)}
+.client-logo--cdp{width:clamp(30px,3vw,42px);flex:none}
+.client-wordmark{font-size:clamp(17px,1.6vw,23px);font-weight:850;letter-spacing:-.035em;line-height:1.15}
+.client-wordmark--mexintli{letter-spacing:.13em}
+.client-cdp{display:flex;align-items:center;gap:clamp(7px,1vw,12px);font-size:clamp(14px,1.35vw,19px);font-weight:700;letter-spacing:-.025em;line-height:1.1}
 
 /* ==========================================================================
    2 · LA VENTAJA COMPETITIVA — la brecha y los grandes dolores
@@ -318,6 +336,88 @@ h1 em,h2 em,h3 em,.h-xl em,.h-l em{font-family:var(--serif);font-style:italic;fo
 .log span{font:500 11px var(--mono);color:var(--signal-text)}
 
 /* ==========================================================================
+   Casos
+   ========================================================================== */
+.cases{
+  --case-gap:clamp(14px,1.7vw,24px);
+  --case-pad:clamp(20px,3vw,44px);
+  background:#ECEAE4;
+  padding-block:var(--sec);
+}
+.cases__head{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+  gap:clamp(18px,4vw,64px);
+  align-items:end;
+  margin-bottom:clamp(32px,4.6vw,64px);
+}
+.cases__head .h-xl{max-width:14ch}
+.cases__head .h-xl em{color:var(--signal-text)}
+.cases__head .lead{margin:0}
+.case-feature,.case-card,.case-chatbots{border:1px solid var(--line);border-radius:6px}
+.case-feature{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(26px,3.6vw,56px);
+  padding:clamp(22px,4vw,60px);
+  background:radial-gradient(ellipse at 4% 0%,rgba(255,89,38,.14),transparent 58%),var(--carbon);
+  color:var(--ivory);
+}
+.case-feature .h-l{max-width:16ch}
+.case-feature .lead{max-width:43ch}
+.case-label{margin:0;color:var(--ink);font:600 12px/1.45 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+.case-feature .case-label{color:var(--ivory)}
+.case-list{margin-top:10px;font-size:16px;line-height:1.5;color:var(--ink)}
+.case-list li{display:grid;grid-template-columns:6px minmax(0,1fr);gap:12px;padding-block:9px;border-top:1px solid var(--line)}
+.case-list li::before{content:"";width:6px;height:6px;margin-top:.57em;border-radius:50%;background:var(--signal-text)}
+.case-feature .case-list{color:var(--iv)}
+.case-feature .case-list li{border-color:var(--line-d)}
+.case-feature .case-list li::before{background:var(--signal)}
+.case-feature__note{margin-top:16px;padding:14px 16px;border-left:2px solid var(--signal);background:rgba(247,245,240,.07);color:var(--ivory);font-size:15px;line-height:1.5}
+.case-feature__tags{grid-column:1/-1;padding-top:18px;border-top:1px solid var(--line-d)}
+.case-feature__tags .tag{background:transparent;border:1px solid rgba(247,245,240,.25);color:var(--ivory)}
+.case-flow{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  margin-top:clamp(24px,3.8vw,52px);
+  padding:20px 14px;
+  border:1px solid var(--line-d);
+  border-radius:4px;
+  background:rgba(247,245,240,.04);
+}
+.case-flow li{position:relative;display:grid;justify-items:center;gap:11px;color:var(--iv);font:500 11px/1.45 var(--mono)}
+.case-flow li::before{content:"";position:relative;z-index:1;width:9px;height:9px;border:1px solid var(--signal);border-radius:50%;background:var(--carbon)}
+.case-flow li:first-child::before,.case-flow li:last-child::before{background:var(--signal)}
+.case-flow li:not(:last-child)::after{content:"";position:absolute;top:4px;left:50%;width:100%;height:1px;background:var(--line-d)}
+
+.cases__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--case-gap);margin-top:var(--case-gap)}
+.case-card{display:flex;flex-direction:column;align-items:stretch;background:var(--white);padding:var(--case-pad)}
+.case-card__head{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;min-height:44px;margin-bottom:clamp(16px,2vw,28px)}
+.case-card__head .case-label{max-width:24ch;overflow-wrap:anywhere}
+.case-card__head .client-logo--soc{width:clamp(112px,10vw,132px)}
+.case-card h3,.case-chatbots h3{font-size:clamp(26px,2.7vw,40px);font-weight:800;letter-spacing:-.045em;line-height:1.05;text-wrap:balance}
+.case-card h3{max-width:24ch}
+.case-summary{margin-top:10px;color:var(--ink);font-size:16px;line-height:1.5}
+.case-card h4{margin-top:22px}
+.case-card .case-list{margin-bottom:20px}
+.case-card__status{display:grid;grid-template-columns:7px minmax(0,1fr);align-items:baseline;gap:9px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font:600 12px/1.45 var(--mono)}
+.case-card__status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal-text)}
+.case-chatbots{
+  display:grid;
+  grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  gap:clamp(20px,3vw,44px);
+  align-items:center;
+  margin-top:var(--case-gap);
+  padding:var(--case-pad);
+  background:var(--white);
+}
+.case-chatbots__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.5vw,36px)}
+.case-chatbots__list li{padding-inline-start:clamp(16px,2vw,30px);border-inline-start:1px solid var(--line)}
+.case-chatbots__brand{display:flex;align-items:center;min-height:44px;margin-bottom:12px}
+.cases__close{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:clamp(28px,3.5vw,48px);padding-top:clamp(20px,2.5vw,36px);border-top:1px solid var(--line)}
+.cases__close p{font-size:clamp(21px,2.2vw,32px);font-weight:700;letter-spacing:-.035em;line-height:1.15}
+
+/* ==========================================================================
    4 · NUVANZA X-RAY — diagnóstico empresarial
    ========================================================================== */
 .xr{padding:var(--sec) 0}
@@ -488,6 +588,10 @@ a.inline{border-bottom:1px solid var(--signal);color:var(--carbon)}
    Responsive — composición propia para tablet y móvil
    ========================================================================== */
 @media (max-width:1100px){
+  .case-flow{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}
+  .case-flow li{grid-template-columns:9px minmax(0,1fr);align-items:center;justify-items:start}
+  .case-flow li:not(:last-child)::after{top:50%;left:4px;width:1px;height:calc(100% + 12px)}
+
   /* Capacidades: selector arriba, pantalla al centro, narración abajo */
   .cap{grid-template-columns:minmax(0,1fr);gap:0}
   .cap__side{display:contents}
@@ -506,6 +610,9 @@ a.inline{border-bottom:1px solid var(--signal);color:var(--carbon)}
   :root{--sec:clamp(76px,15vw,112px)}
   .nav__links,.nav__cta{display:none}
   .nav__menu{display:grid}
+  .menu{gap:24px;overflow-y:auto}
+  .cases__head,.case-feature,.case-chatbots{grid-template-columns:minmax(0,1fr)}
+  .case-chatbots__list li{padding:16px 0 0;border-top:1px solid var(--line);border-inline-start:0}
   .edge__pains{grid-template-columns:minmax(0,1fr);gap:28px}
   .edge__ask{position:static}
   .build__head{grid-template-columns:minmax(0,1fr);gap:18px}
@@ -538,6 +645,12 @@ a.inline{border-bottom:1px solid var(--signal);color:var(--carbon)}
   .hero__scroll{display:none}
   .btn{white-space:normal;text-align:center;line-height:1.2;padding-block:10px}
   .btn--lg{padding-inline:20px;font-size:15px}
+
+  .trust__marks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trust__marks li:nth-child(odd){border-inline-start:0}
+  .trust__marks li:nth-child(n+3){border-top:1px solid var(--line)}
+  .cases__grid,.case-chatbots__list{grid-template-columns:minmax(0,1fr)}
+  .case-card h3{text-wrap:wrap}
 
   /* Ventaja: titular, brecha y preguntas sin bloques interminables */
   .edge__stage{display:block;min-height:0}

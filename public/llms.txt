@@ -10,6 +10,16 @@
 - Integraciones con los sistemas que la empresa ya usa (CRM, ERP, planillas, correo, WhatsApp o software propio), por API o construyendo el puente cuando no existe
 - Inteligencia empresarial
 
+## Casos
+
+- Plataforma propia · Ventas — Un departamento comercial completo, operado por IA.
+- SOC Ingeniería — Asistente comercial por WhatsApp. Atiende las consultas técnicas de sus clientes por WhatsApp, a cualquier hora.
+- Mexintli — ERP a medida. Un sistema de gestión completo, desde el inventario hasta la factura.
+- iPhonizate — ERP con stock por equipo, conectado a Shopify. Cada equipo se sigue por su IMEI, desde que entra a bodega hasta que se vende.
+- Gestión completa para una sala cuna y jardín infantil. Todo el jardín en un solo lugar privado, con permisos por cargo.
+- Ecosan Chile (baños químicos y duchas portátiles) — Chatbot de consultas en su sitio web.
+- CDP Capacitación — Chatbot de consultas en la página de Aula CDP.
+
 ## Cómo trabaja
 
 1. Comprendemos: entra en la operación, conversa con quienes hacen el trabajo y encuentra dónde se pierde tiempo, dinero u oportunidades. Entregable: un mapa de oportunidades priorizadas.
