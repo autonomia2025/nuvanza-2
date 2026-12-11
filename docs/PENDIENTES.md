@@ -21,7 +21,7 @@ Esta lista reúne lo que falta antes de usarlo con clientes reales, por orden de
 
 - **Formulario de contacto y avisos por correo** (publicado el 11-12-2026, commit dd8d233). El formulario de la portada
   antes no enviaba nada; ahora guarda cada solicitud en Supabase (`contact_requests`) y avisa por correo con Resend a
-  `NOTIFY_EMAIL_TO` (hoy hola@nuvanza.cl, casilla de Resend). Los contactos de X-Ray también avisan por correo.
+  `NOTIFY_EMAIL_TO` (hoy el correo personal del fundador, configurado en Vercel). Los contactos de X-Ray también avisan por correo.
   Probado en producción: solicitud guardada y correo entregado.
 - **SEO técnico publicado** el 11-12-2026. Falta enviar el sitemap en Google Search Console.
 
