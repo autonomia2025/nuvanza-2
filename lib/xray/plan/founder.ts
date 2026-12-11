@@ -19,7 +19,7 @@ export function paragraphs(text: string) {
 export const plainCopy = (text: string) => text.replace(/^\*\*?|\*\*?$/gu, "")
 
 function readFounderCopy() {
-  const source = readFileSync(join(process.cwd(), "docs/xray/plan-30-dias/contenido-fundador.md"), "utf8")
+  const source = readFileSync(join(process.cwd(), "lib/xray/plan/contenido-fundador.md"), "utf8")
   const [, cover, manifesto, startingPoint, ...rest] = source.trim().split(/^---$/mu).map((part) => part.trim())
   const [roadmap, partnership, mindset, email] = rest.slice(4)
   return {

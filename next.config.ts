@@ -1,7 +1,7 @@
 import type { NextConfig } from "next"
 import { withWorkflow } from "workflow/next"
 
-const planFiles = ["./lib/xray/plan/fonts/**/*", "./public/assets/logo-light.png", "./docs/xray/plan-30-dias/contenido-fundador.md"]
+const planFiles = ["./lib/xray/plan/fonts/**/*", "./public/assets/logo-light.png", "./lib/xray/plan/contenido-fundador.md"]
 
 const config: NextConfig = {
   poweredByHeader: false,
