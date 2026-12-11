@@ -95,8 +95,24 @@ revisor más fuerte) sin salir del objetivo.
   leer**, así que la matriz de capacidades de competidores quedó en «sin dato». En Vercel no existe esa restricción.
 - El fetch usó un modo de desarrollo que pasa por el proxy del entorno. Ese modo está bloqueado en Vercel y en
   producción.
-- **No se han medido todavía:** conversión, la ejecución duradera con Vercel Workflows ni la persistencia en
-  Supabase. Faltan el proyecto `nuvanza-xray` y un despliegue de preview.
+- **No se ha medido todavía:** la conversión.
+
+## 5a. Prueba de punta a punta en Vercel (preview)
+
+Despliegue de preview protegido (sin sesión de Vercel responde 302 al login), con Vercel Workflows, Supabase
+«Nuvanza 2.0» y la clave de OpenRouter configurada en Vercel. Investigación de cintac.cl el 11-12-2026:
+
+| Estado | Tiempo | Costo real | Llamadas al modelo | Fuentes | Competidores | Oportunidades |
+|---|---|---|---|---|---|---|
+| completed | 140 s | US$0,155 | 7 | 17 | 3 (Villalba, Indama, MultiAceros) | 5 |
+
+- Las 10 etapas avanzaron en la interfaz de estado según la ejecución real.
+- A diferencia del entorno de pruebas, en Vercel sí se leyeron las páginas de los competidores: 39 capacidades
+  evaluadas (5 observadas, 34 no observadas, ninguna «sin dato»).
+- Las 5 oportunidades quedaron como hipótesis de IA con fundamento, y hay 12 preguntas por validar.
+- El costo quedó guardado en `usage_events` y coincide con el del run (US$0,1551).
+- El informe privado responde con `X-Robots-Tag: noindex, nofollow`, y la API no entrega el informe sin la credencial
+  de quien lo creó.
 
 ## 5b. Interfaz (verificada en navegador)
 
