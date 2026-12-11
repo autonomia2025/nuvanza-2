@@ -5,9 +5,9 @@ Esta lista reúne lo que falta antes de usarlo con clientes reales, por orden de
 
 | # | Pendiente | Por qué importa | Estado |
 |---|---|---|---|
-| 1 | **Prueba real del envío del plan por correo** | Publicado el 11-12-2026 (ver abajo). La descarga del PDF ya está probada en producción. Falta una solicitud real desde un navegador (Turnstile no se puede resolver desde el servidor de pruebas) para confirmar que llega el correo con el PDF adjunto. | Pendiente: prueba del fundador |
+| 1 | **Envío del plan por correo** | Probado en producción el 11-12-2026: el correo llegó con el PDF adjunto, quedó como enviado y el consentimiento de marketing se guardó aparte. | Hecho |
 | 2 | **Enlace de agenda** | Listo: `XRAY_BOOKING_URL` y la portada usan la página de reservas de Google Calendar. | Hecho |
-| 3 | **Protección contra bots** (Cloudflare Turnstile) | Clave secreta activa en producción: sin token, el formulario de la portada y la solicitud del plan responden `verification_failed`. Falta confirmar un envío real del formulario de la portada desde un navegador. | Casi listo: prueba del fundador |
+| 3 | **Protección contra bots** (Cloudflare Turnstile) | Activa en producción desde el 11-12-2026: el widget autoriza nuvanza.cl y el servidor rechaza envíos sin verificación. | Hecho |
 | 4 | **Medición de conversión** | Los eventos se guardan (informe abierto, demo abierta, contacto, agenda), pero no hay un panel para verlos. | Pendiente |
 | 5 | **Mejoras del motor** | Cortar antes cuando un sitio casi no tiene información (ahorra unos US$0,06), y seguir solo con búsqueda web cuando un sitio bloquea el acceso (como carey.cl, que respondió 429). | Pendiente |
 | 6 | **Demostraciones más ricas** | Funcionan, pero son sobrias: tablas con datos marcados «simulado». | Pendiente |
@@ -19,6 +19,9 @@ Esta lista reúne lo que falta antes de usarlo con clientes reales, por orden de
 
 ## Hecho recientemente
 
+- **Cierre con dos opciones** (publicado el 11-12-2026, commit 4b7191e). El informe y la última pantalla de la
+  presentación terminan solo con «Recibir mi informe y plan gratuito» y «Agendar mi sesión estratégica». Pedir el plan
+  por correo también desbloquea el informe, para que la persona deje su correo una sola vez.
 - **Cierre de X-Ray con dos opciones y plan «30 días» en PDF** (publicado el 11-12-2026, commits 8d2ac1d y 3593a5a).
   Opción 1: el informe completo y un PDF de 15 a 17 páginas, con un 80 % de texto del fundador
   (`lib/xray/plan/contenido-fundador.md`) y un 20 % de datos del X-Ray, sin llamadas nuevas a IA. Opción 2: sesión
