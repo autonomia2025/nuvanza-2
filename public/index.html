@@ -303,7 +303,7 @@
             <input id="xr-q" name="url" type="text" inputmode="url" maxlength="2048" required autocomplete="url" placeholder="tuempresa.cl" enterkeyhint="go">
             <button class="btn btn--signal btn--lg" type="submit">Iniciar X-Ray <i>→</i></button>
           </div>
-          <p class="xr__hint">Investigación con IA sobre fuentes públicas. Gratis. Sin registro para empezar.</p>
+          <p class="xr__hint">Investigación con IA sobre fuentes públicas. Gratis. Sin registro para empezar. Al iniciar aceptas los <a href="/terminos">términos</a> y la <a href="/privacidad">política de privacidad</a>.</p>
         </form>
         <ol class="xr__lenses">
           <li><b>01</b>Investigación del negocio y competencia</li>
@@ -409,6 +409,7 @@
         <label class="field"><textarea name="mensaje" required rows="3" maxlength="2000" placeholder=" "></textarea><span>¿Qué te gustaría construir o mejorar?</span></label>
         <button class="btn btn--carbon btn--lg btn--block magnetic" type="submit">Conversemos sobre tu proyecto <i>↗</i></button>
         <a class="btn btn--line btn--block" id="calendar-link" href="#contacto">Agendar una reunión <i>→</i></a>
+        <p class="xr__hint">Usamos tus datos solo para responder tu solicitud. <a href="/privacidad">Política de privacidad</a>.</p>
         <p class="form__status" id="brief-status" role="status"></p>
       </form>
     </div>
@@ -432,15 +433,45 @@
 <footer class="foot" data-theme="light">
   <div class="wrap foot__row">
     <p class="foot__slogan">Inteligencia que impulsa <em>tu potencial.</em></p>
-    <nav aria-label="Pie de página">
-      <a href="#construimos">Soluciones</a><a href="/xray">Nuvanza X-Ray</a><a href="#metodo">Método</a><a href="#mindset">Mindset</a><a href="#contacto">Hablemos</a>
-    </nav>
+    <a class="foot__cta" href="#contacto">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>
   </div>
-  <a class="wrap foot__logo" href="#inicio" aria-label="Volver al inicio"><img src="assets/logo.png" alt="" width="1319" height="279" loading="lazy"></a>
+  <nav class="wrap foot__nav" aria-label="Pie de página">
+    <div>
+      <h2>Soluciones</h2>
+      <ul>
+        <li><a href="#construimos">Qué construimos</a></li>
+        <li><a href="#metodo">Método</a></li>
+        <li><a href="#mindset">Mindset</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Nuvanza X-Ray</h2>
+      <ul>
+        <li><a href="/xray">Iniciar un X-Ray</a></li>
+        <li><a href="#preguntas">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/privacidad">Política de privacidad</a></li>
+        <li><a href="/terminos">Términos y condiciones</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+      <ul>
+        <li><a href="#contacto">Hablemos</a></li>
+        <li><a href="mailto:hola@nuvanza.cl">hola@nuvanza.cl</a></li>
+        <!-- contacto: LinkedIn / WhatsApp cuando estén confirmados -->
+      </ul>
+    </div>
+  </nav>
+  <a class="wrap foot__logo" href="#inicio" aria-label="Volver al inicio"><img src="/assets/logo.png" alt="" width="1319" height="279" loading="lazy"></a>
   <div class="wrap foot__legal">
     <span>© 2026 Nuvanza</span>
     <span>Inteligencia artificial aplicada e ingeniería tecnológica</span>
-    <span>Logotipo: referencia provisional</span>
+    <!-- razón social · RUT -->
   </div>
 </footer>
 

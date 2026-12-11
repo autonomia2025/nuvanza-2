@@ -1,9 +1,9 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
+import { useId, useState, type FormEvent } from "react"
 import { errorMessage, post } from "./client-api"
 import styles from "../xray.module.css"
-import { reportEmailOffer } from "./offer-copy"
+import { privacyPolicyLink, reportEmailOffer } from "./offer-copy"
 
 export function LeadForm({ slug, capacityUrl, mode, disabled = false, reportAnchor = "" }: {
   slug?: string; capacityUrl?: string; mode: "unlock" | "contact" | "capacity" | "report_email"; disabled?: boolean; reportAnchor?: string
@@ -11,6 +11,7 @@ export function LeadForm({ slug, capacityUrl, mode, disabled = false, reportAnch
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const [saved, setSaved] = useState(false)
+  const consentId = useId()
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -49,9 +50,15 @@ export function LeadForm({ slug, capacityUrl, mode, disabled = false, reportAnch
           <label>Nombre <span>opcional</span><input name="name" autoComplete="name" maxLength={100} /></label>
           {mode !== "report_email" && <label>Cargo <span>opcional</span><input name="role" autoComplete="organization-title" maxLength={100} /></label>}
         </div>}
-        <label className={styles.consent}><input type="checkbox" name="consent" required />
-          {mode === "report_email" ? reportEmailOffer.consent : "Autorizo a Nuvanza a guardar mis datos y contactarme sobre esta investigación."}
-        </label>
+        <div className={styles.consent}>
+          <input id={consentId} type="checkbox" name="consent" required />
+          <div>
+            <label htmlFor={consentId}>
+              {mode === "report_email" ? reportEmailOffer.consent : "Autorizo a Nuvanza a guardar mis datos y contactarme sobre esta investigación."}
+            </label>{" "}
+            <a href={privacyPolicyLink.href}>{privacyPolicyLink.label}</a>
+          </div>
+        </div>
         {mode !== "report_email" && <p className={styles.muted}>Nuvanza usa estos datos para gestionar tu investigación y su seguimiento.</p>}
         <button className={styles.button} type="submit">
           {busy ? "Guardando…" : mode === "unlock" ? "Abrir mi informe →" : mode === "contact" ? "Solicitar contacto →"

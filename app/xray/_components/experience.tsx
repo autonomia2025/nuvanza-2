@@ -138,7 +138,9 @@ export function Experience({ initialUrl, initialSlug, siteKey }: {
             <button className={base.button} type="submit" disabled={busy || Boolean(siteKey && !token)}>{busy ? "Verificando…" : "Iniciar X-Ray →"}</button>
           </div>
           {siteKey && <Turnstile key={challenge} siteKey={siteKey} onToken={setToken} />}
-          <p className={base.muted} id="entry-note">Gratis. Sin registro para empezar.</p>
+          <p className={base.muted} id="entry-note">
+            Gratis. Sin registro para empezar. Al iniciar aceptas los <a href="/terminos">términos</a> y la <a href="/privacidad">política de privacidad</a>.
+          </p>
         </form>}
         {recent && <section className={styles.recent} aria-labelledby="recent-heading">
           <h2 id="recent-heading">{recent.ageDays === 0 ? "Investigamos este dominio hoy" : `Investigamos este dominio hace ${recent.ageDays} ${recent.ageDays === 1 ? "día" : "días"}`}</h2>

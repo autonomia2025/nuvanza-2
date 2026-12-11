@@ -1,3 +1,5 @@
+export const privacyPolicyLink = { href: "/privacidad", label: "Política de privacidad" }
+
 export const reportEmailOffer = {
   title: "Recibe tu informe y tu plan de acción de 30 días",
   description: "Un plan paso a paso para tu oportunidad principal, preparado con los datos de tu empresa, y una versión PDF para compartir con tu equipo.",

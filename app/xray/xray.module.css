@@ -82,7 +82,8 @@
 .formPair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .leadForm .formPair label { display: block; }
 .formPair input { display: block; margin-top: 6px; }
-.consent { grid-template-columns: auto 1fr; align-items: start; gap: 10px !important; }
+.consent { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 10px; font-size: 13px; }
+.consent label { display: inline; cursor: pointer; }
 .evidence { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; font: 550 11px/1.55 var(--mono); }
 .badge { display: inline-block; padding: 2px 7px; border-radius: 2px; background: #ebe6dc; color: #514b43; }
 .badge[data-kind="observed"] { background: #e1e8df; color: #254832; }
