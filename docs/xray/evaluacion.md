@@ -141,3 +141,10 @@ nuvanza.cl servido en modo fixture (solo desarrollo):
   web, marcada como tal.
 - Con el margen de costo disponible, evaluar 2 búsquedas por etapa de investigación o un revisor de otra familia de
   modelos.
+
+## 5c. Presentación en vivo en Vercel (preview)
+
+Investigación real de socovesa.cl el 11-12-2026 en un preview, tras la migración 0004: completada en 129 s por
+US$0,1412. La API de estado entregó los hallazgos en vivo en orden: perfil del negocio, luego 2 competidores y
+3 tendencias, luego 4 oportunidades y por último 3 soluciones, cada uno al terminar su etapa. La presentación se
+verificó en navegador con el modo de reproducción (solo desarrollo) sobre el mismo formato de datos.

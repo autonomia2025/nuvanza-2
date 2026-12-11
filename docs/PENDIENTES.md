@@ -15,8 +15,8 @@ Esta lista reúne lo que falta antes de usarlo con clientes reales, por orden de
 | 8 | **Dominio y plan de Vercel** | Hoy está en nuvanza-2.vercel.app, no en nuvanza.cl. El plan gratuito de Vercel es para uso personal no comercial. | Pendiente: decisión del fundador |
 | 9 | **Back office** | Panel interno para ver investigaciones, contactos, costos y conversión, y gestionar el seguimiento. | Pendiente: por definir alcance |
 
-## En curso
+## Hecho recientemente
 
-- **Rediseño de la experiencia de carga** como una presentación dinámica que muestra los hallazgos reales a medida
-  que aparecen, con estética líquida y de vidrio, más el informe rediseñado y el cierre con sesión y correo. Dirección
-  elegida: «Cristal editorial». Lo construye Codex con las skills Impeccable y Wondel.ai.
+- **Presentación en vivo e informe visual** (dirección «Cristal editorial»), publicados el 11-12-2026. Verificados con
+  el recorrido automático en 1440 y 390 px y con una investigación real en preview (socovesa.cl: 129 s, US$0,14).
+  Falta mirarlos en un celular físico para confirmar la fluidez de la escultura animada.
