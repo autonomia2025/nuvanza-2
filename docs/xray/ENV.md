@@ -60,4 +60,15 @@ Para generar las capturas JPEG y comprobar errores de consola y desbordamiento h
 | `XRAY_MAX_RUNS_PER_IP_DAY` | `2` |
 | `XRAY_INTERNAL_TOKEN`, `XRAY_IP_HASH_SALT` | generados al azar, marcados como sensibles |
 
-Faltan `OPENROUTER_API_KEY` (la ingresa el fundador en Vercel), `SUPABASE_URL` y `SUPABASE_SECRET_KEY`.
+| `SUPABASE_URL` | `https://jisxahylvpdmviltbagr.supabase.co` |
+| `SUPABASE_SECRET_KEY` | clave `sb_secret_…` del proyecto, marcada como sensible |
+
+Falta `OPENROUTER_API_KEY`: la ingresa el fundador en Vercel.
+
+## Proyecto Supabase
+
+- Proyecto oficial: **Nuvanza 2.0** (`jisxahylvpdmviltbagr`, East US), creado por el fundador para X-Ray.
+- Migraciones 0001–0003 aplicadas el 11-12-2026 con `supabase db query --remote -f`. El historial de migraciones del
+  CLI no las registra; las migraciones son idempotentes y se pueden volver a aplicar sin riesgo.
+- Verificado tras aplicar: 14 tablas, RLS activo en todas, sin políticas y sin permisos para `anon` ni
+  `authenticated`.
