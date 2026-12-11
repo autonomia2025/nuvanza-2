@@ -13,6 +13,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@react-pdf/renderer": "^4.9.2",
     "@supabase/supabase-js": "^2.120.0",
     "ipaddr.js": "^2.5.0",
     "next": "16.5.1",
